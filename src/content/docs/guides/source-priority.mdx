@@ -25,10 +25,11 @@ right answer differs. The main defaults, highest first:
 | Blood pressure | Withings, Apple Health, Health Connect, manual, then your own pushes |
 | Pulse | Withings, Apple Health, Fitbit, Google Health, Oura, Polar, manual, then your own pushes |
 | SpO₂ | Withings, WHOOP, Fitbit, Google Health, Oura, Polar, Apple Health, Health Connect, manual, then your own pushes |
-| Steps | Apple Health, Health Connect, Withings, Fitbit, Google Health, Oura, Polar, Strava, manual, then your own pushes |
+| Steps | Apple Health, Health Connect, Withings, Fitbit, Google Health, Garmin, Oura, Polar, Strava, manual, your own pushes, then WHOOP |
 | Sleep, HRV | WHOOP, Fitbit, Google Health, Oura, Polar, Apple Health, Withings |
 | Resting heart rate, breathing rate | WHOOP, Fitbit, Google Health, Oura, Polar, Apple Health, Health Connect, Withings |
 | Recovery | WHOOP, Oura, Polar, the computed proxy |
+| Sleep debt | WHOOP, Oura, Polar, then HealthLog's own balance (**Computed**) |
 
 "Your own pushes" are readings from a [measurement token](/guides/ingest-token/)
 (source `EXTERNAL`), from an assistant through MCP, and replies to a Telegram
@@ -42,6 +43,11 @@ the whole period. The pulse, heart rate variability and blood oxygen charts
 follow the ladder per day too, and the blood pressure chart takes both values
 of a day from the same source. Glucose has no priority setting and keeps all
 its sources.
+
+Sleep debt works a little differently: a device's figure counts only while it
+is fresh, up to 36 hours after the night it belongs to. After that the next
+entry in the order is used, and **Computed** always has a figure. See
+[Connect WHOOP](/guides/connect-whoop/#which-sleep-debt-you-see).
 
 A source that a metric's ladder does not name ranks below every source it
 does name. When none of the colliding sources appear in the ladder, every row

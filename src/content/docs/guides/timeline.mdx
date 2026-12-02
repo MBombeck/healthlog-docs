@@ -8,7 +8,7 @@ sidebar:
 The timeline puts the years side by side: conditions, allergies, medications,
 vaccinations, doctor visits and procedures, labs and documents on one time
 axis, with up to six of your values, your chosen lab markers and your own symptoms
-running underneath. It arrived in v1.42.0 as a module of its own.
+running underneath.
 
 ## Switch it on
 
@@ -33,6 +33,12 @@ off never appears.
 
 On a window 768 px and wider the lanes are drawn on one time axis with a
 year, month or week grid. Zoom between **All**, **12 months** and **3 months**.
+The axis ends at today: three months and twelve months are the last three and
+twelve months up to now, with no empty future on the right.
+
+On a large screen the timeline uses the room. From a window 1600 px wide the
+page grows with it, up to 2200 px, so a year of entries is spread out and not
+squeezed into a column. Every other page keeps its usual width.
 
 The timeline opens on a window that fits your record, unless
 the address already names a zoom. Normally that is the last three months. A
@@ -47,7 +53,9 @@ line marks today.
 Below the lanes, a menu lets you add up to six value lines. Each line is a
 series of means, and the zoom decides over what: quarters on **All** when it
 spans more than two years, months on **12 months** and on a shorter **All**,
-weeks on **3 months**. A period without a reading has no point. A short gap,
+weeks on **3 months**. A period without a reading has no point, and a value
+with no reading at all in the chosen window is one short row with its name and
+a dash. A short gap,
 up to one quarter, two months or four weeks, is bridged with a dashed line
 between the two real points; a longer gap leaves the line open. A mean from
 fewer than three readings is drawn as a hollow point, so a thin period is easy

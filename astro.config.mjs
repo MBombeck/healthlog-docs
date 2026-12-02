@@ -40,7 +40,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'HealthLog',
-			description: 'Self-hosted health tracking PWA — documentation',
+			description: 'Documentation for HealthLog, a health record you run yourself.',
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'English', lang: 'en' },
@@ -55,12 +55,13 @@ export default defineConfig({
 			lastUpdated: true,
 			head: [
 				// Social preview card. Starlight emits og:title / og:description per
-				// page but no image; public/og-image.png is 1200x630.
-				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.healthlog.dev/og-image.png' } },
+				// page but no image; public/og-docs.png is 1200x630.
+				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.healthlog.dev/og-docs.png' } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'HealthLog documentation: a health record you run yourself' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.healthlog.dev/og-image.png' } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.healthlog.dev/og-docs.png' } },
 				// Visit counting with the self-hosted Rybbit server, no consent banner:
 				// nothing is stored on the device (public/analytics.js).
 				{ tag: 'script', attrs: { src: '/analytics.js', defer: true } },

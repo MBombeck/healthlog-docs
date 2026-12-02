@@ -1,6 +1,6 @@
 ---
 title: Track hydration and nutrients
-description: Enable the nutrients module for fluid intake, energy, macronutrients, alcohol, vitamins and minerals, how it flows in from your device or a food tracker, how a day's total is counted, your own targets, and how it's read as context, never a verdict.
+description: Fluid intake, energy, macros, vitamins and minerals from your phone or food tracker, the meals behind a day's totals, how a total is counted, and your own targets.
 sidebar:
   order: 16
 ---
@@ -51,6 +51,11 @@ A food tracker or a script can push its own daily totals, including alcohol in
 grams of ethanol, with a measurement token; see
 [Push daily nutrient totals](/guides/ingest-token/#push-daily-nutrient-totals).
 Manual water entry works with no device at all.
+
+On Android, the [HealthLog Sync app](/guides/import-health-connect/#healthlog-sync-for-android-early-preview)
+sends the day's water total and each meal from Health Connect as they are
+recorded. Health Connect keeps no day totals for food, so HealthLog adds up
+the day's meals itself.
 
 :::note[The iOS client must send the dietary data]
 Micronutrients and fluid intake are only as complete as what your device holds
@@ -141,6 +146,48 @@ intakes up to 5 g a day of both together raise no concern, which is a
 statement about the pair. A day without a limit to be above is never shown as
 "below the limit".
 
+## Meals
+
+HealthLog does not log food. Your food tracker does, writes into Apple Health
+or Health Connect, and HealthLog imports what it wrote: each meal with its
+time, its name and its own nutrients, beside the day's totals. There is no
+food database, no meal form and no calorie goal.
+
+Where you see them:
+
+- **The day view** lists each meal at its time, with its name and its energy
+  and protein on one line. A tracker that sent no name shows the meal type
+  (breakfast, lunch, dinner or snack), or just "Meal".
+- **Insights > Nutrients** lists the last week's meals per day, under the
+  totals.
+
+Open a meal to see what it held and what was measured afterwards, under
+**After the meal**: heart rate, glucose (with the glucose module on) and the
+symptoms you logged in the 1, 2, 3 or 6 hours after it, against the half hour
+before. This is computed on your server without AI. It shows what was measured
+after a meal and does not say why.
+
+The meals of a day add up to the figure above them. When two apps logged the
+same lunch, the day shows only the meals of the source and app whose total
+counts (see [How a day's total is counted](#how-a-days-total-is-counted)), so
+the lunch appears once.
+
+Every chart, sum and target still reads the day totals. From Apple Health or
+a food tracker with a token, those are what the tracker reported for the day.
+Health Connect has no day totals, so HealthLog adds up the meals of one app
+per day: the first app in Health Connect's own priority order, otherwise the
+one with the most meals that day.
+
+To remove a meal, delete it from its sheet. It stays deleted when your tracker
+sends it again. A day total your tracker reported does not change; one that
+HealthLog added up from Health Connect meals is added up again without it.
+Meal names are encrypted at rest and are part of your backups.
+
+Meals arrive three ways: the iPhone app reads food entries from Apple Health,
+the Health Connect import and the Android sync read each nutrition record, and
+a script or bridge can post meals with the same token it uses for day totals
+(see [Push daily nutrient totals](/guides/ingest-token/#push-daily-nutrient-totals)).
+
 ## Energy balance
 
 Under **Insights**, **Nutrients**, the **Energy balance** card sets what you
@@ -148,7 +195,8 @@ ate against what your body used, day by day:
 
 - **Eaten** is the day's energy total from the nutrient data: whatever your
   phone or a bridge sends (Apple Health, Health Connect, or a script on
-  `POST /api/nutrients/batch`). HealthLog does not log meals itself.
+  `POST /api/nutrients/batch`). HealthLog has no meal form; the meals it
+  shows are imported, see [Meals](#meals).
 - **Used** is resting energy plus active energy, the day sums your watch or
   tracker sends (`BASAL_ENERGY_BURNED` and `ACTIVE_ENERGY_BURNED`).
 - **Balance** is eaten minus used. A negative number is a deficit, a positive

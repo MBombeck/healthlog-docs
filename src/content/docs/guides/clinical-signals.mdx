@@ -24,12 +24,20 @@ the app applies. See the [non-diagnostic standard](/explanation/non-diagnostic-s
 
 ## Mental-wellbeing self-checks
 
-The mental-wellbeing module is available by default and can be turned off under
-**Settings > Modules**; with it off, the `/mental-wellbeing`
-page is hidden and the assessment routes refuse server-side. With it on, the
-page leads with four instrument cards — answer the items, and HealthLog
-computes the total and its published band. Results chart as a trend so you can
-see movement between checks rather than a single snapshot.
+The mental wellbeing page is on by default and can be turned off under
+**Settings > Modules**. With it off, the page is hidden and nothing can be
+recorded for it.
+
+Each questionnaire is a card: its name and what it is about, how many
+questions it has, and when you last filled it in. If you set a check-up
+reminder for a questionnaire, the card also says when it is due. Tap the card
+and the first question opens.
+
+The card does not show your last result. Seeing the previous score right
+before you answer pulls the new answers toward it, so you start each check
+without it. Your results, the trend and the dated list are behind **History**
+on the card. HealthLog works out the total and its published band from your
+answers.
 
 - **PHQ-9** (depression) and **GAD-7** (anxiety) — each item scores **0–3**;
   the total falls in a published severity band. The PHQ-9's optional tenth
@@ -40,7 +48,7 @@ see movement between checks rather than a single snapshot.
 - **SCI** (Sleep Condition Indicator) — an eight-item validated sleep
   questionnaire.
 
-All four are shown in each of the ten app languages. Where a published
+All four are shown in each of the app's languages. Where a published
 validated translation may be reproduced, it is used word for word. Otherwise
 the questions are a translation written for HealthLog, marked as not
 validated, with a switch to show the original English wording; a result
@@ -57,7 +65,7 @@ sources only** — no paraphrased questionnaires, no invented bands.
   data — see [encryption at rest](/explanation/encryption-at-rest/).
 - **You stay in control.** The module ships enabled, but nothing is recorded
   unless you fill in a check-in, and turning the module off hides the page and
-  refuses the routes.
+  stops it from accepting answers.
 
 ### Check-ins on a rhythm
 

@@ -62,19 +62,20 @@ WHOOP_WEBHOOK_SECRET="$(openssl rand -hex 32)"
 
 - `WHOOP_REDIRECT_URI` — overrides the derived
   `${NEXT_PUBLIC_APP_URL}/api/whoop/callback` when the public URL differs.
-- `WHOOP_WEBHOOK_SECRET` — used twice: as the **trailing path segment** of the
-  webhook URL you register in the WHOOP console, and as the key HealthLog
-  verifies the WHOOP HMAC body signature against. Set the WHOOP console webhook
-  to:
+- `WHOOP_WEBHOOK_SECRET` is the trailing path segment of the webhook URL you
+  register in the WHOOP console. Set the WHOOP console webhook to:
 
   ```
   https://your-instance.example.com/api/whoop/webhook/<WHOOP_WEBHOOK_SECRET>
   ```
 
-  WHOOP signs each body (`X-WHOOP-Signature` + `X-WHOOP-Signature-Timestamp`,
-  HMAC-SHA256); the handler rejects deliveries older than five minutes and
-  validates the signature before processing. Without a webhook, WHOOP still
-  syncs on the safety-net cron pull — only the near-real-time push is lost.
+  WHOOP also signs each body (`X-WHOOP-Signature` and
+  `X-WHOOP-Signature-Timestamp`, HMAC-SHA256) with the client secret of the
+  WHOOP app the webhook is registered on. There is no separate signing key to
+  set: HealthLog checks the signature against the client secret you pasted in
+  Settings and rejects a delivery that does not verify or is older than five
+  minutes. Without a webhook, WHOOP still syncs on the hourly pull, and only
+  the near-real-time push is lost.
 
 Both variables are already on the compose `environment:` whitelist — set them
 in `.env` and restart. The integration card can warn about a callback origin that differs from the address in the browser; [troubleshooting](/self-hosting/troubleshooting/#oauth-callbacks-land-on-localhost-or-the-wrong-host) says when that check works.
@@ -85,6 +86,43 @@ WHOOP is the canonical source for recovery, strain, and the HRV / resting-heart-
 inputs that feed the [health scores](/explanation/health-scores/). When two
 sources report the same vital, the [source ladder](/guides/source-priority/)
 decides display; a recovery strap leads the sleep and HRV ladders.
+
+A connection also brings WHOOP's own sleep debt. WHOOP works out how much of
+tonight's sleep need comes from sleep you missed. HealthLog stores that figure
+per night and shows it on the sleep-debt card on the sleep page, in the
+dashboard summary and to the Coach. It is shown while it is fresh, up to 36
+hours after the night it belongs to. After that, or when you were not wearing
+the band, HealthLog's own balance takes over. The two are never shown side by
+side.
+
+The steps of a WHOOP day arrive as a day total. WHOOP is last in the order for
+steps, so a day your phone or watch counted keeps their total and nothing is
+counted twice.
+
+A workout WHOOP recorded shows its strain among the workout's figures, also
+when Apple Health recorded the same session. Its effort zones are drawn against
+the maximum heart rate WHOOP holds for you, where HealthLog would otherwise
+estimate one from your age.
+
+None of this needs a reconnect. WHOOP serves the steps under the access a
+connection already has.
+
+### Which sleep debt you see
+
+Open **Settings > Sources** and find **Sleep debt**. The list has your devices
+and **Computed**, HealthLog's own balance from your nights. The first entry
+that has a figure right now is the one you see. The device comes first by
+default. Move **Computed** to the top if you would rather read HealthLog's
+balance every day.
+
+### Naps
+
+WHOOP scores a nap like a night. HealthLog keeps a nap as a nap: the stage
+composition on the sleep page shows it as its own **Nap** part of the day, and
+it is never added to the night before or after it. The sleep score, last night's figures, the sleep tile and the
+doctor report all describe the main night alone. Only the sleep debt counts a
+nap, because a nap pays some of it back. See
+[the night timeline](/guides/sleep-night-timeline/#naps).
 
 ## Disconnect
 
