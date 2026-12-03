@@ -325,6 +325,11 @@ h1#_top {
 starlight-toc h2 {
 	font-size: var(--sl-text-sm);
 }
+/* An outline entry is a 24 px target at least, also in 12 px type. */
+starlight-toc nav a {
+	padding-block: 0.25rem;
+	line-height: 1.5;
+}
 site-search button[data-open-modal] {
 	border-radius: var(--hl-radius-control);
 }
