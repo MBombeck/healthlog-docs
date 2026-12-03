@@ -5,6 +5,7 @@ sidebar:
   order: 28
 ---
 
+import { Image } from 'astro:assets';
 import settingsModules from '../../../assets/screenshots/settings-modules.png';
 import settingsHealthScore from '../../../assets/screenshots/settings-health-score.png';
 import settingsNotifications from '../../../assets/screenshots/settings-notifications.png';
@@ -65,7 +66,7 @@ writes text for you; see
 [When AI is not available](/guides/ai-providers/#when-ai-is-not-available).
 
 <figure>
-  <img src={settingsModules.src} alt="Settings page 'What you track': a list of module rows for cycle, mood, glucose, lab results, illness, sleep, workouts, recovery and achievements, each with a one-line description and a switch that is on" />
+  <Image src={settingsModules} alt="Settings page 'What you track': a list of module rows for cycle, mood, glucose, lab results, illness, sleep, workouts, recovery and achievements, each with a one-line description and a switch that is on" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The module switches. Turning one off removes it from the navigation, the tiles and the insights, and leaves the data it holds untouched.</figcaption>
 </figure>
 
@@ -98,7 +99,7 @@ under [Connections, Integrations](#integrations). See
 [Reminder channels](/guides/reminder-channels/).
 
 <figure>
-  <img src={settingsNotifications.src} alt="Settings, Notifications: cards for the daily mood reminder, 'Remind me later' with its length, the low-stock alert with its two thresholds, and the proactive Coach, each with a switch" />
+  <Image src={settingsNotifications} alt="Settings, Notifications: cards for the daily mood reminder, 'Remind me later' with its length, the low-stock alert with its two thresholds, and the proactive Coach, each with a switch" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The top of the Notifications page. The per-channel table is the last group on it.</figcaption>
 </figure>
 
@@ -110,7 +111,7 @@ Which pillars count toward the composite score. See
 [Composite health score](/explanation/composite-health-score/).
 
 <figure>
-  <img src={settingsHealthScore.src} alt="Health score settings page: a card explaining what counts toward the score, a choice between starting from all pillars or a saved selection, and pillar rows for blood pressure, glycaemia, lipids and activity, each with a switch" />
+  <Image src={settingsHealthScore} alt="Health score settings page: a card explaining what counts toward the score, a choice between starting from all pillars or a saved selection, and pillar rows for blood pressure, glycaemia, lipids and activity, each with a switch" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>Choosing which pillars move the number. A pillar switched off here is still recorded and still shown everywhere else in the app.</figcaption>
 </figure>
 

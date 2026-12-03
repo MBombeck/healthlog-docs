@@ -5,6 +5,7 @@ sidebar:
   order: 25
 ---
 
+import { Image } from 'astro:assets';
 import documentsWrench from '../../../assets/screenshots/documents-wrench.png';
 
 The Documents module is a flat, encrypted, searchable store for the paper
@@ -27,7 +28,7 @@ An imported document's detail sheet names where it came from, for example
 **Imported from Paperless-ngx · ID 412**.
 
 <figure>
-  <img src={documentsWrench.src} alt="Documents page with two documents, a search field and filters, and the wrench menu open over it: 'Customize view' under Display and 'Scheduled doctor report' under Data" />
+  <Image src={documentsWrench} alt="Documents page with two documents, a search field and filters, and the wrench menu open over it: 'Customize view' under Display and 'Scheduled doctor report' under Data" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The Documents page with the wrench menu open. It holds the display settings and the scheduled doctor report.</figcaption>
 </figure>
 

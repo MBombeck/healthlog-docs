@@ -5,6 +5,7 @@ sidebar:
   order: 6
 ---
 
+import { Image } from 'astro:assets';
 import bloodPressureTarget from '../../../assets/screenshots/blood-pressure-target.png';
 
 HealthLog charts blood pressure against reference ranges so a reading reads in
@@ -36,8 +37,8 @@ at an office systolic BP ≥ 140 mmHg or diastolic ≥ 90 mmHg, graded:
 BP-based grades.)
 
 <figure>
-  <img src={bloodPressureTarget.src} alt="Blood-pressure target card on a phone in dark theme: banded systolic and diastolic scales with a marker sitting in the green band, a Normal verdict chip, a 30-day average of 121 over 74, seven of seven readings in range, a link reading 'Source: ESH 2023', and a paragraph explaining pulse pressure and mean arterial pressure" width="360" />
-  <figcaption>How the bands reach the reader: the current value against the reference scale, the verdict, and a link to the guideline the bands come from.</figcaption>
+  <Image src={bloodPressureTarget} alt="Blood-pressure target card on a phone: banded systolic and diastolic scales, each with a marker in its green band, the 30-day average, seven of seven readings in range and a link reading 'Source ESH 2023'. Below it are pulse pressure and mean pressure, and the assessment paragraph." width={360} densities={[1, 2]} />
+  <figcaption>How the bands reach the reader: the latest value on the reference scale, how many recent readings were in range, and a link to the guideline the bands come from.</figcaption>
 </figure>
 
 ## By time of day

@@ -7,6 +7,7 @@ sidebar:
 
 This page walks through what actually happens between the moment you open the **Insights** page and the moment you read a generated sentence. It complements the [feature catalogue's AI section](/features/#ai-coach--insights), which lists what's there; this page explains how the pieces fit together.
 
+import { Image } from 'astro:assets';
 import coachPipeline from "../../../assets/diagrams/02-coach-pipeline.svg";
 import insightsOverview from "../../../assets/screenshots/insights-overview.png";
 import insightsDailyBriefing from "../../../assets/screenshots/insights-daily-briefing.png";
@@ -37,7 +38,7 @@ The nightly jobs ask the same question before they write anything. The briefing,
 Per-metric status notes are stored encrypted, one per metric and language.
 
 <figure>
-  <img src={insightsOverview.src} alt="Top of the Insights page: five score rings for readiness, the sleep score, health, strain and the cycle, then the daily briefing paragraph and the signals of the day" />
+  <Image src={insightsOverview} alt="Top of the Insights page: five score rings for readiness, the sleep score, health, strain and the cycle, then the daily briefing paragraph and the signals of the day" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The head of the Insights page: the scores in one row, then the briefing. The instance that was captured had no AI provider configured, so the narrative here is seeded text rather than a model response.</figcaption>
 </figure>
 
@@ -57,7 +58,7 @@ blood glucose with the same hours of earlier days, so a morning fasting reading
 is no longer set against whole-day averages.
 
 <figure>
-  <img src={insightsDailyBriefing.src} alt="Daily briefing: a paragraph on the day, then three signals of the day covering blood pressure, sleep and resting heart rate, each with a line of advice, and the start of the key findings" />
+  <Image src={insightsDailyBriefing} alt="Daily briefing: a paragraph on the day, then three signals of the day covering blood pressure, sleep and resting heart rate, each with a line of advice, and four key findings on blood pressure, weight, medication adherence and mood" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The rendered briefing: the paragraph, the signals of the day, and the key findings below. The text in this capture is seeded, not generated.</figcaption>
 </figure>
 

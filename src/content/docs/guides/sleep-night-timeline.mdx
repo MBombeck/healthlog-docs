@@ -5,6 +5,7 @@ sidebar:
   order: 33
 ---
 
+import { Image } from 'astro:assets';
 import sleepNightLines from '../../../assets/screenshots/sleep-night-lines.png';
 
 The **Night timeline** card sits at the top of the sleep page
@@ -35,7 +36,7 @@ room was like when you woke at four. Two lines fit at a time. Each has its own
 scale, and the switch shows the range its line spans.
 
 <figure>
-  <img src={sleepNightLines.src} alt="Night timeline with the stages of one night as blocks from deep at the bottom to awake at the top, and two lines drawn over them: pulse, which rises in REM and at each awakening, and HRV, which is highest in deep sleep" />
+  <Image src={sleepNightLines} alt="Night timeline with the stages of one night as blocks from deep at the bottom to awake at the top, and two lines drawn over them: pulse, which rises in REM and at each awakening, and HRV, which is highest in deep sleep" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>One night with pulse and HRV switched on. The switches under the chart show the range each line spans.</figcaption>
 </figure>
 

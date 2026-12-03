@@ -3,6 +3,9 @@ title: What HealthLog is
 description: An overview of HealthLog, a self-hosted health tracking PWA with a native iOS client, device sync, multi-provider AI Insights, and a clinician-ready export.
 ---
 
+import { Image } from 'astro:assets';
+import demoMode from '../../assets/screenshots/demo-mode.png';
+
 HealthLog is a self-hosted personal health tracker that runs from a single
 `docker compose up`. It covers the metrics most people actually log (weight,
 blood pressure, pulse, body composition, blood glucose, sleep, mood, menstrual
@@ -22,6 +25,11 @@ judgement to a clinician. See the [non-diagnostic standard](/explanation/non-dia
 Try the [live demo](https://demo.healthlog.dev) to see what a working install
 looks like, or jump straight to
 [Self-host in 10 minutes](/getting-started/self-host-in-10-minutes/).
+
+<figure>
+  <Image src={demoMode} alt="The HealthLog dashboard in the live demo. A strip across the top says that changes are not saved. Below it are two things to look at today, three score rings for health, sleep and readiness, five tiles with 7-day and 30-day averages, and the weight chart." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The live demo is an ordinary install in demo mode. Sign in with `demo` and `demo123demo123`; nothing you change there is kept.</figcaption>
+</figure>
 
 ## What it does
 

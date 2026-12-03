@@ -5,6 +5,7 @@ sidebar:
   order: 16
 ---
 
+import { Image } from 'astro:assets';
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import nutrientsMeals from '../../../assets/screenshots/nutrients-meals.png';
 
@@ -163,7 +164,7 @@ Where you see them:
   totals.
 
 <figure>
-  <img src={nutrientsMeals.src} alt="The Meals section of the Nutrients page: for each of the last days, four meals with their time, their name, and their energy and protein on one line" />
+  <Image src={nutrientsMeals} alt="The Meals section of the Nutrients page: for each of the last days, four meals with their time, their name, and their energy and protein on one line" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The last week's meals, per day. A meal opens to what it held and what was measured after it.</figcaption>
 </figure>
 

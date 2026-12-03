@@ -5,6 +5,7 @@ sidebar:
   order: 20
 ---
 
+import { Image } from 'astro:assets';
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import mentalWellbeingCards from '../../../assets/screenshots/mental-wellbeing-cards.png';
 
@@ -35,7 +36,7 @@ reminder for a questionnaire, the card also says when it is due. Tap the card
 and the first question opens.
 
 <figure>
-  <img src={mentalWellbeingCards.src} alt="Mental wellbeing page with one card each for PHQ-9, GAD-7, WHO-5 and SCI: the topic, the number of questions, when it was last filled in, for WHO-5 also when it is next due, and the buttons History and Fill in" />
+  <Image src={mentalWellbeingCards} alt="Mental wellbeing page with one card each for PHQ-9, GAD-7, WHO-5 and SCI: the topic, the number of questions, when it was last filled in, for WHO-5 also when it is next due, and the buttons History and Fill in" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>One card per questionnaire. The last result is not on the card; it is behind History.</figcaption>
 </figure>
 

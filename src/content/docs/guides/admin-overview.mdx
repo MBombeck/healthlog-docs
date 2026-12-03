@@ -5,6 +5,7 @@ sidebar:
   order: 29
 ---
 
+import { Image } from 'astro:assets';
 import adminSystemStatus from '../../../assets/screenshots/admin-system-status.png';
 import adminBackups from '../../../assets/screenshots/admin-backups.png';
 
@@ -81,7 +82,7 @@ run was still busy at the time. See
 [Sparse hours](/insights/intraday-pulse/#sparse-hours).
 
 <figure>
-  <img src={adminSystemStatus.src} alt="Admin System status page: a two-hour host-load chart with disk, load and memory, then a card with the database connected, the heap limit, the start time, the number of users and measurements, active sessions, the job worker running and geo data off" />
+  <Image src={adminSystemStatus} alt="Admin System status page: a two-hour host-load chart with load and memory, then a card with the database connected, the heap limit, the start time, the number of users and measurements, active sessions, the job worker running and geo data off" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The runtime card an operator checks first.</figcaption>
 </figure>
 
@@ -371,7 +372,7 @@ to delete them. See
 [Which account has no copy](/guides/backups/#which-account-has-no-copy).
 
 <figure>
-  <img src={adminBackups.src} alt="Admin Backups page: a 'Recovery readiness' list with a row each for the database dump, weekly account copies, off-host copies, the restore drill, off-host backup, dumps in the bucket and the recovery kit, each marked done or open, above the list of backups" />
+  <Image src={adminBackups} alt="Admin Backups page: a 'Recovery readiness' list with a row each for the database dump, weekly account copies, off-host copies, the restore drill, off-host backup, dumps in the bucket and the recovery kit, each marked done or open, above the list of backups" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>Recovery readiness judges whether this server could be put back after a loss, from every backup it makes. The captured instance had no off-host bucket, so those rows are open.</figcaption>
 </figure>
 

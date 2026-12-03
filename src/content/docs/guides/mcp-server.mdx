@@ -5,6 +5,7 @@ sidebar:
   order: 20
 ---
 
+import { Image } from 'astro:assets';
 import { Steps } from '@astrojs/starlight/components';
 import settingsMcp from '../../../assets/screenshots/settings-mcp.png';
 
@@ -56,7 +57,7 @@ In the app, open **Settings > MCP connector**. The card has three parts:
 - **Connector tokens**: manual connector tokens (next section).
 
 <figure>
-  <img src={settingsMcp.src} alt="MCP connector settings: the remote MCP endpoint with an Off chip, a read-only connector URL, an empty 'Connected assistants' panel, and a 'Connector tokens' card explaining that new tokens can only read" />
+  <Image src={settingsMcp} alt="MCP connector settings: the remote MCP endpoint with an Off chip, a read-only connector URL, an empty 'Connected assistants' panel, and a 'Connector tokens' card explaining that new tokens can only read" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The MCP page with the endpoint still switched off and no assistant connected yet. The connector URL shows the address of the server you are signed in to; the one in the picture is an example.</figcaption>
 </figure>
 

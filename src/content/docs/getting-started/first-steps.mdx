@@ -5,8 +5,10 @@ sidebar:
   order: 3
 ---
 
+import { Image } from 'astro:assets';
 import { Steps } from '@astrojs/starlight/components';
 import firstRun from '../../../assets/screenshots/first-run.png';
+import serverSetup from '../../../assets/screenshots/server-setup.png';
 import tourStep from '../../../assets/screenshots/tour-step.png';
 import settingsIntegrations from '../../../assets/screenshots/settings-integrations.png';
 
@@ -52,6 +54,11 @@ The owner then makes five decisions, in this order:
 
 </Steps>
 
+<figure>
+  <Image src={serverSetup} alt="The first of the five server decisions, 'Add a second factor': a passkey, selected, with a field for the account password to confirm it, and an authenticator app as the other choice. Below are the buttons Later and Add passkey. The step bar on top names Account, Sign-ups, Notifications, AI and Recovery kit, and Finish later sits in the corner." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The first decision. Every page of the setup is built like this one.</figcaption>
+</figure>
+
 **Admin > Setup** lists the five decisions with their current values, so you
 can see at any time what was chosen and change it.
 
@@ -63,7 +70,7 @@ done and does not ask. A demo deploy does not ask either.
 Every new account answers four parts. It takes about two minutes.
 
 <figure>
-  <img src={firstRun.src} alt="The first page of an account's setup: a step bar with the four parts You, Sources, Reminders and AI, the question 'Who is this record for?' with the answers Me, Someone I look after and Both, the medical disclaimer with a checkbox, and a Continue button" />
+  <Image src={firstRun} alt="The first page of an account's setup: a step bar with the four parts You, Sources, Reminders and AI, the question 'Who is this record for?' with the answers Me, Someone I look after and Both, the medical disclaimer with a checkbox, and a Continue button" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The first question. The bar on top shows the four parts.</figcaption>
 </figure>
 
@@ -120,7 +127,7 @@ After setup, a short tour points at five things, one sentence each:
 You can leave it at any step. If you do, it picks up where you stopped.
 
 <figure>
-  <img src={tourStep.src} alt="The dashboard dimmed, with the row of tiles highlighted and a small card over it: 'Step 1 of 5', 'Your dashboard', one sentence, a Skip tour link and a Next button" />
+  <Image src={tourStep} alt="The dashboard dimmed, with the row of tiles highlighted and a small card over it: 'Step 1 of 5', 'Your dashboard', one sentence, a Skip tour link and a Next button" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The first of the five steps.</figcaption>
 </figure>
 
@@ -144,8 +151,8 @@ channels, showing only what is set up. Each row says **Active**, **Error** or
 **Off** and opens to the details. **Add** at the top offers the rest.
 
 <figure>
-  <img src={settingsIntegrations.src} alt="Settings, Integrations: a 'Data sources' list with Apple Health and HealthLog Sync, each with the time of its last delivery and an Active chip, a 'Delivery channels' list that is still empty, and an Add button at the top" />
-  <figcaption>Integrations as two lists. This account has two sources and no delivery channel yet.</figcaption>
+  <Image src={settingsIntegrations} alt="Settings, Integrations: a 'Data sources' list with Apple Health and HealthLog Sync, each with the time of its last delivery and an Active chip, a 'Delivery channels' list with ntfy, also Active, and an Add button at the top" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>Integrations as two lists. This account has two sources and one delivery channel.</figcaption>
 </figure>
 
 ## Tour the admin panel

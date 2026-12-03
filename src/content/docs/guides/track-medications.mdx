@@ -5,6 +5,7 @@ sidebar:
   order: 6
 ---
 
+import { Image } from 'astro:assets';
 import { Steps } from '@astrojs/starlight/components';
 import medicationHistory from '../../../assets/screenshots/medication-history.png';
 
@@ -71,7 +72,7 @@ The detail page that follows has the tabs **Overview**, **History**, **Effect**
 load on demand.
 
 <figure>
-  <img src={medicationHistory.src} alt="Medication detail page on a phone: Magnesium, 400 mg, active, every day at 08:00 PM, the tabs Overview, History and Settings, 100 per cent adherence over 90 days, a 'Log past dose' button, and a list of days by week, each with a check" width="360" />
+  <Image src={medicationHistory} alt="Medication detail page on a phone: Magnesium, 400 mg, active, every day at 08:00 PM, the tabs Overview, History and Settings, 100 per cent adherence over 90 days, a 'Log past dose' button, and a list of days by week, each with a check" width={360} densities={[1, 2]} />
   <figcaption>The History tab of one medication: the adherence figure over the chosen window, and the days it is read from.</figcaption>
 </figure>
 

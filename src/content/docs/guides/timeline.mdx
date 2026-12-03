@@ -5,6 +5,7 @@ sidebar:
   order: 3
 ---
 
+import { Image } from 'astro:assets';
 import timelineWide from '../../../assets/screenshots/timeline-wide.png';
 
 The timeline puts the years side by side: conditions, allergies, medications,
@@ -43,7 +44,7 @@ page grows with it, up to 2200 px, so a year of entries is spread out and not
 squeezed into a column. Every other page keeps its usual width.
 
 <figure>
-  <img src={timelineWide.src} alt="The timeline on a wide screen over three months: lanes for life events, illness, medications, vaccinations, visits, lab results and the cycle, above lines for blood pressure, weight and resting heart rate, with today marked at the right edge" />
+  <Image src={timelineWide} alt="The timeline on a wide screen over three months: lanes for life events, illness, medications, vaccinations, visits, lab results and the cycle, above lines for blood pressure, weight and resting heart rate, with today marked at the right edge" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>Three months on a 1920 px window. The axis ends at today.</figcaption>
 </figure>
 

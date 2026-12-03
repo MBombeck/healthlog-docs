@@ -5,6 +5,7 @@ sidebar:
   order: 3
 ---
 
+import { Image } from 'astro:assets';
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import dashboardToday from '../../../assets/screenshots/dashboard-today.png';
 
@@ -39,7 +40,7 @@ number comes from.
   here as a calm card (see below).
 
 <figure>
-  <img src={dashboardToday.src} alt="HealthLog dashboard: two rows that ask for attention, a check-up that is due and a visit tomorrow, three score rings for health, sleep and readiness, a row of tiles for blood pressure, resting heart rate, weight, HRV and mood with their 7-day and 30-day averages, and the start of the weight chart" />
+  <Image src={dashboardToday} alt="HealthLog dashboard: two rows that ask for attention, a check-up that is due and a visit tomorrow, three score rings for health, sleep and readiness, a row of tiles for resting heart rate, weight, blood pressure, HRV and mood with their 7-day and 30-day averages, and the start of the weight chart" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The start page: what needs a look today, the three scores, the tiles and the first chart.</figcaption>
 </figure>
 

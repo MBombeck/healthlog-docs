@@ -5,6 +5,7 @@ sidebar:
   order: 1
 ---
 
+import { Image } from 'astro:assets';
 import iosDashboard from '../../../assets/ios/ios-dashboard.png';
 import iosInsights from '../../../assets/ios/ios-insights.png';
 import iosMedicationDetail from '../../../assets/ios/ios-medication-detail.png';
@@ -15,10 +16,10 @@ HealthLog ships a native [SwiftUI](https://developer.apple.com/xcode/swiftui/) i
 The iOS source lives in its own repository: [github.com/MBombeck/healthlog-iOS](https://github.com/MBombeck/healthlog-iOS).
 
 <div style="display:flex;gap:0.75rem;overflow-x:auto;padding:0.5rem 0;">
-  <img src={iosDashboard.src} alt="HealthLog iOS dashboard with health-score ring, medication compliance, and vital-sign tiles" width="220" />
-  <img src={iosInsights.src} alt="HealthLog iOS insights tab with AI coach prompt and blood-pressure reference ranges" width="220" />
-  <img src={iosMedicationDetail.src} alt="HealthLog iOS medication detail with 30-day compliance ring and intake-status track" width="220" />
-  <img src={iosMoodEntry.src} alt="HealthLog iOS mood-entry sheet with five mood faces" width="220" />
+  <Image src={iosDashboard} alt="HealthLog iOS dashboard with health-score ring, medication compliance, and vital-sign tiles" width={220} densities={[1, 2]} />
+  <Image src={iosInsights} alt="HealthLog iOS insights tab with AI coach prompt and blood-pressure reference ranges" width={220} densities={[1, 2]} />
+  <Image src={iosMedicationDetail} alt="HealthLog iOS medication detail with 30-day compliance ring and intake-status track" width={220} densities={[1, 2]} />
+  <Image src={iosMoodEntry} alt="HealthLog iOS mood-entry sheet with five mood faces" width={220} densities={[1, 2]} />
 </div>
 
 ## Requirements

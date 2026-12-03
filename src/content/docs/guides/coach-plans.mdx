@@ -5,6 +5,7 @@ sidebar:
   order: 24
 ---
 
+import { Image } from 'astro:assets';
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import coachConversation from '../../../assets/screenshots/coach-conversation.png';
 
@@ -14,7 +15,7 @@ start winding down; target: lights out by 23:00." Plans give a conversation a
 shape you can keep, instead of advice that scrolls away.
 
 <figure>
-  <img src={coachConversation.src} alt="Coach page in the web app: a question about how the week's recovery went, a collapsed 'Thought process' line, the answer in three short paragraphs, the list of conversations on the right, and the message field at the foot of the page" />
+  <Image src={coachConversation} alt="Coach page in the web app: a question about how the week's recovery went, a collapsed 'Thought process' line, the answer in three short paragraphs, the list of conversations on the right, and the message field at the foot of the page" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>A Coach conversation. The collapsed line above the answer lists what the answer was built from. No proposal card is in this frame; a plan proposal needs a live AI provider, and the captured instance had none.</figcaption>
 </figure>
 
