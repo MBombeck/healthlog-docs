@@ -6,6 +6,9 @@ sidebar:
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import firstRun from '../../../assets/screenshots/first-run.png';
+import tourStep from '../../../assets/screenshots/tour-step.png';
+import settingsIntegrations from '../../../assets/screenshots/settings-integrations.png';
 
 A new server asks a few questions before it is ready, and so does every new
 account. Each question has a page of its own with a step bar on top, **Finish
@@ -59,6 +62,11 @@ done and does not ask. A demo deploy does not ask either.
 
 Every new account answers four parts. It takes about two minutes.
 
+<figure>
+  <img src={firstRun.src} alt="The first page of an account's setup: a step bar with the four parts You, Sources, Reminders and AI, the question 'Who is this record for?' with the answers Me, Someone I look after and Both, the medical disclaimer with a checkbox, and a Continue button" />
+  <figcaption>The first question. The bar on top shows the four parts.</figcaption>
+</figure>
+
 <Steps>
 
 1. **About the record.** Who it is for: you, someone you look after, or both.
@@ -111,6 +119,11 @@ After setup, a short tour points at five things, one sentence each:
 
 You can leave it at any step. If you do, it picks up where you stopped.
 
+<figure>
+  <img src={tourStep.src} alt="The dashboard dimmed, with the row of tiles highlighted and a small card over it: 'Step 1 of 5', 'Your dashboard', one sentence, a Skip tour link and a Next button" />
+  <figcaption>The first of the five steps.</figcaption>
+</figure>
+
 ## Finding things on a page
 
 Pages are built the same way throughout, so what you learn on one holds on the
@@ -129,6 +142,11 @@ last group on that page.
 **Settings > Integrations** is two lists, your data sources and your delivery
 channels, showing only what is set up. Each row says **Active**, **Error** or
 **Off** and opens to the details. **Add** at the top offers the rest.
+
+<figure>
+  <img src={settingsIntegrations.src} alt="Settings, Integrations: a 'Data sources' list with Apple Health and HealthLog Sync, each with the time of its last delivery and an Active chip, a 'Delivery channels' list that is still empty, and an Add button at the top" />
+  <figcaption>Integrations as two lists. This account has two sources and no delivery channel yet.</figcaption>
+</figure>
 
 ## Tour the admin panel
 

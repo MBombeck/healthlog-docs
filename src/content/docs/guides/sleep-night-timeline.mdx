@@ -5,6 +5,8 @@ sidebar:
   order: 33
 ---
 
+import sleepNightLines from '../../../assets/screenshots/sleep-night-lines.png';
+
 The **Night timeline** card sits at the top of the sleep page
 (**Insights**, **Sleep**). It draws one night's sleep stages in the order they
 happened, one lane per stage the night holds, with **Awake** at the top and
@@ -31,6 +33,11 @@ and room temperature. Switch one on and it is drawn as a line over the stages,
 so you can see what your pulse did while you were in deep sleep or what the
 room was like when you woke at four. Two lines fit at a time. Each has its own
 scale, and the switch shows the range its line spans.
+
+<figure>
+  <img src={sleepNightLines.src} alt="Night timeline with the stages of one night as blocks from deep at the bottom to awake at the top, and two lines drawn over them: pulse, which rises in REM and at each awakening, and HRV, which is highest in deep sleep" />
+  <figcaption>One night with pulse and HRV switched on. The switches under the chart show the range each line spans.</figcaption>
+</figure>
 
 Point at the chart, or tap it, to read the stage and each line's value at that
 moment. A reading that exists only as one figure for the whole night, with no

@@ -81,8 +81,8 @@ run was still busy at the time. See
 [Sparse hours](/insights/intraday-pulse/#sparse-hours).
 
 <figure>
-  <img src={adminSystemStatus.src} alt="Admin System Status page: a two-hour host-load chart plotting load average against memory, then a status card with database connected, the process start time, one user, 4,141 measurements, no active API tokens, one active session, the job worker running, and a geo-data row advising that GeoLite2 databases be mounted" />
-  <figcaption>The runtime card an operator checks first. The geo-data row is amber here because no offline database was mounted on the captured instance.</figcaption>
+  <img src={adminSystemStatus.src} alt="Admin System status page: a two-hour host-load chart with disk, load and memory, then a card with the database connected, the heap limit, the start time, the number of users and measurements, active sessions, the job worker running and geo data off" />
+  <figcaption>The runtime card an operator checks first.</figcaption>
 </figure>
 
 ### Failing background jobs
@@ -371,8 +371,8 @@ to delete them. See
 [Which account has no copy](/guides/backups/#which-account-has-no-copy).
 
 <figure>
-  <img src={adminBackups.src} alt="Admin Backups page: an upload-backup panel that validates a JSON file, a table with one row showing the user, a weekly automatic snapshot of 3.00 MB and its timestamp with download and restore actions, a 90-day retention note, and a 'Backup now' button" />
-  <figcaption>The snapshot table with its download and restore actions. The single row here was made by pressing Backup now; a fresh instance shows an empty table until the weekly job has run.</figcaption>
+  <img src={adminBackups.src} alt="Admin Backups page: a 'Recovery readiness' list with a row each for the database dump, weekly account copies, off-host copies, the restore drill, off-host backup, dumps in the bucket and the recovery kit, each marked done or open, above the list of backups" />
+  <figcaption>Recovery readiness judges whether this server could be put back after a loss, from every backup it makes. The captured instance had no off-host bucket, so those rows are open.</figcaption>
 </figure>
 
 ## Encryption

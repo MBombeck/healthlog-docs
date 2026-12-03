@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import nutrientsMeals from '../../../assets/screenshots/nutrients-meals.png';
 
 Fluid intake, dietary energy, the macronutrients, alcohol and the vitamins and
 minerals your device or food tracker records have a home in the **Nutrients**
@@ -160,6 +161,11 @@ Where you see them:
   (breakfast, lunch, dinner or snack), or just "Meal".
 - **Insights > Nutrients** lists the last week's meals per day, under the
   totals.
+
+<figure>
+  <img src={nutrientsMeals.src} alt="The Meals section of the Nutrients page: for each of the last days, four meals with their time, their name, and their energy and protein on one line" />
+  <figcaption>The last week's meals, per day. A meal opens to what it held and what was measured after it.</figcaption>
+</figure>
 
 Open a meal to see what it held and what was measured afterwards, under
 **After the meal**: heart rate, glucose (with the glucose module on) and the

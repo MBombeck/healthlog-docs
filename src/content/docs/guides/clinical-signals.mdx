@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import mentalWellbeingCards from '../../../assets/screenshots/mental-wellbeing-cards.png';
 
 HealthLog's clinical signals are **additive**. They sit beside your
 existing tracking rather than replacing it — use the ones that fit how you
@@ -32,6 +33,11 @@ Each questionnaire is a card: its name and what it is about, how many
 questions it has, and when you last filled it in. If you set a check-up
 reminder for a questionnaire, the card also says when it is due. Tap the card
 and the first question opens.
+
+<figure>
+  <img src={mentalWellbeingCards.src} alt="Mental wellbeing page with one card each for PHQ-9, GAD-7, WHO-5 and SCI: the topic, the number of questions, when it was last filled in, for WHO-5 also when it is next due, and the buttons History and Fill in" />
+  <figcaption>One card per questionnaire. The last result is not on the card; it is behind History.</figcaption>
+</figure>
 
 The card does not show your last result. Seeing the previous score right
 before you answer pulls the new answers toward it, so you start each check
