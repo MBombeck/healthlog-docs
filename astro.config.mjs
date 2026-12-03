@@ -72,6 +72,8 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'HealthLog documentation: a health record you run yourself' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.healthlog.dev/og-docs.png' } },
+				// The one font file nearly every page needs (src/styles/custom.css).
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/inter-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: true } },
 				// Visit counting with the self-hosted Rybbit server, no consent banner:
 				// nothing is stored on the device (public/analytics.js).
 				{ tag: 'script', attrs: { src: '/analytics.js', defer: true } },
@@ -83,8 +85,26 @@ export default defineConfig({
 			customCss: ['./src/styles/custom.css'],
 			expressiveCode: {
 				themes: ['github-dark-default', 'github-light'],
+				// A code block is the same card as everything else: the card
+				// surface, a hairline, 12 px corners, no shadow (custom.css).
+				useStarlightUiThemeColors: true,
 				styleOverrides: {
-					borderRadius: '0.5rem',
+					borderRadius: '0.75rem',
+					borderColor: 'var(--hl-border)',
+					codeBackground: 'var(--hl-card)',
+					codeLineHeight: '1.6',
+					frames: {
+						editorBackground: 'var(--hl-card)',
+						terminalBackground: 'var(--hl-card)',
+						editorTabBarBackground: 'var(--hl-card)',
+						editorActiveTabBackground: 'var(--hl-card)',
+						terminalTitlebarBackground: 'var(--hl-card)',
+						editorTabBarBorderBottomColor: 'var(--hl-border)',
+						terminalTitlebarBorderBottomColor: 'var(--hl-border)',
+						editorActiveTabIndicatorTopColor: 'transparent',
+						editorActiveTabIndicatorBottomColor: 'transparent',
+						frameBoxShadowCssValue: 'none',
+					},
 				},
 			},
 			sidebar: [
