@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/csp-hashes.mjs dist csp-hashes.conf",
+    "build": "astro build && node scripts/csp-hashes.mjs dist csp-hashes.conf && node scripts/check-site.mjs dist",
     "preview": "astro preview",
     "astro": "astro"
   },

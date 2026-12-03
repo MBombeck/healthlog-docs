@@ -260,6 +260,15 @@ h1#_top {
 	padding: 0.0625rem 0.375rem;
 }
 
+.sl-markdown-content .expressive-code .frame {
+	--ec-codeBg: var(--hl-card);
+	--ec-frm-edBg: var(--hl-card);
+	--ec-frm-trmBg: var(--hl-card);
+	--ec-frm-edTabBarBg: var(--hl-card);
+	--ec-frm-edActTabBg: var(--hl-card);
+	--ec-frm-trmTtbBg: var(--hl-card);
+}
+
 /* Tables: 14 px, hairline rows, a quiet header. */
 .sl-markdown-content table:not(:where(.not-content *)) {
 	font-size: var(--sl-text-sm);
