@@ -1,0 +1,69 @@
+---
+title: Coach and AI
+description: "The instance-level AI controls under Admin, Coach: the Assistant switches, usage levels, the server key, the shared connection and thinking depth."
+---
+
+Seven cards for everything AI-related at the instance level: the
+**Assistant** card, **AI usage levels**, the server key, the central Codex
+connection, provider health, and the two feedback-quality tables. The server
+key drives OpenAI, or Anthropic when its base URL is Anthropic's; it sits at
+the end of every user's chain and needs each user's consent before it is used
+(its base URL is HTTPS-only with an allowlist you can extend through
+`ADMIN_AI_BASE_URL_ALLOWLIST`). The central Codex connection uses the
+device-code flow and is off until connected. Provider health shows, per
+provider type, how many chains are failing and which providers are paused and
+until when. User-side setup is in [AI providers](/guides/ai-providers/).
+
+The Assistant card has a master switch and four switches under it:
+
+| Switch | What it covers |
+| --- | --- |
+| **Assistant enabled** | Every AI feature. Off means nothing is sent to a model, and the four below are off with it. |
+| **Coach** | The Coach chat, upkeep of the Coach's memory, and AI-written nudges. |
+| **Daily Briefing** | The daily briefing, its opening lines elsewhere in the app, and period summaries written by a model. |
+| **Status notes** | The short notes a model writes per reading and metric, workout notes and reaction lines. The largest share of token use. |
+| **Reading documents** | AI reading of stored documents, lab report scans, and turning a typed medication description into a schedule. The largest share of data leaving the server. |
+
+A switch stops the work it covers, not just the text. With a
+switch off, nothing it covers is sent to a model, including background work
+that was queued before you flipped it, and text a model wrote earlier is not
+shown. Nothing is deleted: turn the switch back on and the stored notes come
+back. Readings, charts, scores and correlations load the same whatever these
+switches say. If the server cannot read the switches for a moment, every AI
+feature stays off for that request rather than every one turning on.
+
+**Reading documents** is on by default. Correlations have no switch: they are
+statistics that no model writes, so they always load.
+
+With the master switch off, **Test connection** in a user's AI settings says
+AI is off on this server instead of calling the model.
+
+The **AI usage levels** card sets the highest level an account
+may choose and the level accounts without a choice run at (both standard by
+default), and the hours between status card refreshes after a sync at
+standard (1 to 48; empty uses `AI_SYNC_REGEN_GAP_HOURS`, else 6). The default
+cannot be above the highest level. The provider health card counts accounts
+per level. See [AI usage levels](/guides/ai-providers/#ai-usage-levels).
+
+## Thinking
+
+The Assistant card also decides whether models may think before
+they answer. **Allow deeper thinking** is on by default and covers the Coach,
+the daily briefing and the weekly and monthly summaries. Status notes,
+workout notes, reaction lines, nudges and document reading never think,
+whatever this says. Switched off, no request asks a model to reason, and each
+person's **Thinking depth** in the Coach settings is locked with a sentence
+saying so.
+
+**Highest thinking depth** (**Low**, **Medium** or **High**; **High** by
+default, which means no limit) is the deepest level anyone on the server may
+choose. A person who picked more runs at this level, and the higher options in
+their settings say **(limited by the admin)**.
+
+When the model is yours to pay for, through the server's shared key or the
+shared ChatGPT connection, the Coach thinks at **Medium** at most, whatever
+the two controls allow, and an answer gets a smaller budget: 55,000 tokens, 120
+seconds and eight rounds instead of 165,000 tokens, 200 seconds and sixteen on
+a person's own provider. The background jobs ask for **Low** on your budget. See
+[Thinking depth](/guides/coach-conversations/#thinking-depth) and
+[AI providers](/guides/ai-providers/#reasoning).

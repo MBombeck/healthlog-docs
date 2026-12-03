@@ -5,49 +5,30 @@ sidebar:
   order: 28
 ---
 
-import { Image } from 'astro:assets';
-import settingsModules from '../../../assets/screenshots/settings-modules.png';
-import settingsHealthScore from '../../../assets/screenshots/settings-health-score.png';
-import settingsNotifications from '../../../assets/screenshots/settings-notifications.png';
+Settings has nine groups. This page lists every section in the order of the
+navigation, with one line on what it holds and the page that explains it. On a
+phone the same list opens from the section sheet at the top of Settings.
 
-Settings is split into nine groups. This page lists them in the order the
-navigation shows them, says in a line what each section holds, and links to
-the page that explains it. On a phone the same list opens from the section
-sheet at the top of Settings.
-
-A section that belongs to a tracking module is only listed while that module
-is on, and the operator can switch a module off for the whole instance under
-[Module availability](/guides/admin-overview/#module-availability). Some
-actions ask you to confirm it is you (a second factor or passkey within the
-last five minutes); see
-[Confirming it is you](/guides/sign-in-and-security/#confirming-it-is-you).
+A section that belongs to a module is listed only while that module is on.
+Some actions ask you to
+[confirm it is you](/guides/sign-in-and-security/#confirming-it-is-you).
 
 ## Account
 
 ### Account
 
-Profile (username, display name, email, avatar, height, date of birth,
-language), the identity block for the doctor report (full name, insurer,
-insurance number), time zone, date and time format, metric or imperial units
-and the glucose unit. The **Display** card also holds the theme: light, dark,
-or **System**, which follows the device and is what a new account starts with,
-and **Counts in the navigation**: the number of doses and checkups due beside
-**Medications** and **Care** in the sidebar and the **More** menu. Switch it
-off to keep the navigation free of numbers.
-The **Setup** card lists what is still open from your first run and lets you
-answer its questions again. See [First steps](/getting-started/first-steps/#what-is-still-open)
-and [the time zone model](/explanation/timezone-model/).
+Profile, units, time zone, theme and the setup card. See
+[Account settings](/settings/account/).
 
 ### Security
 
-Authenticator app, security keys, recovery codes, passkeys and the password,
-followed by your active sessions, trusted devices and recent security
-activity. See [Sign-in and security](/guides/sign-in-and-security/).
+Second factors, passkeys, the password, sessions and trusted devices. See
+[Sign-in and security](/guides/sign-in-and-security/).
 
 ### Shared access
 
-Who may open your record, which records you may open, managed profiles and the
-log of who opened what. Only reachable while you are in your own record. See
+Who may open your record and which records you may open. Only reachable while
+you are in your own record. See
 [Give another account access](/guides/shared-access/) and
 [Managed profiles](/guides/managed-profiles/).
 
@@ -55,53 +36,24 @@ log of who opened what. Only reachable while you are in your own record. See
 
 ### Modules
 
-One switch per optional area (cycle, mood, sleep, glucose, labs, medications,
-Coach, AI analysis, documents and more). Weight, blood pressure and pulse are
-always on. A module switched off disappears from every page and keeps its data.
-The module rows for medications, mood and labs open their own settings page:
-injection sites and the **Medicine registry** for
-[leaflets](/guides/medication-leaflets/), mood tags, and the biomarker catalog
-with on-device text recognition for lab reports. **AI analysis** decides only whether a model
-writes text for you; see
-[When AI is not available](/guides/ai-providers/#when-ai-is-not-available).
-
-<figure>
-  <Image src={settingsModules} alt="Settings page 'What you track': a list of module rows for cycle, mood, glucose, lab results, illness, sleep, workouts, recovery and achievements, each with a one-line description and a switch that is on" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
-  <figcaption>The module switches. Turning one off removes it from the navigation, the tiles and the insights, and leaves the data it holds untouched.</figcaption>
-</figure>
+One switch per optional area. A module switched off keeps its data. See
+[Modules](/settings/modules/).
 
 ## Arrangement
 
 ### Arrangement
 
-Order and view, nothing else. One sub-page each for the dashboard, Insights,
-medications, labs, the illness journal, documents and Care; a module's
-sub-page is listed while the module is on. Dashboard tiles are described in
+Order and view, nothing else: one sub-page each for the dashboard, Insights,
+medications, labs, the illness journal, documents and Care. See
 [Dashboard customization](/features/dashboard-customization/).
 
 ## Notifications
 
 ### Notifications
 
-Reminders that are not tied to one item: the mood reminder, the low-stock
-warning for medications, Coach nudges and the checkup reminder switches. A
-card names the reminders set elsewhere (doses on each medication, cycle
-reminders), and **Health figures in notifications**
-decides whether a lock screen may show values such as the morning score.
-**Remind me later** sets how long a dose reminder is pushed back
-([Remind me later](/guides/track-medications/#remind-me-later)). The
-**Alerts** group holds account security alerts and the opt-in
-[lasting change notification](/guides/lasting-change-notification/), one
-switch for every delivery channel. Each kind can also be set per channel in
-the last group on the same page, **Notifications per channel**. The account
-menu's **Notifications** entry opens this page. Where reminders are delivered is set
-under [Connections, Integrations](#integrations). See
+What HealthLog tells you about, and on which channel. See
+[Notification settings](/settings/notifications/) and
 [Reminder channels](/guides/reminder-channels/).
-
-<figure>
-  <Image src={settingsNotifications} alt="Settings, Notifications: cards for the daily mood reminder, 'Remind me later' with its length, the low-stock alert with its two thresholds, and the proactive Coach, each with a switch" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
-  <figcaption>The top of the Notifications page. The per-channel table is the last group on it.</figcaption>
-</figure>
 
 ## Health profile
 
@@ -110,23 +62,15 @@ under [Connections, Integrations](#integrations). See
 Which pillars count toward the composite score. See
 [Composite health score](/explanation/composite-health-score/).
 
-<figure>
-  <Image src={settingsHealthScore} alt="Health score settings page: a card explaining what counts toward the score, a choice between starting from all pillars or a saved selection, and pillar rows for blood pressure, glycaemia, lipids and activity, each with a switch" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
-  <figcaption>Choosing which pillars move the number. A pillar switched off here is still recorded and still shown everywhere else in the app.</figcaption>
-</figure>
-
 ### Targets
 
-Your own target band per metric, with resets, and the glucose reference card.
-A target decides which way a change counts as progress on the dashboard. See
-[Blood pressure targets](/explanation/blood-pressure-targets/).
+Your own range per metric and the glucose reference card. See
+[Targets](/settings/targets/).
 
 ### Medical history
 
-Conditions, allergies, family history, the emergency profile, an "about me"
-note, the **Life circumstances** card, and whether this profile is shown to
-the AI features. See [Record allergies and family history](/guides/structured-records/)
-and [Life circumstances and AUDIT-C](/guides/life-circumstances/).
+Conditions, allergies, family history, the emergency profile and life
+circumstances. See [Medical history](/settings/medical-history/).
 
 ### Location & weather
 
@@ -138,71 +82,52 @@ weather backfill. Listed while the environment module is on. See
 
 ### AI provider
 
-Provider, model and key, the fallback chain, chains per task (which task uses
-which providers, see [Chains per task](/guides/ai-providers/#chains-per-task)),
-the response timeout, the AI usage level, the
-[Coach budget for self-hosted models](/guides/ai-providers/#coach-budget-for-self-hosted-models)
-and the consent card. See
-[AI providers](/guides/ai-providers/);
-the timeout is explained under
-[Response timeout](/guides/ai-providers/#response-timeout).
+Provider, model and key, the fallback chain, chains per task, the response
+timeout, the usage level and the consent card. See
+[AI providers](/guides/ai-providers/).
 
 ### Coach
 
-The Coach switch, then its preferences (tone, reply length, thinking depth,
-follow-up suggestions, excluded metrics), what the Coach remembers, and its
-conversations, plans and reminders. Coach nudges moved to Notifications. See
-[Coach conversations](/guides/coach-conversations/) and
-[Coach plans](/guides/coach-plans/).
+The Coach switch, its preferences and what it remembers. See
+[Coach settings](/settings/coach/).
 
 ## Connections
 
 ### Integrations
 
-The **Connections** list (Withings, WHOOP, Google Health, Apple
-Health, Polar, Oura, Strava, Nightscout, Dawarich), the nutrients intake card,
-the **Document archives** card for Paperless-ngx and Papra, **Health Connect
-from a folder** (the scheduled fetch of a Health Connect export from WebDAV),
-and **Delivery
-channels** (Telegram, ntfy, Web Push, webhook, email) at
-`/settings/integrations#channels`. See [Integrations](/guides/integrations/)
-and [Reminder channels](/guides/reminder-channels/).
+Connected devices and services, document archives, and the delivery channels
+at `/settings/integrations#channels`. See
+[Integrations](/guides/integrations/).
 
 ### Source priority
 
-Which source wins when two report the same metric, globally and per metric.
-See [Source priority](/guides/source-priority/).
+Which source wins when two report the same metric. See
+[Source priority](/guides/source-priority/).
 
 ### API & tokens
 
-Measurement, workout and document tokens, and the list of personal API tokens
-with revoke. See [Push readings from your own hardware](/guides/ingest-token/)
-and [Import documents](/guides/import-documents/).
+Measurement, workout and document tokens, and your personal API tokens with
+revoke. See [Push readings from your own hardware](/guides/ingest-token/) and
+[Import documents](/guides/import-documents/).
 
 ### MCP connector
 
-The state of the MCP connector, connected assistants with revoke, and the
-tokens used to connect one. The switch itself is under Modules. See
+The state of the connector, connected assistants with revoke, and the tokens
+used to connect one. The switch itself is under Modules. See
 [Enable the MCP connector](/guides/mcp-server/).
 
 ## Data
 
 ### Export & import
 
-CSV exports, the full backup (encrypted `.hlx` or plain JSON), and imports
-from Apple Health, Health Connect, JSON, measurement CSV, dose history, and
-lab results and medications from a spreadsheet. See [Backups](/guides/backups/),
-[Import Apple Health](/guides/import-apple-health/),
-[Import Health Connect](/guides/import-health-connect/) and
-[Import a CSV](/guides/import-csv/).
+CSV exports, the full backup and the imports. See
+[Export and import](/settings/export-import/).
 
 ### Health record
 
-The health-record export and, below it, clinician share links
-(`/settings/sharing` opens here), the
-[scheduled doctor report](/guides/scheduled-doctor-report/) and the
-[care calendar subscription](/guides/care-calendar-feed/). See
-[Clinician share links](/guides/document-vault/#clinician-share-links).
+The health-record export, clinician share links, the scheduled doctor report
+and the care calendar subscription. See
+[Health record](/settings/health-record/).
 
 ### Data & privacy
 
@@ -219,6 +144,6 @@ See [Privacy architecture](/explanation/privacy-architecture/).
 
 ### About this app
 
-Running version with an update check, links to the repository, changelog,
+The running version with an update check, links to the repository, changelog,
 docs and credits, and **Copy support info** for a bug report. See
 [Report a problem with an error id](/self-hosting/troubleshooting/#report-a-problem-with-an-error-id).

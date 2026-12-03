@@ -1,0 +1,25 @@
+---
+title: App logs
+description: "The event log under Admin, App logs: filters, what background jobs write, and how to find an event by its error id."
+---
+
+The wide-event log with a level filter (debug, info, warn, error), a time
+preset (15 minutes, 1 hour, 6 hours, all), refresh, and a detail dialog per
+event. Optional shipping to Loki is configured with `LOKI_USERNAME` and
+`LOKI_PASSWORD`.
+
+Long background jobs leave a trace in the app log (the
+container's output, Loki if configured, and this page when the jobs run in the
+same container as the web app). A job that runs for more than a minute writes `job.finished` naming its
+queue when it ends, and `job.progress` every two minutes while it runs, with
+how far it has got and how much memory the app is using. A job that passes its
+time limit writes a `job.expired` warning. After a restart, the worker writes
+`worker.boot.jobs_cut_off`, naming every job the restart cut off.
+
+The page has an **Error ID** filter. Type the id a person read
+off an error message, or its first eight characters, and the page finds the
+event behind it. That search reads a second buffer that keeps the last 1,000
+warnings and errors of the process, so ordinary traffic cannot push them out
+the way it turns over the main buffer of 500 events. Both buffers live in memory: a restart empties them, and a split
+web and worker deployment has one per process. See
+[Report a problem](/self-hosting/troubleshooting/#report-a-problem-with-an-error-id).

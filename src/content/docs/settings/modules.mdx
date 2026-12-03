@@ -1,0 +1,47 @@
+---
+title: Modules
+description: "Settings, Modules: switch an optional tracking area on or off, what a switched-off module hides, and where a module keeps its own settings."
+---
+
+import { Image } from 'astro:assets';
+import settingsModules from '../../../assets/screenshots/settings-modules.png';
+
+Settings, Modules has one switch per optional area under **What you track**.
+A module switched off disappears from the navigation, the tiles and the
+insights. Its data stays untouched and comes back when you switch it on again.
+
+<figure>
+  <Image src={settingsModules} alt="Settings page 'What you track': a list of module rows for cycle, mood, glucose, lab results, illness, sleep, workouts, recovery and achievements, each with a one-line description and a switch that is on" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The module switches.</figcaption>
+</figure>
+
+## What can be switched
+
+Weight, blood pressure and pulse are always on. Everything else is a module:
+cycle, mood, glucose, lab results, illness, sleep, workouts, recovery,
+achievements, medications, vaccinations, nutrients, the Coach, AI analysis,
+the doctor report, location and weather, documents, the MCP connector and
+more.
+
+A row that says **Disabled server-wide** was switched off by the operator
+under [Module availability](/admin/module-availability/). You cannot switch it
+on yourself.
+
+## Module settings
+
+The rows for medications, mood and lab results open their own settings page:
+
+| Module | Its page holds |
+| --- | --- |
+| **Medications** | Injection sites and the **Medicine registry** for [leaflets](/guides/medication-leaflets/). |
+| **Mood tags** | The tags you can attach to a mood entry. |
+| **Lab results** | The biomarker catalog and on-device text recognition for lab reports. See [Labs](/guides/labs/). |
+
+How a module's list is sorted and shown is set under
+[Arrangement](/features/dashboard-customization/), not here.
+
+## AI analysis and the Coach
+
+**AI analysis** decides only whether a model writes text for you. Your
+readings, charts and scores load the same either way. See
+[When AI is not available](/guides/ai-providers/#when-ai-is-not-available).

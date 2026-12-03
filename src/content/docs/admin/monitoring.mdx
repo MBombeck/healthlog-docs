@@ -1,0 +1,26 @@
+---
+title: Monitoring
+description: "The two Admin cards for Umami analytics and GlitchTip error reporting, and what their badges mean."
+---
+
+Two cards. Umami analytics (enable, script URL, website id, test action) and
+GlitchTip error reporting (enable, DSN, environment, test action). Umami and
+GlitchTip are stored settings, not environment variables. The GlitchTip badge
+tracks delivery, not intent: it is green only while a report has actually left
+this host inside the last fourteen days, amber while a target is set and
+nothing has come back from it, and it names the reason when the last attempt
+was refused (a wrong key, a wrong project id and a host that stopped answering
+all parse). The card names the host reports go to and never the key. Press
+**Test** to prove the target; that send is recorded like any other. There is
+no default target: reports leave the host only after somebody typed a DSN
+here.
+
+Page views go to Umami through the HealthLog server, so the browser only talks
+to this host. That also works with an Umami whose tracker was built with a
+custom collect endpoint: the server reads the endpoint from the tracker script
+and forwards the events to the configured Umami host.
+
+The users' own connections (Withings, Oura, Apple Health and the rest) are
+not configured here. A watchdog tells every admin when one of
+them goes quiet or keeps failing; see
+[The watchdog](/guides/integrations/#the-watchdog-for-the-instance-admin).

@@ -1,0 +1,15 @@
+---
+title: General
+description: "The instance-wide settings under Admin, General: registration, the second-factor requirement, default language and timezone, and the document limits."
+---
+
+Admin, General holds the settings that apply to every account. They are stored
+in the database, not in environment variables.
+
+| Setting | What it does |
+| --- | --- |
+| **Registration** | Opens or closes sign-up. With registration closed, an [invite](/guides/invites/) still admits a signup. |
+| **Require a second factor** | Redirects a web sign-in without a factor to enrolment. It does not block API or native access for an account that has not enrolled yet. |
+| **Default display language** | The language a new account starts with. |
+| **Default timezone** | The timezone a new account starts with. See [the timezone model](/explanation/timezone-model/). |
+| **Document limits** | The document vault's per-file size limit and per-user quota. See [Document vault](/guides/document-vault/). |

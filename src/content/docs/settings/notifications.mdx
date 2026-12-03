@@ -1,0 +1,31 @@
+---
+title: Notification settings
+description: "Settings, Notifications: the reminders that are not tied to one item, the alerts, and the table that sets each kind per channel."
+---
+
+import { Image } from 'astro:assets';
+import settingsNotifications from '../../../assets/screenshots/settings-notifications.png';
+
+Settings, Notifications decides what HealthLog tells you about. Where it is
+delivered is set under Settings, Integrations; see
+[Reminder channels](/guides/reminder-channels/). The account menu's
+**Notifications** entry opens this page.
+
+<figure>
+  <Image src={settingsNotifications} alt="Settings, Notifications: cards for the daily mood reminder, 'Remind me later' with its length, the low-stock alert with its two thresholds, and the proactive Coach, each with a switch" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The top of the Notifications page. The per-channel table is the last group on it.</figcaption>
+</figure>
+
+| Setting | What it does |
+| --- | --- |
+| Mood reminder | A daily reminder to log your mood. |
+| **Remind me later** | How long a dose reminder is pushed back. See [Remind me later](/guides/track-medications/#remind-me-later). |
+| Low-stock warning | Warns when a medication runs low. |
+| Coach nudges | See [The proactive Coach nudge](/explanation/proactive-coach/). |
+| Checkup reminders | The reminder switches for Care. |
+| **Health figures in notifications** | Whether a notification may show values such as the morning score. They then also appear on the lock screen. |
+| **Alerts** | Account security alerts and the opt-in [lasting change notification](/guides/lasting-change-notification/), one switch for every delivery channel. |
+| **Notifications per channel** | Each kind per channel, in the last group on the page. |
+
+Reminders that belong to one item are set on that item, for example doses on
+each medication. The page names them and links there.

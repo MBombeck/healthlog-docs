@@ -1,0 +1,81 @@
+---
+title: System status
+description: "What the Admin System status page shows: host load, the runtime card, failing background jobs, the support report and the pulse day mean."
+---
+
+import { Image } from 'astro:assets';
+import adminSystemStatus from '../../../assets/screenshots/admin-system-status.png';
+
+System status is the first page of the Admin console. It shows whether the
+instance is healthy and holds two tools: the support report and the pulse day
+mean.
+
+<figure>
+  <Image src={adminSystemStatus} alt="Admin System status page: a two-hour host-load chart with load and memory, then a card with the database connected, the heap limit, the start time, the number of users and measurements, active sessions, the job worker running and geo data off" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The runtime card an operator checks first.</figcaption>
+</figure>
+
+## The status card
+
+Below the host metrics chart, one row each for the database, the heap limit,
+the start time, user and measurement counts, active tokens and sessions, the
+worker, the last reminder check, and the state of Umami, GlitchTip, Web Push
+and the offline geo databases. A row carries its state on the indicator beside
+it, not in the colour of the text.
+
+| Row | What to do when it warns |
+| --- | --- |
+| **Heap limit** | Amber when the container's memory limit is below the supported floor of 1536 MB, or the heap is low for another reason. Raise `APP_MEMORY_LIMIT` and recreate the container; never go below the floor. See [Requirements](/getting-started/self-host-in-10-minutes/#requirements). |
+| **Worker** | A split deployment shows the worker as absent on the page served from the web process. That is expected there. |
+| **Geo data** | Reflects `GEOLITE2_DIR`, `MAXMIND_LICENSE_KEY`, `IP_GEO_LOOKUP_URL` and `IP_GEO_LOOKUP_DISABLED`. It warns only when no database is mounted and the default online provider is in use; a provider you named in `IP_GEO_LOOKUP_URL` shows green. See [Offline geolocation](/self-hosting/geolite2/). |
+
+## Failing background jobs
+
+A separate card lists failing background jobs, but only when a queue has given
+up. A job that ran out of time says what its limit was and that either the run
+was too slow for it or the app restarted while it ran; a restart shows in the
+container's restart count and log.
+
+You do not have to watch the card. When a background job has failed three
+times in a row, every admin gets a system alert on their own
+[notification channels](/guides/reminder-channels/), in their language:
+
+- **One message** when the streak is reached, naming the job and its last
+  error, with a link to this page.
+- **A reminder at most once a day** while it keeps failing. A one-off job,
+  such as a backfill at boot, that failed and does not run again is announced
+  once and then left to the card.
+- **One message** when it works again.
+
+Retries of one run count once. A job that runs per account counts per
+account, so one account in trouble is reported once and not every hour,
+and another account's success does not count as a recovery. Only jobs
+without a status of their own count: a regular integration sync shows on the
+account's integration card and has its own
+[admin alerts](/guides/integrations/#what-the-admin-receives).
+
+## Support report
+
+**Support report** creates a text summary of the instance for a bug report,
+with **Copy** and **Download**. It is built when you press the button and
+shown first, so you can read it before you share it. Accounts appear as
+"Account 1", "Account 2" in the order they were created; the report holds no
+email address, username, account id, recorded value or token. See
+[Report a problem](/self-hosting/troubleshooting/#report-a-problem-with-an-error-id)
+for what it contains.
+
+## Pulse day mean
+
+**Pulse day mean** decides how hours with only a few heart-rate readings count
+toward a day's pulse.
+
+1. **Dry run** compares the current method with the weighted one for every
+   account and day and writes nothing but its result: how many days were
+   compared, how many would move by more than 1 bpm, the largest change and
+   how the changes spread, per account by number only.
+2. **Apply** needs a dry run that finished in the last seven days. It switches
+   the method and recalculates the stored pulse days in the background.
+3. **Recalculate again** repeats that recalculation, for example when another
+   run was still busy at the time.
+
+See [Sparse hours](/insights/intraday-pulse/#sparse-hours).

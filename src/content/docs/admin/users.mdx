@@ -1,0 +1,45 @@
+---
+title: Users
+description: "The Admin account table: edit an account, reset a password, force a logout, delete an account or undo a pending deletion."
+---
+
+Admin, Users lists every account with its role and status. Each row has four
+actions. None is step-up gated; the password reset and the deletion ask you to
+[confirm it is you](/guides/sign-in-and-security/#confirming-it-is-you).
+
+| Action | What it does |
+| --- | --- |
+| **Edit** | Username, email, document quota and the per-user second-factor override. |
+| **Reset password** | Sets a new password that must pass the strength and breach checks. |
+| **Force logout** | Ends the account's sessions. |
+| **Delete account** | Locks the account and erases it, at once or after the grace window. |
+
+## Reset a password
+
+The reset destroys the user's sessions, API tokens, refresh tokens, trusted
+devices, connected assistants and share links in one transaction, and writes
+an audit row. See
+[Sign-in and security](/guides/sign-in-and-security/#password-reset).
+
+## Delete an account
+
+**Delete account** takes the same path as deleting your own account. With a
+[grace window](/account/data-deletion/#the-grace-window) the account is locked
+at once (signed out everywhere, sign-in refused) and erased when the window
+ends. With `ACCOUNT_DELETION_GRACE_DAYS=0` it is erased right away, and the
+dialog says that it cannot be undone. Each deletion is written to the audit
+log for the admin and for the account.
+
+The action is refused for:
+
+- your own account (delete that from your account settings),
+- the last admin who can sign in,
+- a managed profile (its guardians delete it),
+- the last guardian of a managed profile,
+- an account already pending deletion.
+
+## Undo a deletion
+
+An account or managed profile whose deletion is pending shows its erasure
+date and **Undo deletion**. Undoing keeps the account and everything in it as
+it was; API tokens, share links and trusted devices stay revoked.
