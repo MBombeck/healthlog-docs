@@ -56,6 +56,7 @@ A few details:
 
 - Garmin's HRV is RMSSD. It is kept apart from the SDNN value Apple Health reports, because the two measures are not interchangeable.
 - Stress and Body Battery are Garmin's own scores and get metrics of their own. They are never mixed into HealthLog's computed stress score.
+- Heart rate, stress and Body Battery arrive as one figure per day. The Personal API also serves heart rate and Body Battery through the day; HealthLog does not read those. It has no stress curve, no timeline of sleep stages and no hourly steps.
 - Days you did not wear the watch import nothing rather than zeros.
 - Period days are added only on days you have not logged yourself. Your own entries are never changed, and cycles Garmin only predicts are not imported.
 - Weigh-ins are read back to the start of your Garmin Connect account, including from before your first watch, so a scale-only account gets its whole history.
