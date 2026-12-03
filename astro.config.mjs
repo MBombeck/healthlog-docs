@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
+import lastmod from './src/lastmod.json' with { type: 'json' };
 
 export default defineConfig({
 	site: 'https://docs.healthlog.dev',
@@ -31,13 +33,21 @@ export default defineConfig({
 		'/admin/backups/': '/guides/backups/',
 		'/settings/ai-providers/': '/guides/ai-providers/',
 		// Links the app itself opens (Garmin note, guardian note, README).
-		'/integrations/garmin/': '/guides/connect-google-health/#garmin-owners',
+		'/integrations/garmin/': '/guides/connect-garmin/',
 		'/self-hosting/account-sharing/': '/guides/managed-profiles/',
 		'/self-hosting/': '/getting-started/self-host-in-10-minutes/',
 		// The introduction now lives at the site root.
 		'/getting-started/introduction/': '/',
 	},
 	integrations: [
+		// Declared here so the entries carry <lastmod>; Starlight would add the
+		// same integration without it. The dates come from src/lastmod.json.
+		sitemap({
+			serialize(item) {
+				const day = lastmod[new URL(item.url).pathname];
+				return day ? { ...item, lastmod: day } : item;
+			},
+		}),
 		starlight({
 			title: 'HealthLog',
 			description: 'Documentation for HealthLog, a health record you run yourself.',
@@ -68,10 +78,11 @@ export default defineConfig({
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
+				Head: './src/components/Head.astro',
 			},
 			customCss: ['./src/styles/custom.css'],
 			expressiveCode: {
-				themes: ['dracula', 'github-light'],
+				themes: ['github-dark-default', 'github-light'],
 				styleOverrides: {
 					borderRadius: '0.5rem',
 				},
@@ -101,6 +112,7 @@ export default defineConfig({
 						{ slug: 'guides/connect-polar' },
 						{ slug: 'guides/connect-strava' },
 						{ slug: 'guides/connect-google-health' },
+						{ slug: 'guides/connect-garmin' },
 						{ slug: 'guides/connect-nightscout' },
 						{ slug: 'guides/connect-dawarich' },
 						{ slug: 'guides/import-apple-health' },

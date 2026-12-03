@@ -10,23 +10,40 @@
 }
 
 :root:not([data-theme='light']) {
-	--sl-color-accent-low: #3b1f6e;
-	--sl-color-accent: #7c3aed;
-	--sl-color-accent-high: #c4b5fd;
-	--sl-color-white: #f8fafc;
-	--sl-color-gray-1: #e2e8f0;
-	--sl-color-gray-2: #94a3b8;
-	--sl-color-gray-3: #64748b;
-	--sl-color-gray-4: #334155;
-	--sl-color-gray-5: #1e293b;
-	--sl-color-gray-6: #0f172a;
-	--sl-color-black: #020617;
+	/* The app's dark theme: ink on near-black, no accent colour. */
+	--sl-color-accent-low: #2a2b31;
+	--sl-color-accent: #ebebf5;
+	--sl-color-accent-high: #ebebf5;
+	--sl-color-white: #f4f4f8;
+	--sl-color-gray-1: #e4e4ea;
+	--sl-color-gray-2: #b9bac4;
+	--sl-color-gray-3: #8f919d;
+	--sl-color-gray-4: #4a4b53;
+	--sl-color-gray-5: #2a2b31;
+	--sl-color-gray-6: #1a1b1f;
+	--sl-color-black: #101113;
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #ede9fe;
-	--sl-color-accent: #7c3aed;
-	--sl-color-accent-high: #3b1f6e;
+	/* The app's light theme: warm paper, text and accent in the same ink. */
+	--sl-color-accent-low: #e3dfd6;
+	--sl-color-accent: #42403c;
+	--sl-color-accent-high: #2b2a27;
+	--sl-color-white: #2b2a27;
+	--sl-color-gray-1: #33312e;
+	--sl-color-gray-2: #42403c;
+	--sl-color-gray-3: #6b6862;
+	--sl-color-gray-4: #8f8b83;
+	--sl-color-gray-5: #cfcbc2;
+	--sl-color-gray-6: #e6e3dc;
+	--sl-color-gray-7: #ebe8e2;
+	--sl-color-black: #f2f0eb;
+}
+
+/* With the accent gone, a link in running text is told apart by its underline. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
 }
 
 /* Screenshots. A hairline frame keeps a light-theme capture from bleeding into
@@ -44,7 +61,7 @@
 
 .sl-markdown-content figcaption {
 	margin-top: 0.5rem;
-	color: var(--sl-color-gray-3);
+	color: var(--sl-color-gray-2);
 	font-size: var(--sl-text-sm);
 	line-height: 1.5;
 }
@@ -123,7 +140,7 @@
 	padding: 0;
 	border: 0;
 	background: none;
-	color: var(--sl-color-gray-3);
+	color: var(--sl-color-gray-2);
 	font: inherit;
 	text-decoration: underline;
 	text-underline-offset: 2px;

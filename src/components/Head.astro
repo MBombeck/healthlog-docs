@@ -1,0 +1,54 @@
+---
+// Starlight's head plus structured data: where the page sits in the site, and
+// the page itself as a technical article with the day its source last changed
+// (src/lastmod.json, written by scripts/gen-lastmod.mjs).
+import Default from '@astrojs/starlight/components/Head.astro';
+import lastmod from '../lastmod.json';
+
+const site = 'https://docs.healthlog.dev';
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const url = `${site}${path}`;
+const { title, description } = Astro.locals.starlightRoute.entry.data;
+const modified = (lastmod as Record<string, string>)[path];
+
+// "guides/labs" becomes Docs > Guides > Labs; the section has no page of its
+// own unless an index exists, so only real pages get a link.
+const segments = path.split('/').filter(Boolean);
+const crumbs = [{ name: 'HealthLog documentation', item: `${site}/` }];
+segments.forEach((segment, i) => {
+	const here = `/${segments.slice(0, i + 1).join('/')}/`;
+	const last = i === segments.length - 1;
+	const name = last ? title : segment.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+	crumbs.push(here in lastmod ? { name, item: `${site}${here}` } : { name, item: undefined });
+});
+
+const data = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'TechArticle',
+			'@id': `${url}#article`,
+			headline: title,
+			description,
+			url,
+			inLanguage: 'en',
+			...(modified ? { dateModified: modified } : {}),
+			isPartOf: { '@type': 'WebSite', name: 'HealthLog documentation', url: `${site}/` },
+			publisher: { '@type': 'Organization', name: 'HealthLog', url: 'https://healthlog.dev' },
+			about: { '@type': 'SoftwareApplication', name: 'HealthLog', url: 'https://healthlog.dev' },
+		},
+		{
+			'@type': 'BreadcrumbList',
+			itemListElement: crumbs.map((c, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				name: c.name,
+				...(c.item ? { item: c.item } : {}),
+			})),
+		},
+	],
+};
+---
+
+<Default><slot /></Default>
+<script type="application/ld+json" set:html={JSON.stringify(data)} />
