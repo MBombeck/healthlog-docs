@@ -8,18 +8,8 @@ sidebar:
 Every connection under **Settings, Integrations** uses the same card:
 Withings, WHOOP, Oura, Polar, [Garmin](/guides/connect-garmin/), Strava, Google
 Health, Nightscout, Apple Health and
-[Dawarich](/guides/connect-dawarich/). The card answers whether the connection works,
-what that means in one sentence, and what you can do about it. The server
-decides the state and the sentence; the web app and the iOS app only show
-it, so both always agree.
-
-The same card appears inside a [managed profile](/guides/managed-profiles/),
-where a guardian can connect and disconnect services for the profile (see
-[Connected services](/guides/managed-profiles/#connected-services)).
-
-Which source a chart uses on a given day, when several deliver the same
-metric, is shown on **Where values come from**; see
-[Source priority](/guides/source-priority/#where-values-come-from).
+[Dawarich](/guides/connect-dawarich/). This page explains how to read the card,
+what its four states mean, and how to report a connection that is not working.
 
 ## The card
 
@@ -30,13 +20,24 @@ From top to bottom:
 2. **One sentence** saying what the state means, and below it the time of
    the newest data, for example "Last data: today, 07:12".
 3. **Details for a bug report**, collapsed. See
-   [below](#details-for-a-bug-report).
+   [Details for a bug report](#details-for-a-bug-report).
 4. **Action row.** On the left the three-dot menu, on the right at most one
    button, shown only when the state asks you to do something.
 
 A connection you have not set up shows "Not connected." with a **Connect**
 button and a link to its setup guide. Where you bring your own developer
 credentials, the credentials form comes first.
+
+The server decides the state and the sentence; the web app and the iOS app
+only show it, so both always agree.
+
+The same card appears inside a [managed profile](/guides/managed-profiles/),
+where a guardian can connect and disconnect services for the profile (see
+[Connected services](/guides/managed-profiles/#connected-services)).
+
+Which source a chart uses on a given day, when several deliver the same
+metric, is shown on **Where values come from**; see
+[Source priority](/guides/source-priority/#where-values-come-from).
 
 ## The four states
 
@@ -66,8 +67,8 @@ source. To keep Fitbit and Pixel Watch data coming, connect
 
 ## The three-dot menu
 
-Everything that is rarely needed lives in the menu, so the card never shows a
-row of buttons. What it offers depends on the provider:
+Everything that is rarely needed is in the menu. What it offers depends on
+the provider:
 
 - **Sync now**
 - **Sync all data**, the full history, with a confirmation
@@ -153,7 +154,7 @@ It watches for three things:
   paused, and has stayed that way for a day.
 - **Provider errors.** A provider that has not answered reliably for a day.
 
-A source whose owner has simply stopped using it (an iPhone app that has not
+A source whose owner has stopped using it (an iPhone app that has not
 run for weeks) drops out of the silence check on its own once its history no
 longer shows daily delivery.
 

@@ -35,18 +35,18 @@ each user's grant scoped to credentials they control.
      offline read:recovery read:sleep read:workout read:cycles read:profile read:body_measurement
      ```
 
-     `offline` is **mandatory** — without it WHOOP issues no refresh token and
+     `offline` is **mandatory**. Without it WHOOP issues no refresh token and
      the connection dies when the first access token expires (~1 hour). The
      `read:*` scopes are read-only.
 
 2. **Wire the credentials in Settings.** Sign in as the target user, open
-   **Settings > Integrations > WHOOP**, and paste the client ID and secret. They
+   **Settings, Integrations, WHOOP**, and paste the client ID and secret. They
    are AES-256-GCM-encrypted at rest. There is no `WHOOP_CLIENT_ID/SECRET` env
    var.
 
 3. **Connect.** Click **Connect WHOOP**. The flow redirects to WHOOP, exchanges
    the code for an access + refresh token, and queues a full-history backfill.
-   The webhook is **not** registered by this flow — you register the webhook
+   The webhook is **not** registered by this flow. You register the webhook
    URL once, at the app level, in the WHOOP developer console (see the env-var
    section below). Subsequent syncs run on every webhook delivery plus a
    safety-net cron pull.
@@ -60,7 +60,7 @@ WHOOP_REDIRECT_URI="https://your-instance.example.com/api/whoop/callback"
 WHOOP_WEBHOOK_SECRET="$(openssl rand -hex 32)"
 ```
 
-- `WHOOP_REDIRECT_URI` — overrides the derived
+- `WHOOP_REDIRECT_URI`: overrides the derived
   `${NEXT_PUBLIC_APP_URL}/api/whoop/callback` when the public URL differs.
 - `WHOOP_WEBHOOK_SECRET` is the trailing path segment of the webhook URL you
   register in the WHOOP console. Set the WHOOP console webhook to:
@@ -77,7 +77,7 @@ WHOOP_WEBHOOK_SECRET="$(openssl rand -hex 32)"
   minutes. Without a webhook, WHOOP still syncs on the hourly pull, and only
   the near-real-time push is lost.
 
-Both variables are already on the compose `environment:` whitelist — set them
+Both variables are already on the compose `environment:` whitelist. Set them
 in `.env` and restart. The integration card can warn about a callback origin that differs from the address in the browser; [troubleshooting](/self-hosting/troubleshooting/#oauth-callbacks-land-on-localhost-or-the-wrong-host) says when that check works.
 
 ## The signals it brings
@@ -109,7 +109,7 @@ connection already has.
 
 ### Which sleep debt you see
 
-Open **Settings > Sources** and find **Sleep debt**. The list has your devices
+Open **Settings, Sources** and find **Sleep debt**. The list has your devices
 and **Computed**, HealthLog's own balance from your nights. The first entry
 that has a figure right now is the one you see. The device comes first by
 default. Move **Computed** to the top if you would rather read HealthLog's
@@ -127,6 +127,6 @@ nap, because a nap pays some of it back. See
 ## Disconnect
 
 The Settings **Disconnect** button revokes the stored tokens and removes the
-connection. Measurements already synced from WHOOP stay in the database —
-disconnect does not delete data. A **Resume** control recovers a connection
+connection. Measurements already synced from WHOOP stay in the database.
+Disconnect does not delete data. A **Resume** control recovers a connection
 after a revoked grant.

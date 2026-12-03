@@ -56,7 +56,7 @@ Admin, Coach do that for the whole instance. They stop the work,
 not only the text: with the master switch off nothing is sent to a model, and
 **Reading documents** alone stops the vault, lab report scans and medication
 text, which carry the most data out. Everything else in the app keeps working.
-See [Admin overview](/guides/admin-overview/#coach).
+See [Admin overview](/admin/coach/).
 
 Notification channels are recipients of the notification text. Apple sees APNs
 payloads, Telegram sees Telegram messages, and your ntfy server sees whatever
@@ -132,7 +132,7 @@ run it themselves.
 | Per-type export | CSV or JSON | Measurements, medications, intake events, mood, chosen individually. Convenient for a spreadsheet, not a complete record. |
 | Health record | PDF, FHIR R4 bundle, or a ZIP of both | The doctor-handover artefact, built from a selection you make. Written for a clinical reader, not for completeness. |
 
-One honest limit on the full backup. Document originals and the sample-level
+The full backup has one limit. Document originals and the sample-level
 time series behind a workout, including GPS, are never included; the payload's
 `manifest` field discloses that and the export screen says so too. Those two
 workout sample-stream models are also the only entries the backup plan still

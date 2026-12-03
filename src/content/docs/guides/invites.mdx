@@ -5,17 +5,9 @@ sidebar:
   order: 11
 ---
 
-When you close open registration, new users join by **invite link**. Operators
-mint expiring links from a dedicated admin section and keep a redemption history
-of who joined when.
-
-:::note[Not the same as a sharing invitation]
-An invite link on this page creates an *account*. A sharing invitation, sent by
-a user from **Settings > Shared access**, gives an account that already exists
-access to somebody else's record. A household member needs the first before the
-second is even possible. See
-[Give another account access to your record](/guides/shared-access/).
-:::
+With open registration closed, new users join by **invite link**. This page
+shows how to close registration, create and revoke a link, and what the new
+user sees.
 
 ## Close registration
 
@@ -33,20 +25,20 @@ In the admin **Invites** section, create a link. Each invite carries:
 - an **expiry**,
 - a **redemption history** of who redeemed it and when.
 
-The link and its **QR code are shown exactly once at creation** — copy them
-then. The QR encodes the same redemption URL, handy for onboarding a household
-member from their phone.
+The link and its **QR code are shown exactly once at creation**, so copy them
+then. The QR encodes the same redemption URL, which lets a household member
+join from their phone.
 
 The API surface is `GET` / `POST /api/admin/invites` and
-`DELETE /api/admin/invites/{id}` (cookie-only admin — Bearer tokens
-cannot reach it).
+`DELETE /api/admin/invites/{id}`. It is admin-only and works with a cookie
+session; Bearer tokens cannot reach it.
 
 ## Revoke
 
 Revoking an invite disables the link and QR immediately but **keeps the
-redemption history**, so you retain the audit trail of who joined through it.
-Already-created accounts are unaffected — revoking an invite does not remove a
-user who already redeemed it.
+redemption history**, so you still see who joined through it. Accounts that
+already exist are unaffected: revoking an invite does not remove a user who
+redeemed it.
 
 ## Redeem
 
@@ -54,3 +46,8 @@ A new user opens the invite URL (or scans the QR), lands on a scoped
 registration form, and creates their account. The first-user-becomes-admin rule
 only applies to the very first account on the instance; invited users are always
 regular users.
+
+An invite link creates an *account*. It is different from a sharing
+invitation, which a user sends from **Settings, Shared access** to give an
+existing account access to their record. A household member needs the account
+first. See [Give another account access to your record](/guides/shared-access/).

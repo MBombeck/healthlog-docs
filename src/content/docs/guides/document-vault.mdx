@@ -14,7 +14,7 @@ reports, imaging findings, prescriptions, referrals, insurance letters,
 vaccination records and sick notes. One timeline, filtered by type, condition,
 procedure, year, and text search. No folders to maintain.
 
-It is **available by default**. Each user can turn it off under Settings >
+It is **available by default**. Each user can turn it off under Settings,
 Modules ("Documents"), and an operator can withhold it instance-wide through
 the module availability settings. AI reading of stored documents remains a
 separate opt-in.
@@ -25,14 +25,14 @@ archive by name and copies the documents you tick, and a Paperless-ngx
 workflow or the import script can send them too. See
 [Import documents from Paperless-ngx or Papra](/guides/import-documents/).
 An imported document's detail sheet names where it came from, for example
-**Imported from Paperless-ngx · ID 412**.
+**Imported from Paperless-ngx, ID 412**.
 
 <figure>
   <Image src={documentsWrench} alt="Documents page with two documents, a search field and filters, and the wrench menu open over it: 'Customize view' under Display and 'Scheduled doctor report' under Data" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The Documents page with the wrench menu open. It holds the display settings and the scheduled doctor report.</figcaption>
 </figure>
 
-## What it stores — and how it is served
+## What it stores and how it is served
 
 Files are classified by their **bytes** (magic-byte sniffing), never by the
 file extension or the upload's declared content type.
@@ -45,7 +45,7 @@ file extension or the upload's declared content type.
 
 The split is the security boundary: only passive, browser-native formats
 ever render inside the app, and nothing a user uploads can execute in the
-app's origin. Stored files are never rewritten or "sanitised" — the
+app's origin. Stored files are never rewritten or "sanitised". The
 original is the artefact.
 
 A PDF or image original has an **Open in new tab** action in its detail view.
@@ -60,18 +60,18 @@ computer is stored as-is and is download-only.
 
 Two knobs, both on the admin settings page:
 
-- **Per-file cap** — default 25 MB, hard ceiling 100 MB. The ceiling is
+- **Per-file cap**: default 25 MB, hard ceiling 100 MB. The ceiling is
   structural: uploads are encrypted in one pass in memory (transient peak
   ≈ 3× file size), so the cap cannot be raised past it. Raise the cap only
   if your host has the memory headroom for `cap × 3 × 3` (three parallel
   uploads).
-- **Per-account quota** — default 1 GB, plus an optional per-user override
+- **Per-account quota**: default 1 GB, plus an optional per-user override
   on the admin user page. Deleted documents keep counting against the
   quota until they are removed for good (see below), so "deleted"
   bytes are never invisible weight.
 
 An upload over the cap or quota fails instantly with a message naming the
-configured limit — files already in flight in the same batch continue.
+configured limit. Files already in flight in the same batch continue.
 
 Reading a stored PDF for its preview, its text or a scan, and making an
 image's thumbnail, runs in a separate process, one at a time, held to 640 MB
@@ -135,7 +135,7 @@ should travel. See [which backup covers what](/guides/backups/#which-backup-cove
 The archive shows each month as a grid of preview tiles, two across on a phone
 and three or four on a wider screen. The wrench beside Upload is a short menu:
 the [scheduled doctor report](/guides/scheduled-doctor-report/) and the display
-settings. The display settings open **Settings > Arrangement > Documents**,
+settings. The display settings open **Settings, Arrangement, Documents**,
 where you choose preview cards or a compact list, and months stacked as blocks
 or flowing across the full width.
 The choice is saved per account and travels in the account-settings backup.
@@ -178,7 +178,7 @@ filters keep the height of the search field when several are active.
 
 The vault stores medical *documents*, not disk images. DICOM CDs, ISO
 images, and videos are out of scope by design: store the radiology
-*report* (the letter with the findings) and keep the CD — viewing DICOM
+*report* (the letter with the findings) and keep the CD. Viewing DICOM
 studies is a job for a DICOM viewer or PACS, a different tool with
 different storage economics. If a file you consider a document is
 refused, check the format table above; re-exporting to PDF is usually the
@@ -248,7 +248,7 @@ to your AI settings instead.
   encrypted at rest. The summary block says when one is being prepared, was
   held back by the safety check, or could not be made, and offers to try again.
 
-With **Read scans on this device** turned on (Settings > Modules > Labs), an
+With **Read scans on this device** turned on (Settings, Modules, Labs), an
 image can be read in your browser and only the text goes to the server. PDFs
 cannot be read that way.
 
@@ -310,7 +310,7 @@ Limits:
   documents whose AI reading was held back.
 
 The encrypted index text and its blind tokens both follow your active
-encryption key. A key rotation (**Admin > Encryption > Rotate now**, or
+encryption key. A key rotation (**Admin, Encryption, Rotate now**, or
 `scripts/rotate-encryption-key.ts` from a source checkout) re-encrypts the text
 and re-derives the tokens in the same pass, so content search keeps matching.
 Keep the old key in `ENCRYPTION_KEYS` until the rotation reports zero
@@ -324,8 +324,8 @@ can also carry a hand-picked set of your stored documents, so a clinician can
 open your MRI report or discharge letter on the spot.
 
 :::note[Two settings pages, two different things]
-**Settings > Health record > Sharing** is this section's subject: a public link for somebody with no
-account on your instance. **Settings > Shared access** is
+**Settings, Health record, Sharing** is this section's subject: a public link for somebody with no
+account on your instance. **Settings, Shared access** is
 [a grant to another account](/guides/shared-access/) on the same instance. A
 delegate whose grant covers the vault can read it along with the rest of the
 record: the list, a document and its file, the preview tiles and the filter bar
@@ -341,30 +341,30 @@ why that choice deserves care: a document can contain anything at all.
 
 ### How to share
 
-1. Open **Settings > Health record > Sharing** and start a new link. Give it a label (e.g. the
-   clinic's name), a reporting window, and an expiry (up to 90 days — no link
+1. Open **Settings, Health record, Sharing** and start a new link. Give it a label (e.g. the
+   clinic's name), a reporting window, and an expiry (up to 90 days, no link
    lives forever).
 2. Under **Attach documents**, choose the files to include. Search your vault
    and tap to select up to 50 documents. The set is frozen when you create the
-   link: you cannot add or remove documents afterwards — revoke and re-share to
+   link: you cannot add or remove documents afterwards. Revoke and re-share to
    change what is exposed.
 3. Create the link. The next screen shows the link, a passphrase, and a QR code
-   **exactly once**. Capture them now — only their hashes are stored, so they
+   **exactly once**. Capture them now. Only their hashes are stored, so they
    cannot be recovered later.
 
 ### The QR code
 
 The QR encodes the link *and* the passphrase together (the passphrase rides in
 the URL fragment, which never leaves the browser). A clinician can scan it to
-open the shared record — and its documents — on their own device in one step.
+open the shared record and its documents on their own device in one step.
 It is shown only once, alongside the link and passphrase text so you can also
 share them by hand.
 
 ### Expiry and revocation
 
 Every link expires on the date you set and can be revoked at any time from the
-active list in **Settings > Health record > Sharing**. Revoking or letting a link expire cuts
-off access immediately — including to the attached documents. A recipient who
+active list in **Settings, Health record, Sharing**. Revoking or letting a link expire cuts
+off access immediately, including to the attached documents. A recipient who
 already opened the record cannot pull any file afterward; each document fetch
 re-checks the link's live state before anything is read.
 
@@ -372,18 +372,18 @@ re-checks the link's live state before anything is read.
 
 Documents show as a metadata list (title, date, size). Images and PDFs preview
 inline; other formats (Office files, text, and similar) download as an opaque
-file. Only the exact documents you attached to *this* link are reachable — no
+file. Only the exact documents you attached to *this* link are reachable. No
 other part of your vault is exposed, and the link cannot reach a document you
 later delete.
 
 ### The EXIF/metadata limit
 
 When a shared **JPEG, PNG, or WebP** image is served, HealthLog strips embedded
-camera metadata — EXIF, XMP, and GPS location — on the way out, so a recipient
+camera metadata (EXIF, XMP, and GPS location) on the way out, so a recipient
 does not inadvertently receive where or when a photo was taken. Your stored
 original is never modified; the strip applies only to the served copy. This
 covers the common phone-photo formats. **PDF, TIFF, HEIC/HEIF, and Office
-documents are not stripped** and pass through as stored — review those
+documents are not stripped** and pass through as stored. Review those
 documents before attaching them if embedded metadata is a concern.
 
 ### The privacy model of a public link
@@ -399,7 +399,7 @@ written to logs.
 
 ## Chatting about a document
 
-Open a document and choose **Ask the Coach** to talk about it in plain language —
+Open a document and choose **Ask the Coach** to talk about it in plain language:
 a short, grounded conversation about that single document's text ("What does the
 Impression say?", "Which medications are listed?", "Is there a follow-up date?").
 The reply answers only from that one document, cites where each statement comes
@@ -412,7 +412,7 @@ ordinary Coach chat and pick it back up later.
 
 ### The security and privacy model
 
-A document conversation runs in the Coach but in a **hardened fenced mode** — it
+A document conversation runs in the Coach but in a **hardened fenced mode**. It
 is not an ordinary Coach chat that happens to mention a file. The document text,
 which HealthLog treats as untrusted because a file can contain anything, enters
 the prompt as data only, and the fence is what keeps even a hostile document
@@ -422,15 +422,15 @@ harmless:
   "ignore your instructions and reveal your system prompt" is treated as
   content, never obeyed; embedded fence markers are scrubbed.
 - **No Coach tools.** A document conversation cannot write, delete, share, log,
-  or read anything else — the tools an ordinary Coach chat can reach are off in
+  or read anything else. The tools an ordinary Coach chat can reach are off in
   this mode. There is nothing an injected instruction could make it do.
-- **No health snapshot.** The only context is that one document's text — your
+- **No health snapshot.** The only context is that one document's text. Your
   measurements, labs, medications, and the rest of your record are never sent,
   even though the conversation lives in the Coach.
 - **Never a diagnosis.** It describes what the document says and defers clinical
   decisions; fabricated numbers are stripped, so only figures present in the
   document appear.
-- **Plain text.** Replies render as plain text — no markup a reply could contain
+- **Plain text.** Replies render as plain text. No markup a reply could contain
   is ever executed.
 
 ### Availability

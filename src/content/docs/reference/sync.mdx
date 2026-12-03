@@ -7,7 +7,7 @@ sidebar:
 
 import syncFlow from "../../../assets/diagrams/09-sync-delta-feed.svg";
 
-The web PWA reads live or shows an offline indicator — it keeps no local write
+The web PWA reads live or shows an offline indicator. It keeps no local write
 store. A native client (the [iOS app](/ios/ios-app/)) does hold a local copy,
 and this page is the contract it follows to keep that copy in step with the
 server. The wire shapes here are served by `/api/sync/state` and
@@ -33,7 +33,7 @@ its own:
 | `measurementMirror` | Readings whose Apple Health write-back changed | `id`, `appleHealthMirror`; never tombstones |
 
 The `cycleDays` / `cycles` blocks are **module-gated**: an account with cycle
-tracking off gets both blocks empty on every page — never a `403`.
+tracking off gets both blocks empty on every page, never a `403`.
 
 `appleHealthMirror` on a measurement row says whether the HealthLog app writes
 that reading into Apple Health. The server decides it: true for Withings,
@@ -47,20 +47,20 @@ not change and is not sent again. A client mirrors exactly the rows that say
 true. The iPhone app acts on this from the build that reads the field; an older
 build keeps mirroring Withings, imported and hand-entered readings as before.
 
-The domains are walked independently — each has its own watermark in the cursor
+The domains are walked independently. Each has its own watermark in the cursor
 (see below), because each table changes at its own rate and a client may adopt
 them at different times.
 
-## Identity keys differ by domain — and why
+## Why identity keys differ by domain
 
 Every synced row needs a stable key the client can dedup and reconcile on. The
 key is **not** the same across domains, and the difference is deliberate:
 
 | Domain | Identity key | Why |
 |---|---|---|
-| `measurements` | `externalId` — a UUID string for a single sample, or `stats:<id>:<YYYY-MM-DD>` for a per-day cumulative total | A HealthKit sample already carries a device-minted UUID that is stable across every device that sees it. Keying on that UUID means the same reading from the phone, a re-sync, and an `export.zip` import all resolve to one row instead of duplicating. |
-| `mood` | The server `id` (a cuid) | A mood entry is **minted on the server**. The client may create an optimistic local placeholder, but it discards that the moment the server returns the canonical row, so there is no client-stable id to key on — the server `id` is the only cross-device handle. |
-| `intakes` | The server `id` (a cuid) | Same as mood: an intake event is server-minted. The bulk-insert dedup hint (`idempotencyKey`) prevents a double-POST but is **not** an identity — it is not stable across devices, so tombstones and reconciliation key on the server `id`. |
+| `measurements` | `externalId`: a UUID string for a single sample, or `stats:<id>:<YYYY-MM-DD>` for a per-day cumulative total | A HealthKit sample already carries a device-minted UUID that is stable across every device that sees it. Keying on that UUID means the same reading from the phone, a re-sync, and an `export.zip` import all resolve to one row instead of duplicating. |
+| `mood` | The server `id` (a cuid) | A mood entry is **minted on the server**. The client may create an optimistic local placeholder, but it discards that the moment the server returns the canonical row, so there is no client-stable id to key on. The server `id` is the only cross-device handle. |
+| `intakes` | The server `id` (a cuid) | Same as mood: an intake event is server-minted. The bulk-insert dedup hint (`idempotencyKey`) prevents a double-POST but is **not** an identity: it is not stable across devices, so tombstones and reconciliation key on the server `id`. |
 | `cycleDays` | `externalId` when present, else the server `id` | A day log imported from a device carries a stable external identity like a measurement; a day log created in the app does not, so the server `id` is the fallback handle. |
 | `cycles` | The server `id` (a cuid) | Cycle records are server-minted. |
 | `measurementMirror` | The measurement's server `id` | It updates a reading the client already holds, which the client knows by `id` from the `measurements` upsert. |
@@ -73,36 +73,36 @@ else `id`. Tombstones (below) follow the same key per domain.
 
 Three fields drive convergence. Every served row carries them:
 
-- **`syncVersion`** — a monotonically increasing integer bumped on every write
+- **`syncVersion`**: a monotonically increasing integer bumped on every write
   to the row, including a soft-delete. The client keeps its mirror's version
   monotonic by it, and on the editable domain it is the conflict tiebreaker
   (higher version wins).
-- **`updatedAt`** — the server-side last-touched timestamp. It is the primary
+- **`updatedAt`**: the server-side last-touched timestamp. It is the primary
   key the cursor walks: a soft-delete bumps `updatedAt`, so a deletion shows up
   in the same `updatedAt`-ordered scan as a normal edit.
-- **`deletedAt`** — `null` for a live row, an ISO timestamp for a soft-deleted
-  one. A row whose `deletedAt` is set is a [**tombstone**](https://en.wikipedia.org/wiki/Tombstone_(data_store))
-  — a deletion marker that survives in the feed so offline replicas learn the
+- **`deletedAt`**: `null` for a live row, an ISO timestamp for a soft-deleted
+  one. A row whose `deletedAt` is set is a [**tombstone**](https://en.wikipedia.org/wiki/Tombstone_(data_store)),
+  a deletion marker that survives in the feed so offline replicas learn the
   row is gone; everything else is an upsert.
 
 ## Pull, push, and the handshake
 
 There are three moving parts, and they do not overlap:
 
-### Push — the batch endpoints
+### Push: the batch endpoints
 
-A client sends its local rows up through the existing write endpoints —
+A client sends its local rows up through the existing write endpoints:
 `POST /api/measurements/batch`, `POST /api/mood-entries/bulk`,
 `POST /api/medications/intake/bulk`. These are the ordinary write endpoints in
 the [OpenAPI spec](/reference/api-endpoints/#the-openapi-spec); there is no
 separate "sync push" route.
 
-### Pull — `GET /api/sync/changes`
+### Pull: `GET /api/sync/changes`
 
 The incremental, read-only catch-up feed. It returns every row that changed
 since the cursor, split per domain into `upserts` and `tombstones`. It pages
-over an opaque cursor (next section). The page size is `limit` — default `200`,
-hard cap `500` — applied **per domain**.
+over an opaque cursor (next section). The page size is `limit` (default `200`,
+hard cap `500`), applied **per domain**.
 
 ```bash
 curl -s "https://your-instance.example.com/api/sync/changes?cursor=<opaque>&limit=200" \
@@ -170,11 +170,11 @@ and a cursor two minutes before `serverNow` in every domain, in the same opaque
 format, for a client that only wants what changes from then on. It cannot be
 combined with `cursor` (`422`).
 
-The delta feed is **incremental only** — it is a catch-up mechanism, never a
+The delta feed is **incremental only**. It is a catch-up mechanism, never a
 substitute for the first-pair backfill. A freshly paired client must do the
 backfill through the list + batch endpoints first.
 
-### Handshake — `GET /api/sync/state`
+### Handshake: `GET /api/sync/state`
 
 The lightweight "should I sync?" endpoint. The client calls it on pair, on
 foreground, and before opening a fresh anchored query window. It returns the
@@ -210,17 +210,17 @@ cursor back verbatim and **never parses it**.
 Internally the cursor carries one independent `(updatedAt, id)` high-water mark
 per domain. A per-domain keyset is mandatory rather than a single shared
 timestamp: a backfill writes hundreds of rows in the same millisecond, so a
-bare-timestamp watermark would skip or double-count rows that share a tick — the
+bare-timestamp watermark would skip or double-count rows that share a tick. The
 `id` tie-breaker makes each domain's ordering total.
 
 The encoding is deliberately opaque so the **server can change the keyset
 encoding without a client release**. Nothing on the client depends on the
-current format; a token the server no longer recognises simply decodes to
+current format; a token the server no longer recognises decodes to
 "start fresh" and the client re-initialises cleanly. For the same reason, a
-garbage or truncated cursor is never an error — it is treated as a clean initial
+garbage or truncated cursor is never an error. It is treated as a clean initial
 sync.
 
-### `cursorExpired` → clean re-init
+### `cursorExpired`: clean re-init
 
 If the cursor predates the **tombstone-retention horizon**, the response sets
 `cursorExpired: true` and returns empty change sets. The client must then drop
@@ -230,8 +230,8 @@ The reason is correctness, not housekeeping: a deletion older than the retention
 horizon may already have been pruned, so an incremental delta from that far back
 could silently miss it. Retention is keyed to the native refresh-token lifetime
 plus a margin (`tombstoneRetentionDays` on `/api/sync/state`), so a device that
-was offline no longer than its refresh window is always inside the safe range —
-expiry only fires when a device has been away long enough that re-pairing is
+was offline no longer than its refresh window is always inside the safe range.
+Expiry only fires when a device has been away long enough that re-pairing is
 expected anyway.
 
 A second case expires a cursor: the account's record was replaced
@@ -272,21 +272,21 @@ A single-resource `GET` or `PUT` against a tombstoned row reports it as deleted.
 Convergence uses [optimistic concurrency control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control):
 clients write freely without locks and conflicts are detected after the fact via
 `syncVersion`, rather than holding a lock across an offline window. The default
-resolution is **silent server-wins** — there is no merge prompt. The rules
+resolution is **silent server-wins**: there is no merge prompt. The rules
 differ by domain because the domains have different mutability:
 
 | Domain / class | Rule | What the client sees |
 |---|---|---|
-| Measurements — sample class (UUID `externalId`) | First-write-wins, **immutable**. A re-post of an existing sample is a no-op. | Per-entry status `duplicate`; treat as success and advance. |
-| Measurements — `stats:*` cumulative | **Server-overwrite**: the latest per-day total replaces the stored value. | Per-entry status `updated`. |
-| Mood | **Last-write-wins by `syncVersion`** — the higher version wins, the loser's edit is dropped. | A write colliding with an existing entry's timestamp is refused with `409` (`meta.errorCode: mood.duplicate_timestamp`); the client re-fetches or matches the existing row by `id`. |
+| Measurements, sample class (UUID `externalId`) | First-write-wins, **immutable**. A re-post of an existing sample is a no-op. | Per-entry status `duplicate`; treat as success and advance. |
+| Measurements, `stats:*` cumulative | **Server-overwrite**: the latest per-day total replaces the stored value. | Per-entry status `updated`. |
+| Mood | **Last-write-wins by `syncVersion`**: the higher version wins, the loser's edit is dropped. | A write colliding with an existing entry's timestamp is refused with `409` (`meta.errorCode: mood.duplicate_timestamp`); the client re-fetches or matches the existing row by `id`. |
 | Intakes | **Immutable.** An intake is a recorded fact; a correction is a tombstone plus a fresh insert, not an in-place edit. | First-write-wins; correct by deleting (tombstone) and re-inserting. |
 
 Why the split: a single sample reading and an intake event are facts that do not
 change, so immutability is the correct model and there is no conflict to
 resolve. A cumulative `stats:*` row is a running total that legitimately grows
-through the day, so the latest total must overwrite. A mood entry is genuinely
-editable, so it needs last-write-wins — for the immutable domains a per-entry
+through the day, so the latest total must overwrite. A mood entry is
+editable, so it needs last-write-wins. For the immutable domains a per-entry
 status (and the echoed `syncVersion`) is enough, while an editable domain
 converges on `syncVersion` and reconciles a refused duplicate by re-fetching
 the winning row.
@@ -304,18 +304,18 @@ without string-matching the human-readable message:
 
 | `errorCode` | Meaning | Client action |
 |---|---|---|
-| `auth.refresh.reuse` | A consumed token was presented again — the family is now revoked (stolen-token signal). | Terminal — re-pair. |
-| `auth.refresh.revoked` | The family was revoked out of band (explicit logout, or reuse detected on another device). | Terminal — re-pair. |
+| `auth.refresh.reuse` | A consumed token was presented again, so the family is now revoked (stolen-token signal). | Terminal: re-pair. |
+| `auth.refresh.revoked` | The family was revoked out of band (explicit logout, or reuse detected on another device). | Terminal: re-pair. |
 | `auth.refresh.invalid` | Token not found or expired. | Drop the token and re-authenticate. |
 | `auth.refresh.superseded` (`409`, since 1.49.0) | Two refreshes with the same token raced and the other one won. Nothing is revoked; the winner's pair is live. Before 1.49.0 this case answered `401 auth.refresh.reuse`. | Not terminal. Read the credentials the winning request stored and continue. Never present this refresh token again: that is a replay and revokes the device family. |
 
 The native access token defaults to a 24-hour lifetime; the native refresh
 token lives 60 days (`incrementalWindowDays` on `/api/sync/state`). A device
-offline longer than the refresh window re-pairs with a full backfill — which is
-exactly the window the tombstone-retention horizon is sized to cover.
+offline longer than the refresh window re-pairs with a full backfill, which is
+the window the tombstone-retention horizon is sized to cover.
 
 ## Related
 
-- [Native API clients](/reference/native-clients/) — bearer issuance, refresh rotation, idempotency, device registration.
-- [iOS app](/ios/ios-app/) — the native client that speaks this contract.
+- [Native API clients](/reference/native-clients/): bearer issuance, refresh rotation, idempotency, device registration.
+- [iOS app](/ios/ios-app/): the native client that speaks this contract.
 - [API endpoints](/reference/api-endpoints/): the per-domain read and write endpoints used for backfill and push, in the OpenAPI spec.

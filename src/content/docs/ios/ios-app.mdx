@@ -1,6 +1,6 @@
 ---
 title: iOS app
-description: The native SwiftUI HealthLog iOS client on the App Store — live Apple Health (HealthKit) two-way sync, local medication reminders, passkey sign-in, and how it pairs with a self-hosted instance.
+description: "The native SwiftUI HealthLog iOS client on the App Store: live Apple Health (HealthKit) two-way sync, local medication reminders, passkey sign-in, and how it pairs with a self-hosted instance."
 sidebar:
   order: 1
 ---
@@ -11,7 +11,7 @@ import iosInsights from '../../../assets/ios/ios-insights.png';
 import iosMedicationDetail from '../../../assets/ios/ios-medication-detail.png';
 import iosMoodEntry from '../../../assets/ios/ios-mood-entry.png';
 
-HealthLog ships a native [SwiftUI](https://developer.apple.com/xcode/swiftui/) iOS client alongside the web PWA. It is on the **[App Store](https://apps.apple.com/app/id6769501341)**, with [TestFlight](https://testflight.apple.com/join/bucuTBpa) carrying the newest builds for free, and it talks to the same `/api` surfaces as the browser — same server, same data, same source of truth. The phone is a view plus a write-ahead log; your self-hosted instance remains the database.
+HealthLog ships a native [SwiftUI](https://developer.apple.com/xcode/swiftui/) iOS client alongside the web PWA. It is on the **[App Store](https://apps.apple.com/app/id6769501341)**, with [TestFlight](https://testflight.apple.com/join/bucuTBpa) carrying the newest builds for free, and it talks to the same `/api` surfaces as the browser, so it shows the same server and the same data. The phone is a view plus a write-ahead log; your self-hosted instance remains the database.
 
 The iOS source lives in its own repository: [github.com/MBombeck/healthlog-iOS](https://github.com/MBombeck/healthlog-iOS).
 
@@ -26,7 +26,7 @@ The iOS source lives in its own repository: [github.com/MBombeck/healthlog-iOS](
 
 - **iOS 18 or newer** for the app itself, **watchOS 11 or newer** for the Apple Watch app.
 - **iOS 26 or newer** on an Apple-Intelligence-eligible iPhone for the on-device AI coach.
-- A reachable HealthLog instance served over HTTPS. Passkeys and the secure-cookie path require a valid TLS certificate — see [TLS certificates](/self-hosting/tls-certificates/).
+- A reachable HealthLog instance served over HTTPS. Passkeys and the secure-cookie path require a valid TLS certificate, see [TLS certificates](/self-hosting/tls-certificates/).
 - The app, either from the [App Store](https://apps.apple.com/app/id6769501341) or from the free [TestFlight](https://testflight.apple.com/join/bucuTBpa) beta, which runs ahead of the store.
 
 ## Install and pair
@@ -37,7 +37,7 @@ The app signs in against your own server; there is no central HealthLog account 
 
 ## Apple Health (HealthKit) live two-way sync
 
-The headline feature: the iPhone reads from and writes to [Apple Health](https://en.wikipedia.org/wiki/Apple_Health) ([HealthKit](https://developer.apple.com/documentation/healthkit)) and keeps it in step with your server in near real time. This is distinct from the one-shot `export.zip` import — that path is described under [Apple Health import](/guides/import-apple-health/) and remains available for backfilling historical data from any device.
+The iPhone reads from and writes to [Apple Health](https://en.wikipedia.org/wiki/Apple_Health) ([HealthKit](https://developer.apple.com/documentation/healthkit)) and keeps it in step with your server in near real time. This is distinct from the one-shot `export.zip` import. That path is described under [Apple Health import](/guides/import-apple-health/) and remains available for backfilling historical data from any device.
 
 On first sync the app requests HealthKit read permission for the metric types it supports. iOS shows its standard per-type consent sheet; you can grant or deny each type. Typical metrics the app reads and forwards to your server include:
 
@@ -49,7 +49,7 @@ On first sync the app requests HealthKit read permission for the metric types it
 - Exercise and stand minutes, stand hours, mindful minutes, State of Mind and
   AFib burden, with an app build that sends them.
 
-Grant only the types you want synced — denied types simply never leave the phone.
+Grant only the types you want synced. Denied types never leave the phone.
 
 Lab results from Health Records (a hospital or lab connected to the Health
 app) have a server endpoint of their own,
@@ -141,7 +141,7 @@ The iPhone can generate a doctor-report PDF from the device, mirroring the [heal
 
 - **Passkey-first sign-in** via Face ID or Touch ID ([WebAuthn](https://en.wikipedia.org/wiki/WebAuthn)).
 - **Keychain storage** for tokens, scoped to the device and available only after first unlock.
-- **Public-key (SPKI) [certificate pinning](https://en.wikipedia.org/wiki/Public_key_pinning)** on authenticated requests — see [Certificate pinning](/security/certificate-pinning/) for how to configure a pin for a self-hosted certificate.
+- **Public-key (SPKI) [certificate pinning](https://en.wikipedia.org/wiki/Public_key_pinning)** on authenticated requests, see [Certificate pinning](/security/certificate-pinning/) for how to configure a pin for a self-hosted certificate.
 - A log sanitiser that strips tokens and hostnames from every log line.
 
 ## Troubleshooting
@@ -150,7 +150,7 @@ The iPhone can generate a doctor-report PDF from the device, mirroring the [heal
 | --- | --- | --- |
 | Sign-in fails immediately | The instance is not served over HTTPS, or the certificate is not trusted by the device | Serve over valid TLS; see [TLS certificates](/self-hosting/tls-certificates/). For a private CA, configure a [pin](/security/certificate-pinning/). |
 | No HealthKit data appears | Read permission was denied for those types | Re-grant in iOS **Settings > Privacy & Security > Health > HealthLog**. |
-| Duplicate steps after an `export.zip` import | None — the external-ID convention dedupes phone syncs against the importer | If you still see duplicates, check [Source priority](/explanation/source-priority/). |
+| Duplicate steps after an `export.zip` import | None: the external-ID convention dedupes phone syncs against the importer | If you still see duplicates, check [Source priority](/explanation/source-priority/). |
 | Older ECG recordings are missing | A server before 1.39.8 refused some recordings | Update the server; recordings refused earlier arrive once the app sends them again, or right away by uploading the Apple Health `export.zip` under Import. See [ECG recordings](/insights/ecg-recordings/#how-recordings-arrive). |
 | Every request fails although the server is up | A server whose encryption key does not match its data answers every request with `503` `encryption.key_mismatch` | The operator restores the original key; see [the start-up key check](/explanation/encryption-at-rest/#the-start-up-key-check). |
 
@@ -160,6 +160,6 @@ The iPhone can generate a doctor-report PDF from the device, mirroring the [heal
 - [TestFlight beta](https://testflight.apple.com/join/bucuTBpa)
 - [iOS source repository](https://github.com/MBombeck/healthlog-iOS)
 - [iOS issue tracker](https://github.com/MBombeck/healthlog-iOS/issues)
-- [Native API clients](/reference/native-clients/) — the wire contract the app speaks
-- [Offline sync contract](/reference/sync/) — backfill, the incremental delta feed, tombstones, and conflict rules
-- [Apple Health import](/guides/import-apple-health/) — the one-shot `export.zip` path
+- [Native API clients](/reference/native-clients/): the wire contract the app speaks
+- [Offline sync contract](/reference/sync/): backfill, the incremental delta feed, tombstones, and conflict rules
+- [Apple Health import](/guides/import-apple-health/): the one-shot `export.zip` path

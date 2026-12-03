@@ -1,13 +1,13 @@
 ---
 title: Connect Polar
-description: OAuth2 setup for Polar AccessLink — bring-your-own developer app, the read_all scope, the metrics that sync, recovery ranking, and troubleshooting.
+description: OAuth2 setup for Polar AccessLink. Covers the bring-your-own developer app, the read_all scope, the metrics that sync, recovery ranking, and troubleshooting.
 sidebar:
   order: 6
 ---
 
 HealthLog connects to a Polar account through the [Polar AccessLink API](https://www.polar.com/accesslink-api/) over [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749). You bring your own developer app: the Polar **Client ID** and **Client Secret** are pasted into Settings (or set as server env vars) and stored AES-256-GCM-encrypted at rest. HealthLog never ships a shared credential.
 
-Once linked, Polar sleep, heart rate, respiratory rate, activity and the **Nightly Recharge** recovery band flow in. Recovery from a Polar device ranks below WHOOP and Oura but above the computed proxy — see [Recovery and readiness](/methodology/recovery/).
+Once linked, Polar sleep, heart rate, respiratory rate, activity and the **Nightly Recharge** recovery band flow in. Recovery from a Polar device ranks below WHOOP and Oura but above the computed proxy. See [Recovery and readiness](/methodology/recovery/).
 
 ## What gets synced
 
@@ -37,11 +37,11 @@ POLAR_CLIENT_SECRET="your-client-secret"
 POLAR_REDIRECT_URI="https://your-instance.example.com/api/polar/callback"
 ```
 
-`POLAR_REDIRECT_URI` is optional — when unset it is derived from `NEXT_PUBLIC_APP_URL` as `<app-url>/api/polar/callback`. Restart the `app` container after saving. A per-user credential override is also available from the Settings UI if you prefer every user to bring their own Polar app.
+`POLAR_REDIRECT_URI` is optional. When unset it is derived from `NEXT_PUBLIC_APP_URL` as `<app-url>/api/polar/callback`. Restart the `app` container after saving. A per-user credential override is also available from the Settings UI if you prefer every user to bring their own Polar app.
 
 ## 3. Connect from Settings
 
-1. Sign in as the target user and open **Settings > Integrations > Polar**.
+1. Sign in as the target user and open **Settings, Integrations, Polar**.
 2. Click **Connect Polar** and authorise on Polar's `flow.polar.com` consent screen.
 3. Polar redirects back to `/api/polar/callback`; HealthLog exchanges the code for a token, stores it encrypted, and runs an initial sync.
 

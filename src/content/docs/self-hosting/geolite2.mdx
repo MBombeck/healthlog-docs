@@ -64,7 +64,7 @@ carries the reason. A partial database is never written.
 If you would rather the app did not reach MaxMind on its own schedule, for
 example because you keep a curated copy, skip the key and mount your own. The
 two do not conflict: a read-only bind mount wins, because the runtime fetch
-cannot write over it and simply fails soft.
+cannot write over it and fails soft.
 
 ## Bring your own (mount a copy)
 

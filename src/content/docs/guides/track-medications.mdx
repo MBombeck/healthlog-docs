@@ -19,7 +19,7 @@ ledger, so the percentage can never disagree with the timeline beneath it.
 ## Create a medication
 
 Open `/medications` and start the wizard. You set the name, an optional dosage
-and unit, a route of administration (oral / injection / other — injection adds a
+and unit, a route of administration (oral / injection / other; injection adds a
 site picker), an optional supply count for the runway estimate, and a schedule.
 A medication list kept in a spreadsheet can come in through the
 [CSV import](/guides/import-csv/#lab-results-and-medications).
@@ -105,12 +105,12 @@ shapes, and within `SCHEDULED` the recurrence engine supports several cadences:
 | **Every N weeks** | `FREQ=WEEKLY;INTERVAL=2;BYDAY=WE` | The recurring week only |
 | **Rolling interval** | An `intervalWeeks` value anchored to the start date | The recurring slots only |
 | **One-time** | A single dose on a date | That one slot |
-| **As-needed (PRN)** | `scheduleType = PRN` | **Excluded** — never projected, never reminded, never counted |
+| **As-needed (PRN)** | `scheduleType = PRN` | **Excluded**: never projected, never reminded, never counted |
 | **Cyclic** | `scheduleType = CYCLIC`, N weeks on / M weeks off, counted in whole weeks from the start date | Only the on-weeks; the inner cadence applies within them |
 
 The engine accepts RFC-5545 `RRULE` strings directly. A once-weekly GLP-1
 injection, a weekday-only oral dose, and a cyclic on/off plan therefore each
-score against their **real** cadence rather than a daily denominator — see
+score against their **real** cadence rather than a daily denominator. See
 [why compliance is cadence-aware](/explanation/medication-compliance/).
 
 Start and end dates are days on your calendar, and each dose time is placed on
@@ -119,7 +119,7 @@ you live.
 
 :::note[GLP-1 example]
 Once-weekly GLP-1 receptor agonists are a common reason to need weekly cadence.
-The drug class works by mimicking the incretin hormone GLP-1 — glucose-dependent
+The drug class works by mimicking the incretin hormone GLP-1: glucose-dependent
 insulin secretion, suppressed glucagon, slowed gastric emptying
 ([overview on Wikipedia](https://en.wikipedia.org/wiki/GLP-1_receptor_agonist)).
 HealthLog only tracks the dose schedule and intake; it gives no dosing advice.
@@ -192,7 +192,7 @@ has the details.
 
 ## Set a dose window
 
-Each dose time can carry either a point time or an explicit range — for example
+Each dose time can carry either a point time or an explicit range, for example
 `07:00–09:00`. The default is ±1 hour. The window defines the **on-time band**:
 an intake that lands inside it counts as on time rather than late. Edit the
 window on the **Schedule** tab or in the wizard.
@@ -249,7 +249,7 @@ amount. An undone take reopens its slot, so the dose is open again.
 ### Remind me later
 
 **Remind me later** pushes the dose's reminder back by the length you choose
-under **Settings > Notifications > Remind me later**: 10, 15, 30, 45,
+under **Settings, Notifications, Remind me later**: 10, 15, 30, 45,
 60, 90 or 120 minutes, 30 by default. The same length is used on the
 medication card, by the Telegram reminder's snooze button and by the iPhone
 app. While a dose is snoozed, its card says "Reminder snoozed until 10:30".
@@ -259,7 +259,7 @@ are still reminded at their own times.
 
 Editing a dose's time re-attributes it and is guarded: the picker caps at now,
 rejects timestamps before the medication existed, and warns when the new time
-sits more than 48 hours from the scheduled slot — so a day/month typo cannot
+sits more than 48 hours from the scheduled slot, so a day/month typo cannot
 silently corrupt the today view.
 
 :::note[Somebody marking a dose in your record]
@@ -339,7 +339,7 @@ server, and they all follow the same rules:
   that dose, and shows the neutral text or nothing. It names no medication.
 
 The quiet confirmation is **Confirm doses taken on other devices** under
-**Settings > Notifications**. It is on by default when your phone keeps its
+**Settings, Notifications**. It is on by default when your phone keeps its
 own medication reminders, and needs push to reach the app: a server with its
 own Apple push key, or the [push relay](/guides/push-relay/) for the App Store
 app. Without push the app learns about the dose on its next sync.
@@ -516,7 +516,7 @@ How a dose counts:
 
 ## See a medication's effect on a metric
 
-The **efficacy chart** plots how a metric moved since a medication started — for
+The **efficacy chart** plots how a metric moved since a medication started, for
 example how blood pressure tracks against when you began taking a BP medication.
 It draws:
 

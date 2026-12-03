@@ -1,6 +1,6 @@
 ---
 title: Webhooks
-description: The inbound webhook surfaces — Withings, WHOOP, Telegram, deploy-result — and the shared-secret + timing-safe + rate-limit verification pattern they all follow.
+description: The inbound webhook surfaces (Withings, WHOOP, Telegram, deploy-result) and the shared-secret + timing-safe + rate-limit verification pattern they all follow.
 sidebar:
   order: 6
 ---
@@ -13,15 +13,15 @@ verification pattern.
 
 Every webhook route enforces, in this order:
 
-1. **Per-source rate limit** — applied *before* secret verification, so a flood
+1. **Per-source rate limit**, applied *before* secret verification, so a flood
    of bad-secret requests cannot exhaust resources.
-2. **Shared-secret comparison** with `timingSafeEqual` — constant-time, so the
+2. **Shared-secret comparison** with `timingSafeEqual`. It is constant-time, so the
    secret cannot be discovered by timing.
 3. For sources that sign bodies (WHOOP), an **HMAC body-signature check** with a
    freshness window.
 
 There are **no CORS headers** anywhere. Webhook routes accept cross-origin POSTs,
-but they authenticate by header/path secret, not by the browser session — so a
+but they authenticate by header/path secret, not by the browser session, so a
 cross-origin POST cannot ride an authenticated cookie.
 
 ## Withings
@@ -35,7 +35,7 @@ is the only authenticity surface. It lives in a path segment (not a query
 string) so it stays out of reverse-proxy access logs; the secret is also scrubbed
 from `http.path` / `http.route` in HealthLog's own wide-event logs via a
 redaction registry. HealthLog subscribes this URL per user during the OAuth
-callback — you do not register it in the developer portal. See
+callback. You do not register it in the developer portal. See
 [Connect Withings](/guides/connect-withings/).
 
 ## WHOOP
@@ -109,10 +109,10 @@ Both may be set; a signed request satisfies both. A sender that relied on
 ## What does not exist
 
 Outbound, the only user-defined hook is the **webhook notification channel**
-(a per-user URL the dispatcher POSTs reminders to — see
+(a per-user URL the dispatcher POSTs reminders to, see
 [Reminder channels](/guides/reminder-channels/)); there is no general
 outbound event system, and there is no `Access-Control-Allow-Origin` header
 on any route. Outbound egress (provider calls, notification delivery) goes
 through a single guarded `safeFetch` wrapper with `redirect: "manual"` and a
-request timeout — see
+request timeout, see
 [Privacy architecture](/explanation/privacy-architecture/).

@@ -1,6 +1,6 @@
 ---
 title: Coach plans
-description: Turn a Coach conversation into a standing if-then plan — proposed by the Coach, activated only by you, reviewed on a date you can see.
+description: Turn a Coach conversation into a standing if-then plan. The Coach proposes it, only you activate it, and it comes up for review on a date you can see.
 sidebar:
   order: 24
 ---
@@ -10,7 +10,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import coachConversation from '../../../assets/screenshots/coach-conversation.png';
 
 A coach plan is a durable, personal if-then intention that comes out of a Coach
-conversation: a cue, an action, and optionally a target — "if it's 21:30, then
+conversation: a cue, an action, and optionally a target, for example "if it's 21:30, then
 start winding down; target: lights out by 23:00." Plans give a conversation a
 shape you can keep, instead of advice that scrolls away.
 
@@ -52,20 +52,20 @@ lapses after 14 days. Proposals need a provider that can call tools; see
 
 ## The plans page
 
-**Coach > Plans** lists everything in three groups:
+**Coach, Plans** lists everything in three groups:
 
-- **Proposed** — waiting for your accept/decline.
-- **Standing** — active plans, plus any that have reached their review date.
-- **Past** — met, ended, or reviewed plans.
+- **Proposed**: waiting for your accept/decline.
+- **Standing**: active plans, plus any that have reached their review date.
+- **Past**: met, ended, or reviewed plans.
 
 From there you can mark a plan met, end it, or remove it. A plan created with
-a review date comes back for review when the date arrives — the pattern is a
+a review date comes back for review when the date arrives. The pattern is a
 small self-experiment: agree on a change, run it for a few weeks, then look at
 what happened.
 
 ## Reaching your whole conversation history
 
-The Coach conversation list pages through your **entire** history — earlier chats
+The Coach conversation list pages through your **entire** history, so earlier chats
 are no longer stranded once you pass the most recent handful. **Search** runs on
 the server, matching a conversation by its title, so an old thread is reachable
 by name rather than only by scrolling. A document conversation stays tagged with

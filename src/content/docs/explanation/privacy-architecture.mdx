@@ -7,8 +7,7 @@ sidebar:
 
 import dataFlow from "../../../assets/diagrams/01-data-flow.svg";
 
-HealthLog is software you run on your own server. There is no HealthLog
-service behind it: the software stores what you enter in your own Postgres
+HealthLog runs on your own server, stores what you enter in your own Postgres
 database and sends nothing to its authors. This page lists every case in which
 the software does send something across the network, who switches it on (the
 person using the app or the operator running the server), and the controls that
@@ -32,7 +31,7 @@ report. Nothing on that path crosses the network.
   [Requests the server makes on its own](#requests-the-server-makes-on-its-own).
 - **No third-party tracking.** No fonts from a CDN, no tag managers, no embedded
   trackers. The strict Content-Security-Policy (per-request nonce, surgical
-  `connect-src`) makes this enforceable, not just promised.
+  `connect-src`) enforces this.
 - **Same-origin by construction.** There are **no CORS headers** anywhere except
   the documented webhook routes, and those authenticate by header secret, not by
   cookie. Adding `Access-Control-Allow-Origin: *` would silently open every
@@ -64,8 +63,8 @@ key. No model call is made without one. The choice determines what leaves:
   as OpenAI, billed against your ChatGPT subscription instead of API tokens.
 
 This is the BYOK ("bring your own key") principle: the privacy/convenience
-trade-off is yours to make per user, and the local option removes the trade-off
-entirely. See [Configure AI providers](/guides/ai-providers/).
+trade-off is yours to make per user, and the local option removes it.
+See [Configure AI providers](/guides/ai-providers/).
 
 Four more layers can stop a model call before anything is sent, and each one can
 only take away:
@@ -123,12 +122,12 @@ The operator decides which archives can be contacted at all with
 
 The [environmental module](/explanation/environmental-module/) fetches weather
 from Open-Meteo once you set a home location, sending coordinates rounded to
-one decimal of a degree, about 11 km, the size of a town or a city district.
-The same rounded values, encrypted, are all that is stored, for home, travel periods and
-each day's weather. The weather data comes in cells of 9 to 25 km, so the
-coarse value changes the weather very little. Without a home location it makes no request. The operator
-can point it at a self-hosted Open-Meteo with `OPENMETEO_BASE_URL` and
-`OPENMETEO_GEOCODING_URL`.
+one decimal of a degree, about 11 km. The same rounded values, encrypted, are
+all that is stored, for home, travel periods and each day's weather. Without a
+home location it makes no request. The operator can point it at a self-hosted
+Open-Meteo with `OPENMETEO_BASE_URL` and `OPENMETEO_GEOCODING_URL`. How coarse
+the stored location is, and what that does to the weather, is on
+[The environmental module](/explanation/environmental-module/#a-conservative-location-posture).
 
 ### Set up by the operator
 
@@ -218,23 +217,23 @@ the
 
 ## Redaction at the boundary
 
-Secrets are redacted **centrally at the egress boundary** — in the wide-event log
-builder and the error forwarder — not at each call site. Path-segment webhook
+Secrets are redacted **centrally at the egress boundary**, in the wide-event log
+builder and the error forwarder, not at each call site. Path-segment webhook
 secrets are scrubbed from logged paths; secret-shaped fields are denylisted in
-one place. This means a new handler cannot forget to redact; the boundary does it.
+one place. A new handler therefore cannot forget to redact.
 
 ## Model output renders as plain text
 
 The Coach, the daily briefing, and the insight write-ups render the AI
-provider's output as **plain React text children** — never through a markdown
+provider's output as **plain React text children**, never through a markdown
 renderer, and no markdown library exists in the dependency tree. Model output
 is untrusted input: piping it through a markdown-to-HTML step would make
 stored XSS a matter of one sanitiser bypass. React's escaping closes that
-class by construction — a `<script>` in a generation shows up as literal
+class by construction: a `<script>` in a generation shows up as literal
 characters, not an element. The strict per-request-nonce CSP remains the
-backstop, not the primary control. The trade-off is deliberate: no bold or
-bullet markup in Coach replies, and adding a markdown renderer is treated as
-a security decision, not a UX one.
+backstop, not the primary control. The cost is that Coach replies carry no bold
+or bullet markup, and adding a markdown renderer is treated as a security
+decision.
 
 ## Another account you granted access to
 
@@ -246,9 +245,8 @@ opens as well, so a grant can be narrower than the whole of you. Nothing crosses
 the network because of any of it: two accounts on one server read one Postgres,
 and no new outbound path exists.
 
-It is still a change to who can read and write your record, so it belongs on
-this page rather than only in the feature docs. The access is a grant you make
-deliberately, it does nothing until the other person accepts, its level and its
+It is still a change to who can read and write your record. The access is a
+grant you make yourself, it does nothing until the other person accepts, its level and its
 scope are the ones you named when you sent it, neither can be raised afterwards,
 and either side can end it at any time. It never carries the account around the
 record with it, so a delegate cannot reach your credentials, your integrations,
@@ -264,7 +262,7 @@ somebody with no login of their own follows the same rules, with its guardians
 holding manage grants on it. The reasoning is in
 [What a shared record is](/explanation/record-sharing/).
 
-## The honest summary
+## Summary
 
 | Flow | Leaves the instance? | Control |
 | --- | --- | --- |

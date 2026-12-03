@@ -104,19 +104,19 @@ prefix and are decrypted under the synthetic `v1` id.
 
 The defining property of the crypto layer is that **every failure path throws
 rather than silently writing or returning plaintext.** Missing key, malformed
-JSON, an unknown key id, a legacy ciphertext with no `v1` key configured — each
+JSON, an unknown key id, a legacy ciphertext with no `v1` key configured: each
 raises a clear error instead of degrading to plaintext or guessing.
 
 This is deliberate. A common encryption-at-rest bug is a fallback that, when the
-key is absent, writes the value unencrypted "just this once" — and now half your
-secrets are in the clear and nobody noticed. HealthLog refuses to do that. The
+key is absent, writes the value unencrypted "just this once". Half the
+secrets then sit in the clear and nobody notices. HealthLog refuses to do that. The
 cost is that a misconfigured key takes the feature down loudly; the benefit is
 that you can never end up with silent plaintext.
 
 The practical corollary for operators: **keep the legacy key in the map until the
 rotation reports zero remaining rows on it and no backup you may still restore
 needs it.** Drop it too early and those
-rows become undecryptable — and the app tells you so rather than papering over it.
+rows become undecryptable. The app tells you so rather than papering over it.
 
 ## The recovery kit
 
@@ -241,7 +241,7 @@ setting once the key is confirmed.
   The unencrypted columns listed above are readable to anyone with the dump.
 - **It does not protect** against an attacker who has both the database *and* the
   running environment (they have the key too), and it is not a substitute for the
-  other layers — passkey auth, server-side sessions, strict CSP, rate limits.
+  other layers: passkey auth, server-side sessions, strict CSP, rate limits.
   Encryption at rest is one ring of a layered model, not the whole defence.
 
 Off-host [backups](/guides/backups/) are separately encrypted under a *different*

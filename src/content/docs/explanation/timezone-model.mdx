@@ -12,7 +12,7 @@ database and correct on your screen.
 
 ## Store UTC, render local
 
-Every timestamp — `measuredAt`, an intake's `takenAt`, a session expiry — is
+Every timestamp (`measuredAt`, an intake's `takenAt`, a session expiry) is
 stored as a UTC instant. UTC has no daylight-saving discontinuities and no
 ambiguity, so it is the only safe storage representation. The display layer
 converts to your configured timezone at render time via the formatter layer
@@ -24,7 +24,7 @@ the app renders. It changes how a time is *shown*, never how it is *stored*.
 
 ## Day boundaries are where it gets subtle
 
-A UTC instant is unambiguous, but "which day" it belongs to is not — it depends on
+A UTC instant is unambiguous, but "which day" it belongs to is not: it depends on
 the observer's timezone. Two places care deeply:
 
 ### Cumulative daily aggregates
@@ -103,8 +103,8 @@ zone travels with backups and restores.
 ## Why a stored preference, not the browser's guess
 
 HealthLog uses your **stored** timezone preference rather than inferring from the
-browser on every request. Background jobs — the nightly briefing, the reminder
-cron, the daily-mean consolidation — have no browser and no request context, so
+browser on every request. Background jobs (the nightly briefing, the reminder
+cron, the daily-mean consolidation) have no browser and no request context, so
 they need a durable per-user timezone to compute "today" correctly. A stored
 preference gives every surface, foreground and background, the same answer.
 

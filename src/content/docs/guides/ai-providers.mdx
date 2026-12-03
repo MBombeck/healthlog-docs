@@ -1,21 +1,20 @@
 ---
 title: Configure AI providers
-description: Pick OpenAI, Anthropic, ChatGPT via device-OAuth, or a local OpenAI-compatible endpoint for the Coach and insights — BYOK or admin-shared.
+description: Pick OpenAI, Anthropic, ChatGPT via device-OAuth, or a local OpenAI-compatible endpoint for the Coach and insights, with your own key or one the admin shares.
 sidebar:
   order: 8
 ---
 
-HealthLog's Coach, daily briefing, weekly report, and per-metric insights run
-through a multi-provider AI client. Pick whichever provider you prefer — there is
-no lock-in. The provider is resolved per user via a fallback chain, so a user
-with a Claude key and an Ollama endpoint can fall back from one to the other
-automatically. For what each provider sees, read
-[Privacy architecture](/explanation/privacy-architecture/).
+This page shows which AI providers can run the Coach, the daily briefing, the
+weekly report and the per-metric insights, and how to set each one up. The
+provider is resolved per user through a fallback chain, so a user with a Claude
+key and an Ollama endpoint falls back from one to the other.
 
 None of this is required. With no provider set up, AI switched off, or consent
 not given, readings, charts, scores, correlations, ECG recordings and the
-Insights page all load as usual; the parts a model would write are simply not
-there. See [When AI is not available](#when-ai-is-not-available).
+Insights page all load as usual. The parts a model would write are not there.
+See [When AI is not available](#when-ai-is-not-available). What each provider
+sees is covered in [Privacy architecture](/explanation/privacy-architecture/).
 
 ## Provider matrix
 
@@ -27,34 +26,35 @@ there. See [When AI is not available](#when-ai-is-not-available).
 | ChatGPT OAuth | sign in with your ChatGPT account | chosen from the models your account is offered, with a built-in list as the fallback | `chatgpt.com` Codex backend | Via your ChatGPT subscription |
 | OpenAI-compatible gateway | the credential your gateway issues, if it wants one | your model | the gateway URL you configure | Context sent to your gateway |
 
-The model is overridable per provider in `/settings/ai` — e.g. a lighter
-`gpt-4o-mini` trades some reasoning headroom for a lower per-token cost. Cost
-expectation for BYOK: a daily briefing runs at roughly 4–8k input tokens +
-~1k output, so even a heavy user generating multiple Coach turns plus a
-weekly report typically spends a few dollars per month on a full-size hosted
+You can override the model per provider in `/settings/ai`. A lighter
+`gpt-4o-mini`, for example, trades some reasoning headroom for a lower
+per-token cost.
+
+Cost expectation for BYOK: a daily briefing runs at roughly 4 to 8k input
+tokens + ~1k output, so even a heavy user generating multiple Coach turns plus
+a weekly report typically spends a few dollars per month on a full-size hosted
 model.
 
 Reading a lab-report photo or a document image needs a vision-capable model.
 On OpenAI and ChatGPT that is every GPT from 5 on (the gpt-6 line included),
-`gpt-4o`, `gpt-4.1`, `gpt-4-turbo` and the full `o1` / `o3` / `o4` models; their
+`gpt-4o`, `gpt-4.1`, `gpt-4-turbo` and the full `o1` / `o3` / `o4` models. Their
 `-mini` and `-preview` variants take no images. On Anthropic it is the Claude 3
 family and every Claude from 4 on. A Local or gateway model is assumed to read
-images; one that cannot fails with a message saying the provider could not
+images. One that cannot fails with a message saying the provider could not
 process the file.
 
 ## BYOK vs admin-shared
 
-Two key-provisioning modes coexist:
+There are two ways to provide a key:
 
 - **BYOK (bring your own key)**: each user pastes a personal API key into
   `/settings/ai`. It is AES-256-GCM-encrypted at rest and only decrypted
   in-process. Cost falls to the user.
-- **Admin-shared**: the operator sets one server key under **Admin > Coach**.
+- **Admin-shared**: the operator sets one server key under **Admin, Coach**.
   It drives OpenAI by default (`gpt-4o`), or Anthropic when its base URL is
   Anthropic's (`claude-sonnet-4-6`). Users without their own key fall back to
-  it. It is the last entry in the chain, so it acts as a safety net rather
-  than the default route. The operator can additionally
-  share a subscription-based account — see
+  it. It is the last entry in the chain, so it is the fallback and not the
+  default route. The operator can also share a subscription-based account. See
   [Operator-shared subscription access](#operator-shared-subscription-access).
 
 ## The fallback chain
@@ -62,31 +62,33 @@ Two key-provisioning modes coexist:
 Each account has a priority-ordered list of providers, tried top to bottom.
 The default:
 
-1. **ChatGPT OAuth** (covered by a ChatGPT subscription; no per-token cost)
+1. **ChatGPT OAuth** (covered by a ChatGPT subscription, no per-token cost)
 2. **OpenAI** (the user's own key)
 3. **Anthropic** (the user's own key)
 4. **Local** (self-hosted Ollama / LM Studio / vLLM)
-5. **the server key** (last-ditch)
+5. **the server key** (last resort)
 
-Entries the user has no credential for are silently skipped. The first to return
-a non-error completion wins; a 422 fires only when every entry errored. Edit the
-order — or disable an entry without removing it — in `/settings/ai`.
+Entries the user has no credential for are skipped. The first to return
+a non-error completion wins. A 422 fires only when every entry errored. Edit the
+order, or disable an entry without removing it, in `/settings/ai`.
 
 An entry you switched off stays off. When none of the entries you left on can
 answer, every AI feature says no provider is available instead of reaching for
 one you turned off, such as the ChatGPT sign-in or the server key, so the cost
-lands where you expect it. The OpenAI-compatible gateway is the one exception:
-it is not part of the default order, so a gateway you picked keeps answering
-when the order comes up empty, unless you switched it off there. The connection
-test then reports "No AI provider configured". (Since 1.47.3; before, several
-features fell back to the ChatGPT sign-in or the server key on their own.)
+lands where you expect it.
+
+The OpenAI-compatible gateway is the one exception. It is not part of the
+default order, so a gateway you picked keeps answering when the order comes up
+empty, unless you switched it off there. The connection test then reports
+"No AI provider configured". (Since 1.47.3. Before that, several features fell
+back to the ChatGPT sign-in or the server key on their own.)
 
 ## Chains per task
 
 The fallback chain is one order for every AI task. When one task should use
-something else, give it its own chain under **Settings > AI > Chains per
-task**. A chain is a named, ordered list of the providers you already set up;
-each entry is that provider with the key and model you saved for it.
+something else, give it its own chain under **Settings, AI, Chains per
+task**. A chain is a named, ordered list of the providers you already set up.
+Each entry is that provider with the key and model you saved for it.
 
 - **Tasks left on Default don't change.** They follow the default chain with
   the rules they always had: reading a document still tries a local model
@@ -96,26 +98,28 @@ each entry is that provider with the key and model you saved for it.
   and nothing else. The server's shared ChatGPT is only used where you add it
   to the chain.
 - **One provider is a binding.** Put only your local model in the chain for
-  documents and no document leaves the house: if the local model is missing or
-  down, reading stops with a clear message instead of trying a cloud provider.
+  documents and no document leaves the house. If the local model is missing or
+  down, reading stops with a message and no cloud provider is tried.
 - **Two or more** give the task an order with a fallback behind it, for
   example local first and a cloud model second for lab scans.
 
 Each entry shows whether what it reads **stays on this machine** or **leaves
-this machine**. Consent works per chain exactly as it does for the fallback
+this machine**. Consent works per chain as it does for the fallback
 chain: a task whose chain can reach the server's key or send a document to a
-cloud provider still asks for consent first. Deleting a chain moves its tasks
-back to Default. Chains are included in your settings backup; keys are not.
+cloud provider still asks for consent first.
+
+Deleting a chain moves its tasks back to Default. Chains are included in your
+settings backup. Keys are not.
 
 A [managed profile](/guides/managed-profiles/#its-ai-provider) has no chains
-of its own: its guardian picks the server key, no provider, or one of the
+of its own. Its guardian picks the server key, no provider, or one of the
 guardian's own chains for it, and that choice counts as the guardian's consent
 for the profile. Picking no provider switches AI off for the profile.
 
 ## Local endpoints
 
-Any OpenAI-compatible local endpoint plugs in as the **Local** provider. Data
-stays on your network end to end.
+Any OpenAI-compatible local endpoint works as the **Local** provider. Data
+stays on your network.
 
 - **Ollama**: base URL `http://<host>:11434/v1`.
 - **LM Studio**: start the Local Server (usually port `1234`), base URL
@@ -135,7 +139,7 @@ unspecified address stay unreachable even when listed.
 
 The older `ALLOW_LOCAL_AI_PRIVATE_HOSTS` still works as a host list
 (`ollama.lan, 10.0.0.5`), which grants those hosts on any port. Its `true`
-form is deprecated: it covers only the server key and AI settings saved on an
+form is deprecated. It covers only the server key and AI settings saved on an
 admin account. While it is set, the admin AI settings page shows the exact
 `AI_PRIVATE_ORIGINS` line to use instead.
 :::
@@ -161,8 +165,8 @@ the container, `localhost` is the container, not the host.
    ```
 
    With `host.docker.internal`, list `http://host.docker.internal:11434`
-   instead; that name resolves to a private address too.
-4. Under **Settings > AI provider**, choose **Local**, set the base URL to
+   instead. That name resolves to a private address too.
+4. Under **Settings, AI provider**, choose **Local**, set the base URL to
    `http://192.168.1.20:11434/v1` (or `http://host.docker.internal:11434/v1`),
    the model name exactly as `ollama list` shows it, and leave the key empty.
 5. For a thinking model, set **Reasoning** to **Off** so the answer budget goes
@@ -172,45 +176,51 @@ the container, `localhost` is the container, not the host.
 6. Press **Test connection**.
 
 Rough model sizing: 7-8B for an 8 GB GPU / Apple Silicon base, 14-24B for
-16-24 GB (the BYOK sweet spot), 70B+ for 48 GB+.
+16-24 GB (the usual BYOK size), 70B+ for 48 GB+.
 
 ### Response timeout
 
-**Settings > AI provider > Response timeout** sets how long each AI call waits
-for an answer, 10 to 600 seconds. Left empty, a call waits 60 seconds; the
-daily briefing and the Coach wait 180. The setting applies to every AI job:
-each call of the daily briefing, status cards, document and lab reading,
-medication extraction, the Coach and background jobs. Only the line under a
-new reading and Coach nudges keep their own short limit, because each has a
-plain text to fall back on. A reverse proxy in front can still end a long
-request earlier; see [Reverse proxy](/guides/reverse-proxy/).
+**Settings, AI provider, Response timeout** sets how long each AI call waits
+for an answer, 10 to 600 seconds. Left empty, a call waits 60 seconds. The
+daily briefing and the Coach wait 180.
 
-Reasoning models served this way can think before they answer; see
+The setting applies to every AI job: each call of the daily briefing, status
+cards, document and lab reading, medication extraction, the Coach and
+background jobs. Only the line under a new reading and Coach nudges keep their
+own short limit, because each has a plain text to fall back on. A reverse proxy
+in front can still end a long request earlier. See
+[Reverse proxy](/guides/reverse-proxy/).
+
+Reasoning models served this way can think before they answer. See
 [Reasoning](#reasoning).
 
 ## OpenAI-compatible gateways
 
 The **Local** provider speaks the plain OpenAI chat-completions dialect, so it
-also covers gateways and routers, not just single-model servers: LiteLLM,
+also covers gateways and routers as well as single-model servers: LiteLLM,
 OpenRouter, vLLM, LM Studio, or any proxy that exposes an OpenAI-compatible
-`/v1` endpoint. A gateway also has its own provider entry, **OpenAI-compatible
-gateway**, with its own base URL, model and optional key, kept apart from the
-OpenAI entry; the OpenAI provider pins `api.openai.com`, so an OpenAI API key
-is never forwarded to a custom host. Point the base URL at the gateway (it ends with `/v1` — e.g.
+`/v1` endpoint.
+
+A gateway also has its own provider entry, **OpenAI-compatible gateway**, with
+its own base URL, model and optional key, kept apart from the OpenAI entry. The
+OpenAI provider pins `api.openai.com`, so an OpenAI API key is never forwarded
+to a custom host.
+
+Point the base URL at the gateway (it ends with `/v1`, for example
 `https://openrouter.ai/api/v1`), pick the model name the gateway routes, and
-set the API key field if the gateway expects one — the Bearer header is
-optional and simply omitted when no key is configured.
+set the API key field if the gateway expects one. The Bearer header is
+optional and is left out when no key is configured.
 
 Structured generations send `response_format: { type: "json_object" }` by
 default. A gateway that rejects the parameter with a 400 is remembered per
 base URL and asked without it, so strict gateways work without configuration.
-Hosted gateways on public hosts need no entry; a gateway on your LAN needs its
+Hosted gateways on public hosts need no entry. A gateway on your LAN needs its
 origin in `AI_PRIVATE_ORIGINS`.
 
 The **admin** server-key path has a separate guard: an admin-set custom base
-URL must additionally be allowed via `ADMIN_AI_BASE_URL_ALLOWLIST` in the
+URL must also be allowed via `ADMIN_AI_BASE_URL_ALLOWLIST` in the
 container environment. The user-level Local provider does not read that
-variable — it is governed by the SSRF guard above.
+variable. The SSRF guard for local endpoints governs it.
 
 ### Azure OpenAI
 
@@ -218,9 +228,10 @@ Point the gateway at the resource's v1 endpoint,
 `https://<resource>.openai.azure.com/openai/v1`, and put the deployment name
 in Model. A reasoning model (gpt-5 on, the o-series) takes
 `max_completion_tokens` and no `temperature`, the same as on `api.openai.com`.
+
 HealthLog sends that from the first request when the deployment is named after
 its model (`gpt-6-luna-eu`, for example). A deployment with a name of its own
-(`prod-chat`) gets the usual `max_tokens` once; Azure refuses it, and the
+(`prod-chat`) gets the usual `max_tokens` once. Azure refuses it, and the
 request goes out again with `max_completion_tokens`. HealthLog remembers that
 for the endpoint and deployment until the container restarts. Any other
 gateway that refuses `max_tokens` the same way is handled the same way. GPT-4
@@ -239,14 +250,14 @@ an **OpenAI-compatible gateway**. There is no separate Gemini provider.
 | API key | created in [Google AI Studio](https://aistudio.google.com/apikey) |
 | Model | the bare model name, such as `gemini-3.8-flash` or `gemini-flash-latest` |
 
-The endpoint's model listing spells names as `models/gemini-3.8-flash`; both
+The endpoint's model listing spells names as `models/gemini-3.8-flash`. Both
 spellings name the same model, and the provider health check treats them
 alike.
 
 The endpoint accepts chat, `max_tokens` and `temperature`, JSON mode
 (`response_format`), `reasoning_effort` (the Reasoning setting on the gateway
 entry), tool calls for the Coach, and lab photos as images. It refuses the
-`seed` field that the briefing, status and summary calls send; HealthLog asks
+`seed` field that the briefing, status and summary calls send. HealthLog asks
 once more without it and remembers that for the endpoint until the container
 restarts (since v1.49.0).
 
@@ -268,8 +279,9 @@ health card shows that status.
 The Coach's limits are sized for a hosted model with a large context window: a
 data snapshot of 14,000 characters in the prompt, and 165,000 tokens, 16 tool
 rounds and 200 seconds for one answer. A small local model cannot read a
-snapshot that large; a 64k-context model on its own GPU can read far more.
-**Settings > AI > Coach budget for self-hosted models** sets each of the
+snapshot that large. A 64k-context model on its own GPU can read far more.
+
+**Settings, AI, Coach budget for self-hosted models** sets each of the
 four values separately for the Local provider and for the OpenAI-compatible
 gateway. An empty field keeps the built-in value.
 
@@ -302,18 +314,20 @@ the ceiling. A turn on a custom budget is logged as
 budget still applies on top.
 
 Rough starting points: a 7 to 8B model with an 8k context window does well with
-6,000 to 8,000 snapshot characters; a 32k context takes the built-in 14,000
-comfortably; a 64k context can take 40,000 to 60,000.
+6,000 to 8,000 snapshot characters. A 32k context takes the built-in 14,000
+comfortably. A 64k context can take 40,000 to 60,000.
 
 ## ChatGPT OAuth (Codex)
 
-Routes generations via the `chatgpt.com/backend-api/codex/responses` endpoint the
-official Codex CLI uses — no API key, no per-token billing on top of the ChatGPT
-subscription. In `/settings/ai`, set provider to **ChatGPT OAuth**, click
+In `/settings/ai`, set provider to **ChatGPT OAuth**, click
 **Connect ChatGPT**, and complete the device-code flow (open the shown URL,
-enter the short code). Tokens land AES-256-GCM-encrypted; refresh runs
-automatically. The wire protocol is documented in the repo's
-`docs/codex-protocol-spec.md`.
+enter the short code). Tokens are stored AES-256-GCM-encrypted and refresh
+automatically.
+
+This provider routes generations via the
+`chatgpt.com/backend-api/codex/responses` endpoint the official Codex CLI uses,
+with no API key and no per-token billing on top of the ChatGPT subscription.
+The wire protocol is documented in the repo's `docs/codex-protocol-spec.md`.
 
 The ChatGPT backend accepts only some model names, and OpenAI retires them
 without notice. Since v1.46.3 each ChatGPT sign-in asks the backend which
@@ -324,7 +338,7 @@ carries no health data. A retirement therefore no longer takes Codex down
 until a HealthLog update ships a new list. Whether a model may read images
 comes from the same list.
 
-The model that answers is remembered per sign-in for an hour: your own
+The model that answers is remembered per sign-in for an hour. Your own
 connection and the operator's shared one each keep their own, so two accounts
 on different plans do not overwrite each other's choice. A connection
 reconnected to another ChatGPT account starts fresh. A model the backend
@@ -344,28 +358,29 @@ Besides the shared API key, the operator can connect a single
 subscription-based AI account for the whole instance and let users opt into
 it:
 
-- **Admin side.** Under **Admin > Coach** the operator runs the same device-code
+- **Admin side.** Under **Admin, Coach** the operator runs the same device-code
   OAuth flow as the per-user ChatGPT connection. The tokens are stored
   AES-256-GCM-encrypted in the instance settings and are never returned by
-  any endpoint; the admin routes sit behind the cookie-only admin boundary.
-- **User side.** Each user opts in individually in `/settings/ai` — the
+  any endpoint. The admin routes sit behind the cookie-only admin boundary.
+- **User side.** Each user opts in individually in `/settings/ai`. The
   opt-in is off by default.
 - **Chain semantics.** The shared connection is never part of a user's
   persisted chain and never appears in the chain editor. It is appended
   **last** to the resolved chain, only when the user opted in and the
   operator has connected the account, so a user's own providers always
   resolve first.
-- **Cost.** Generations through it run under the operator's account — usage
+- **Cost.** Generations through it run under the operator's account. Usage
   and rate limits land on the operator, not the user.
 
-The settings UI states this plainly: the shared access is a single signed-in
+The settings UI says so: the shared access is a single signed-in
 AI account the operator connected for everyone on the server, not the user's
 own key. Users who want their data to reach only a provider under their own
 contract should configure a personal provider instead.
 
 ## Reasoning
 
-HealthLog asks a model to think before it answers wherever that helps: in the Coach, at the depth each person picks under **Thinking depth**
+HealthLog asks a model to think before it answers in two places: in the Coach,
+at the depth each person picks under **Thinking depth**
 (see [Coach conversations](/guides/coach-conversations/#thinking-depth)), and
 in a few background jobs, namely the daily briefing (scheduled and on request),
 the weekly and monthly summaries and the upkeep of the Coach's memory. Status
@@ -376,13 +391,13 @@ Every provider gets the request in its own documented form:
 
 | Provider | How it is asked | What the Coach shows |
 | --- | --- | --- |
-| ChatGPT OAuth (Codex) | A reasoning effort, with summaries. **Off** really switches thinking off | Reasoning summaries while the model thinks |
+| ChatGPT OAuth (Codex) | A reasoning effort, with summaries. **Off** switches thinking off | Reasoning summaries while the model thinks |
 | OpenAI (your key) | `reasoning_effort` for GPT-5 and the o-series; models such as `gpt-4o` do not reason. Sent only on rounds without tool calls, since this interface cannot carry the reasoning between rounds. **Off** is real from GPT-5.1 on; older reasoning models get their lowest effort | No summaries |
 | Anthropic | Adaptive thinking with an effort from Claude 4.6 on, a thinking budget for 3.7 to 4.5; 3.5 and older do not think. From generation 5 the model always thinks a little, so **Off** becomes the lowest effort | Reasoning summaries once a round is done |
 | OpenRouter | `reasoning` with an effort; the reasoning details go back unchanged between tool rounds | Reasoning text once a round is done |
 | Other OpenAI-compatible gateways and local servers | `reasoning_effort`; the reply's `reasoning_content` or `reasoning` field, or a leading `<think>` block, is read as reasoning | Reasoning text, live from a local server |
 
-Providers that take a budget rather than a named effort get 1,024 thinking
+Providers that take a budget instead of a named effort get 1,024 thinking
 tokens for **Low**, 4,096 for **Medium** and 12,000 for **High**, on top of the
 answer.
 
@@ -400,9 +415,11 @@ without it and the answer arrives as usual. The server remembers that for a
 day, per provider, endpoint and model, so the next request goes out without
 the parameter straight away, and after the day it tries again in case the
 endpoint learned it. Until v1.46.3 it was an hour, which on a gateway running
-the briefings unattended cost a few refused requests a day. Only such a 400 teaches anything: an authentication
-error, a rate limit or a server error never does, and neither does an error
-about the reasoning handed back between rounds.
+the briefings unattended cost a few refused requests a day.
+
+Only such a 400 is remembered. An authentication error, a rate limit or a
+server error never is, and neither is an error about the reasoning handed back
+between rounds.
 
 ### The Reasoning setting on Local and gateway providers
 
@@ -410,8 +427,9 @@ The **Local** and **OpenAI-compatible gateway** settings have a **Reasoning**
 choice: **Default**, **Off**, **Low**, **Medium** or **High**. **Off** leaves
 the whole answer budget for the answer itself, which helps a thinking model
 that spends a minute deliberating over a short summary. **Default** sends
-nothing; the other choices send `reasoning_effort` (`none` for Off). The
-setting is stored per provider in the fallback chain and applies to everything
+nothing. The other choices send `reasoning_effort` (`none` for Off).
+
+The setting is stored per provider in the fallback chain and applies to everything
 that provider does except the Coach, which uses the person's **Thinking
 depth**. OpenAI, Anthropic and Codex pin their own models and parameters, so
 the setting is not offered for them.
@@ -426,11 +444,11 @@ Under Admin, Coach, on the Assistant card, **Allow deeper thinking**
 switches reasoning off for the whole server and **Highest thinking depth** caps
 it. When the operator pays for the model (the shared key or the shared ChatGPT
 connection), the Coach thinks at **Medium** at most and the background jobs at
-**Low**. See [Admin overview](/guides/admin-overview/#thinking).
+**Low**. See [Admin overview](/admin/coach/#thinking).
 
 ## Caching and budget
 
-Two caches sit in front of every provider call so budgets stay predictable:
+Two caches sit in front of every provider call:
 
 1. **24-hour insight cache** keyed by the measurement snapshot hash and prompt
    version. A read within 24 hours returns the cached envelope instead of
@@ -439,8 +457,8 @@ Two caches sit in front of every provider call so budgets stay predictable:
    conversation reuses upstream context.
 
 `INSIGHTS_RATE_LIMIT_PER_HOUR` (default 10) bounds `POST /api/insights/generate`
-per user per hour. `INSIGHTS_MAX_TOKENS` (default 2500, clamped to 500–8000)
-sets the completion-token budget per generation — raise it when a verbose
+per user per hour. `INSIGHTS_MAX_TOKENS` (default 2500, clamped to 500 to 8000)
+sets the completion-token budget per generation. Raise it when a verbose
 local model truncates its JSON mid-answer.
 
 Each account also has a daily AI budget that the Coach, the briefing, the
@@ -466,7 +484,7 @@ the Coach is the same at every level.
 
 A watch or an integration delivers readings all day, and each delivery
 changes the day's figures. Without a gap every touched card was written again
-about once an hour; **Full** keeps that behaviour. A reading you enter by hand
+about once an hour. **Full** keeps that behaviour. A reading you enter by hand
 keeps a one-hour gap on standard, so it is still described the same day.
 
 The short briefing keeps every field a client reads, so the iOS app shows it
@@ -481,10 +499,12 @@ days of AI use.
 The instance admin sets the highest level an account may choose and the level
 an account without a choice runs at, both **standard** on a new or updated
 instance, under **Admin, Coach, AI usage levels**. A choice above the ceiling
-is refused rather than quietly lowered. If the admin lowers the ceiling later,
+is refused, not lowered without notice. If the admin lowers the ceiling later,
 an account above it runs at the ceiling and keeps its choice, so raising the
-ceiling again restores it. The same card sets the gap for standard (1 to 48
-whole hours); left empty, `AI_SYNC_REGEN_GAP_HOURS` applies, else 6. A feature
+ceiling again restores it.
+
+The same card sets the gap for standard (1 to 48 whole hours). Left empty,
+`AI_SYNC_REGEN_GAP_HOURS` applies, else 6. A feature
 the level does not offer answers with the reason `usage_level` and the level
 it needs.
 
@@ -493,6 +513,7 @@ it needs.
 AI settings carry a per-user **Read documents automatically with AI** switch,
 off by default. On, each upload (and the documents already in the vault) is
 read, described and indexed through your provider without asking per document.
+
 It is its own consent, covering document reading, lab report scans and
 medication text, and a local model on your own server needs none. The operator
 can stop it for the server with the **Reading documents** switch under
@@ -501,24 +522,26 @@ Admin, Coach. How the readers are chosen and what is sent is in
 
 ## Withdrawing AI consent
 
-AI settings show the standing consent decision in plain words and carry the
-control that changes it. Withdrawing takes effect immediately: without an active
+AI settings show the current consent decision and the control that changes it.
+Withdrawing takes effect immediately: without an active
 consent, every AI feature that needs it stops on the next call.
 
 Withdrawing also deletes the notes the app can write again once no consent
 for AI analysis is left: the per-metric status notes, the daily briefing,
 model-written period summaries, the lines written after a new reading, and
-workout notes. Your Coach conversations, what the Coach remembers, and the
-summaries of your documents are your records and stay; you can read and delete
-them yourself. Nothing you recorded is deleted by a withdrawal; that is the
-erase path under **Settings > Advanced**. A withdrawn consent stays withdrawn
-until you give it again.
+workout notes.
+
+Your Coach conversations, what the Coach remembers, and the summaries of your
+documents are your records and stay. You can read and delete them yourself.
+Nothing you recorded is deleted by a withdrawal. That is the erase path under
+**Settings, Advanced**. A withdrawn consent stays withdrawn until you give it
+again.
 
 ## Connection test
 
 `POST /api/ai/test` runs a one-shot probe against the resolved provider and
-returns latency plus the model it routed to. The Settings UI surfaces a **Test
-connection** button per provider; a failed probe returns a localisable
+returns latency plus the model it routed to. The Settings UI has a **Test
+connection** button per provider. A failed probe returns a localisable
 `errorCode`.
 
 With the operator's master switch off, the test does not call the model and
@@ -542,19 +565,20 @@ outside in:
 5. No provider is set up that can do the job.
 6. Your consent for it is missing.
 
-Your data never depends on the answer. Readings, charts, scores and statistics
+Your data does not depend on the answer. Readings, charts, scores and statistics
 load whatever the AI settings say. What changes is that nothing new is written
 by a model, and text a model wrote earlier is not shown while the feature is
 unavailable. Turn it back on and the stored text returns. Only a consent
-withdrawal deletes anything, as described above.
+withdrawal deletes anything, as described in
+[Withdrawing AI consent](#withdrawing-ai-consent).
 
 **AI analysis** is the module that covers text a model writes for you: the daily
 briefing, status notes, workout notes and the line after a new reading.
 Switching it off keeps the Insights page, your scores and
-your data; the morning briefing notification still arrives, with your health
+your data. The morning briefing notification still arrives, with your health
 score or the day's reminders instead of the written first sentence.
 
-Hiding the Coach hides the Coach and nothing else; the briefing and status
+Hiding the Coach hides the Coach and nothing else. The briefing and status
 notes follow **AI analysis**.
 
 Whatever the reason the Coach is unavailable, what it kept stays yours: its
@@ -573,21 +597,21 @@ you would see, but opening your record never starts AI work on it.
   exact origin to `AI_PRIVATE_ORIGINS` in the container environment (for
   example `http://ollama.lan:11434`; comma-separate several) and restart. Under
   `ALLOW_LOCAL_AI_PRIVATE_HOSTS=true` an admin account's endpoint still works
-  but no other account's does; the admin AI settings page lists the origins to
+  but no other account's does. The admin AI settings page lists the origins to
   add.
 - **ChatGPT OAuth disconnects after a few weeks of inactivity.** ChatGPT
   refresh tokens lapse after extended idle periods. Reconnect via **Connect
-  ChatGPT** — the device-code flow re-runs and the new tokens land in the same
-  encrypted columns.
-- **A shared provider is failing for everyone.** **Admin > Coach** has a
+  ChatGPT**. The device-code flow runs again and the new tokens are stored in
+  the same encrypted columns.
+- **A shared provider is failing for everyone.** **Admin, Coach** has a
   provider-health card: one row per provider type with how many users' chains
   recorded an outcome for it, how many are failing, the longest failure run,
   the last success and failure, and whether it is paused and until when. It
   never says which user a row belongs to.
 - **Chain falls through every entry.** Run the per-provider connection test
   from `/settings/ai` to identify the failing step. The most common cause is a
-  stale or revoked BYOK key earlier in the chain; remove or disable that entry
-  to skip ahead.
+  stale or revoked BYOK key earlier in the chain. Remove or disable that entry
+  to skip it.
 
 ### When a provider keeps failing
 
@@ -596,6 +620,6 @@ error) is skipped for five minutes. From five failures in a row it is paused
 for half an hour, and the pause doubles with each further failure, up to a
 day. A rejected key or sign-in is skipped for six hours. Background work
 (status cards, the briefing, document indexing) leaves a skipped provider
-alone; the Coach and **Re-run analysis** still try it last and show its error.
+alone. The Coach and **Re-run analysis** still try it last and show its error.
 One success clears the count. Saving your AI settings, the admin AI settings
 or a fresh ChatGPT sign-in ends the pause at once.

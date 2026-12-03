@@ -5,8 +5,9 @@ sidebar:
   order: 9
 ---
 
-HealthLog makes three kinds of copy, and they do different jobs. Only the
-first one can bring back a server that is gone.
+This page shows which copies HealthLog makes of your data and how to restore
+from each. There are three kinds, and only the first, the database dump, can
+bring back a server that is gone.
 
 ## Which backup covers what
 
@@ -14,19 +15,19 @@ first one can bring back a server that is gone.
 | --- | --- | --- | --- |
 | **Database dump** (nightly and before every update, automatic) | The whole database: every account, sign-ins, passkeys, tokens, sharing grants, managed profiles, documents and the instance settings | Rebuild a lost server; go back to the state before an update | Bring back one account without the others |
 | **Account copies** (weekly in the database, before **Delete all data**, uploaded, and nightly in the off-host bucket) | One account's record and settings, without its credentials | Roll one account back on the same server, after a bad import or a mistaken delete; put the record of an erased account into a new or empty account | Rebuild a server |
-| **Personal export** (Settings > Export & import > **Full backup**) | One account's record as readable values; documents as metadata only | Give the person a portable copy of their own data | Restore documents: a restore refuses an export that lists documents, because it carries none of their content |
+| **Personal export** (Settings, Export & import, **Full backup**) | One account's record as readable values; documents as metadata only | Give the person a portable copy of their own data | Restore documents: a restore refuses an export that lists documents, because it carries none of their content |
 
 Every copy is unreadable without its keys. Keep `ENCRYPTION_KEY` (or
 `ENCRYPTION_KEYS` with `ENCRYPTION_ACTIVE_KEY_ID`), `API_TOKEN_HMAC_KEY` and,
 for the off-host bucket, `BACKUP_ENCRYPTION_KEY` with any
 `BACKUP_ENCRYPTION_PREVIOUS_KEYS` somewhere other than the server. The
 [recovery kit](/explanation/encryption-at-rest/#the-recovery-kit) under
-**Admin > Encryption** lists each one by fingerprint.
+**Admin, Encryption** lists each one by fingerprint.
 
 ## Recovery readiness
 
 The **Recovery readiness** card on the admin overview and at the top of
-**Admin > Backups** judges every copy in one place. Each signal reads **Ready**,
+**Admin, Backups** judges every copy in one place. Each signal reads **Ready**,
 **Needs attention** or **At risk**, and the worst one sets the card:
 
 | Signal | Needs attention | At risk |
@@ -45,7 +46,7 @@ verdict while no bucket is set up. A row that is not ready links to the page tha
 An hourly check sends every admin a **Backup health** notification when a
 signal turns to "needs attention" or "at risk", once a day while one stays at
 risk, and once when it is back to normal. Route it or turn it off per channel
-under **Notifications**; only admins see the row.
+under **Notifications**. Only admins see the row.
 
 ## The nightly database dump
 
@@ -60,28 +61,31 @@ files: `healthlog-<UTC time>-<daily|pre-migration>.dump`, and a
 `.manifest.json` beside it with the app version, the newest applied
 migration, the Postgres version, the archive's size and SHA-256, the row count
 of every table, and the fingerprints (never the values) of the keys the
-database needs. The archive is written as `.partial`, read back with
-`pg_restore --list`, and renamed only after its manifest, so a failed run
-leaves nothing that looks good. **Admin > Backups** shows the newest good dump,
-where it is kept, and the newest failed run.
+database needs.
+
+The archive is written as `.partial`, read back with `pg_restore --list`, and
+renamed only after its manifest, so a failed run leaves nothing that looks
+good. **Admin, Backups** shows the newest good dump, where it is kept, and the
+newest failed run.
 
 Local dumps are not encrypted. They sit beside the database volume, where
 whoever can read one can read the other, and the columns HealthLog encrypts
-stay encrypted inside them. Keep a copy off the host; the bucket does that for
+stay encrypted inside them. Keep a copy off the host. The bucket does that for
 you.
 
 When the pre-migration dump fails on a writable directory (a full disk, most
-often), the start stops before anything is migrated; free the space, or set
+often), the start stops before anything is migrated. Free the space, or set
 `DB_BACKUP_BEFORE_MIGRATE=false` for one start without it.
 
-Mount a volume at `DB_BACKUP_DIR`; the bundled compose file does. The
+Mount a volume at `DB_BACKUP_DIR`. The bundled compose file does. The
 directory also exists inside the image, so without a volume the dumps are
 written into the container and are gone the next time it is recreated, which
 every update does. The Unraid container template carries no such volume: add
-a path for it there, or set up the bucket. When the directory is not writable
-at all, the nightly dump goes to the bucket only, no dump is taken before
-migrations, and with no bucket either no dump is taken; the start log and the
-admin page say so.
+a path for it there, or set up the bucket.
+
+When the directory is not writable at all, the nightly dump goes to the bucket
+only, no dump is taken before migrations, and with no bucket either no dump is
+taken. The start log and the admin page say so.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
@@ -94,22 +98,27 @@ admin page say so.
 ### Deleted accounts in the dumps
 
 A dump holds every account that existed when it was taken, including one
-deleted since. Dumps are not purged per account; a deleted account leaves them
+deleted since. Dumps are not purged per account. A deleted account leaves them
 as they age out: after `DB_BACKUP_KEEP` nights on the server, and after your
-lifecycle rule in the bucket. A pre-migration dump goes once it is older than
-every nightly dump kept, except the one taken before the latest update, which
-stays as the way back until the next update replaces it; on an install that
-rarely updates, delete it by hand once you no longer need it. Give that rule a prefix that covers `database/`
-too, or the dumps there, and the deleted accounts inside them, are kept
-forever; **Admin > Backups** says when no rule covers it. The deletion dialogs
-name this, and it is the retention period to state wherever you tell people
-that deleting their account deletes their data (see
+lifecycle rule in the bucket.
+
+A pre-migration dump goes once it is older than every nightly dump kept, except
+the one taken before the latest update, which stays as the way back until the
+next update replaces it. On an install that rarely updates, delete it by hand
+once you no longer need it.
+
+Give the bucket's lifecycle rule a prefix that covers `database/` too, or the
+dumps there, and the deleted accounts inside them, are kept forever.
+**Admin, Backups** says when no rule covers it.
+
+The deletion dialogs name this, and it is the retention period to state
+wherever you tell people that deleting their account deletes their data (see
 [GDPR for operators](/self-hosting/gdpr/#the-deletion-concept)).
 
 ## Restore onto a new server
 
 1. Install Docker and take the `docker-compose.yml` of the version that wrote
-   the dump or a newer one. The manifest's `appVersion` names it; to run that
+   the dump or a newer one. The manifest's `appVersion` names it. To run that
    exact version set `HEALTHLOG_IMAGE_REF=:v<version>` in `.env`.
 2. Write `.env` with the keys from your records and a new
    `POSTGRES_PASSWORD`. For a restore from the bucket, add the `BACKUP_S3_*`
@@ -133,7 +142,7 @@ that deleting their account deletes their data (see
 
    Each instance uploads under its own folder, `database/<host of APP_URL>/`,
    so set `APP_URL` as on the old server. `latest --from-bucket` takes only
-   this instance's dumps and refuses another instance's in a shared bucket;
+   this instance's dumps and refuses another instance's in a shared bucket.
    `list --from-bucket` marks those. To restore one on purpose (after moving
    to a new domain, the old one), add `--instance=<old host>` or name the dump
    by its full key, `database/<host>/healthlog-….dump.enc`.
@@ -141,7 +150,9 @@ that deleting their account deletes their data (see
    When the dumps survived in the `backups` volume (the database volume was
    lost, the backups volume was not), run
    `docker compose run --rm db-restore latest`. Name a dump instead of
-   `latest` to take an older one. With the files in hand instead (a `.dump`
+   `latest` to take an older one.
+
+   With the files in hand instead (a `.dump`
    with its `.manifest.json`, or both `.enc` files downloaded from the
    bucket), put them in a directory such as `./restore`, make them readable
    (`chmod a+r restore/*`) and name the dump:
@@ -155,7 +166,7 @@ that deleting their account deletes their data (see
    manifest's SHA-256, the keys in `.env` against the manifest's fingerprints
    (naming each one that is missing or different), and that the database is
    empty. It then restores in one transaction, gathers planner statistics and
-   counts every table against the manifest; a count that differs empties the
+   counts every table against the manifest. A count that differs empties the
    database again and fails. Wait for the line that starts with `Restored`.
 
 5. Start the stack, check `/api/health`, and sign in:
@@ -166,7 +177,7 @@ that deleting their account deletes their data (see
    ```
 
 A different active encryption key stops the restore. `--ignore-key-mismatch`
-restores anyway; use it only when that key is lost for good, because
+restores anyway. Use it only when that key is lost for good, because
 everything encrypted stays unreadable. A missing `API_TOKEN_HMAC_KEY` loses no
 data, but every session, app token and share link stops working.
 
@@ -198,10 +209,12 @@ docker compose up -d
 The project restores a lost server in CI every night: it lets the scheduled
 job dump a seeded stack into a bucket, destroys every volume, and restores on
 a new stack from the bucket and the keys alone, then signs in and opens
-encrypted records. Test your own copies too: once, and after any change to how
-the server is run, restore last night's dump on a spare machine with the
-steps above. It is the only way to learn that a key is missing before you need
-it.
+encrypted records.
+
+Test your own copies too: once, and after any change to how the server is run,
+restore last night's dump on a spare machine with the steps in
+[Restore onto a new server](#restore-onto-a-new-server). It is the only way
+to learn that a key is missing before you need it.
 
 ## Dumps taken by hand
 
@@ -223,7 +236,7 @@ next start of the app grants the role again.
 ### Restore a database dump
 
 A hand-made dump has no manifest, so `db-restore` does not take it. Load it
-with `psql`; anything written after the dump is lost.
+with `psql`. Anything written after the dump is lost.
 
 ```bash
 # 1. Stop the app (and app-worker, if you run one) so nothing writes.
@@ -248,13 +261,15 @@ curl -s http://localhost:3000/api/version
 The app needs the encryption key the data was written with. With a different
 key it starts but refuses to serve, with "HealthLog cannot open its data" (see
 [Troubleshooting](/self-hosting/troubleshooting/#healthlog-cannot-open-its-data)).
+
 A dump in Postgres' custom format (`pg_dump -Fc`) loads with `pg_restore
---no-owner --no-privileges -d healthlog` instead of `psql`; without the two
+--no-owner --no-privileges -d healthlog` instead of `psql`. Without the two
 flags it fails on a database where the app's role does not exist.
 
 To move a running server, stop the app on the old one, take a dump by hand,
 copy it and the `.env` to the new server, pin the same version there with
-`HEALTHLOG_IMAGE_REF`, start only `db`, and restore it as above from step 2.
+`HEALTHLOG_IMAGE_REF`, start only `db`, and restore it from step 2 of the
+commands in this section.
 Update to a newer release only once the move has been checked.
 
 ## Backups kept in the database
@@ -263,7 +278,9 @@ The app keeps an encrypted copy of every account in its own database, under
 `ENCRYPTION_KEY` / `ENCRYPTION_KEYS`. The weekly run (Sunday 03:00
 Europe/Berlin, and **Backup now** on the admin backups page) replaces each
 account's weekly copy, and every file an admin uploads is kept as a copy of
-its own. **Delete all data** first stores the whole record as a copy shown as
+its own.
+
+**Delete all data** first stores the whole record as a copy shown as
 "Before all data was deleted", kept for the
 [deletion grace window](/account/data-deletion/#the-grace-window). These are
 the copies the console restores, previews and downloads.
@@ -271,7 +288,7 @@ the copies the console restores, previews and downloads.
 A copy is written as ordered pieces of about a megabyte, each encrypted on its
 own, so its size does not depend on the app's memory. A new copy is written in
 one transaction, and the previous one stays readable until it is complete. A
-restore checks every piece before it deletes anything; a missing, altered or
+restore checks every piece before it deletes anything. A missing, altered or
 foreign piece stops it and leaves the account as it was. While a restore of an
 account is queued or running, backups skip that account and back up everyone
 else.
@@ -294,16 +311,16 @@ that size, because the old copy stays until the new one is complete.
 ### When a backup fails
 
 - **"The weekly backup has stopped" or "The last scheduled backup run
-  failed".** The first means the newest weekly copy is more than ten days old;
-  the second quotes the run's own reason. Press **Backup now** and check that
+  failed".** The first means the newest weekly copy is more than ten days old.
+  The second quotes the run's own reason. Press **Backup now** and check that
   fresh rows appear.
 - **One account's row keeps an old date.** Its backup failed, or it was skipped
   because a restore of it was running. The app log's `job.data_backup` line
   names the reason per account. If it names `BACKUP_MAX_STORED_MB`, raise the
   limit.
 - **A preview, download or restore answers `409` `backup_changed`.** The copy
-  was replaced by a newer one while it was being read. Nothing was changed;
-  start again.
+  was replaced by a newer one while it was being read. Nothing was changed.
+  Start again.
 - **"A run stopped partway and never came back".** The process died under the
   run, usually a restart or the container running out of memory. The page
   names each account whose copy was started and not finished, and the next run
@@ -315,49 +332,49 @@ In every case the account's previous copy is still there and can be restored.
 
 ## Restore from the console
 
-Under **Admin > Backups**, pick a row, choose **Restore**, and type `RESTORE`.
+Under **Admin, Backups**, pick a row, choose **Restore**, and type `RESTORE`.
 Before you confirm, the dialog shows what the copy contains: how many
 readings, medications, mood entries, lab results, documents, workouts and so
 on.
 
 To restore a file you hold (a copy from the restore script, or an export),
-upload it on the same page first; it becomes a row of its own. The upload
+upload it on the same page first. It becomes a row of its own. The upload
 takes a `.json` or `.json.gz` file of up to 512 MB as sent. When the account it
 belongs to no longer exists on this instance, the page asks where the records
-should go; see [Restoring an erased account](#restoring-an-erased-account).
+should go. See [Restoring an erased account](#restoring-an-erased-account).
+
+:::caution[A restore replaces, it does not merge]
+Every row the account gained after the copy was taken is removed, so a reading
+entered this morning is gone if the copy is from last night.
+:::
+
+**The instance settings stay as they are unless you ask.** **Also restore instance
+settings** is off by default. On, the restore also rewrites the instance-wide
+settings: registration, the second-factor requirement, the default language
+and time zone, module availability, notification and AI configuration, and the
+document size cap and quota. Tick it only when you are rebuilding a host.
 
 The restore runs in the background. The page shows which step it is on and how
-many readings it has written; you can leave or reload it. A restore never runs
-beside a backup or another large job such as an import; while it waits, the
+many readings it has written. You can leave or reload it. A restore never runs
+beside a backup or another large job such as an import. While it waits, the
 page says which of the two it is waiting for and since when. Only one restore
 per account runs at a time.
 
 While it runs, the account keeps showing its current data. The restore is
 written in one transaction, so a restore that fails leaves the account exactly
 as it was, and the page says why. The copy stays in the table, so you can start
-again from its row. A restore interrupted by a server restart before its data
-was written starts again by itself; if it stops a second time it is marked as
-failed, and the server most likely ran out of memory. A restore that stops
-while the charts are being rebuilt is not run again; the charts catch up by
-the next nightly run.
+again from its row.
 
-Two things to know before you start one.
-
-**A restore replaces, it does not merge.** Every row the account gained after
-the copy was taken is removed, so a reading entered this morning is gone if
-the copy is from last night.
-
-**The instance settings stay put unless you ask.** **Also restore instance
-settings** is off by default. On, the restore also rewrites the instance-wide
-settings: registration, the second-factor requirement, the default language
-and time zone, module availability, notification and AI configuration, and the
-document size cap and quota. Tick it only when you are rebuilding a host.
+A restore interrupted by a server restart before its data was written starts
+again by itself. If it stops a second time it is marked as failed, and the
+server most likely ran out of memory. A restore that stops while the charts are
+being rebuilt is not run again. The charts catch up by the next nightly run.
 
 A copy the instance cannot open is refused straight away and nothing changes:
 `422` with `backup.payload.undecryptable` when the key that wrote the copy is
 no longer in `ENCRYPTION_KEYS` or the stored bytes were altered, and `422` with
 `backup.key.missing` naming the key id when the copy's encrypted fields need a
-key this server does not hold. Put the key back and the copy restores;
+key this server does not hold. Put the key back and the copy restores.
 [Key rotation](/guides/encryption-key-rotation/) explains how long to keep an
 old key. A file that would attach the account's records to another account's
 (`backup.foreign_reference`) is refused too.
@@ -368,13 +385,13 @@ Once an account is erased, after its [grace window](/account/data-deletion/#the-
 ended and the hourly purge ran, its copies on this server and in the bucket are
 gone. A file you kept may still hold the record: a copy fetched from the bucket
 before it expired, or the person's own full backup. Since v1.46.3, uploading
-such a file in **Admin > Backups** no longer ends in a refusal. The page offers
+such a file in **Admin, Backups** no longer ends in a refusal. The page offers
 two places for it:
 
 - **A new account.** Type a username. The account is created as an ordinary
   account with the user role, without a password or email, so nobody can sign
   into it yet. Before handing it over, set its first password with **Reset
-  password** under **Admin > Users**. The person can then change it, add an
+  password** under **Admin, Users**. The person can then change it, add an
   email and enrol a passkey. If the file is refused, the new account is
   removed again.
 - **An existing account**, for someone who has signed up again. Pick the
@@ -408,7 +425,7 @@ readings in the file and a second per 10,000 readings the account holds now.
 A restore whose limit, plus ten minutes for rebuilding the charts, would run
 past 4.5 hours is refused before anything is deleted. On a disk that manages
 only a few hundred writes a second a restore of a million readings or more can
-still run out of time; the page then says so, and nothing is changed.
+still run out of time. The page then says so, and nothing is changed.
 
 Deleted readings stay in a backup until they are 75 days old, so a paired app
 that was offline can still learn about the deletion. A restore leaves out the
@@ -435,7 +452,7 @@ feed holds a position in that feed, and a restore makes it meaningless. The
 server records when an account was restored, wiped with **Delete all data**,
 or cleared by the admin's global wipe, and an app asking with an older position
 is told to start over (`cursorExpired`). See
-[Sync](/reference/sync/#cursorexpired--clean-re-init).
+[Sync](/reference/sync/#cursorexpired-clean-re-init).
 
 ## What a backup carries
 
@@ -444,9 +461,10 @@ language, time zone, date and time format, modules, thresholds, layouts,
 notification and reminder preferences, health score configuration, source
 priority, AI choices without their keys, the profile (height, date of birth,
 name, picture, home location) and which imported documents were deleted, so an
-automatic import does not bring them back after a restore. Each value is
-checked the way the settings page checks it; a value this server does not
-accept is skipped, the account keeps its own, and the restore result names it.
+automatic import does not bring them back after a restore.
+
+Each value is checked the way the settings page checks it. A value this server
+does not accept is skipped, the account keeps its own, and the restore result names it.
 
 ### What a backup does not carry
 
@@ -455,8 +473,8 @@ two-factor secrets, API tokens, integration tokens and connection state,
 trusted and known devices, single sign-on links, clinician share links, the
 Telegram bot connection, and the account grants behind
 [shared record access](/guides/shared-access/). Restoring data rolls a record
-back to a known state; restoring an authorization would bring a grant the
-owner revoked on Tuesday back to life out of Monday's file.
+back to a known state. Restoring an authorization would bring back a grant the
+owner revoked on Tuesday from Monday's file.
 
 - **Onto the same instance**, nothing changes: the restore replaces the
   account's data and does not touch grants, tokens or devices.
@@ -473,11 +491,15 @@ The optional nightly off-host backup writes every account's copy, encrypted
 with AES-256-GCM under a **separate** key (`BACKUP_ENCRYPTION_KEY`), to any
 S3-compatible bucket (Cloudflare R2, AWS S3, Backblaze B2, MinIO). It runs at
 02:30 Europe/Berlin from the process that runs the worker, and writes
-`<bucket>/YYYY-MM-DD/user-<userId>.json.enc`. Each object names the key that
+`<bucket>/YYYY-MM-DD/user-<userId>.json.enc`.
+
+Each object names the key that
 wrote it and is bound to its own object key, so a copy moved under another
 account's name or date does not decrypt. Accounts pending deletion are not
-uploaded. The [nightly database dump](#the-nightly-database-dump) goes into
-the same bucket under `database/<host of APP_URL>/`, sealed the same way; the
+uploaded.
+
+The [nightly database dump](#the-nightly-database-dump) goes into
+the same bucket under `database/<host of APP_URL>/`, sealed the same way. The
 folder keeps the dumps of instances that share a bucket apart.
 
 | Variable | Required | Notes |
@@ -501,9 +523,11 @@ reads back one byte and returns the endpoint, bucket, region and latencies,
 never the credentials.
 
 **Bucket permissions.** The worker needs `PutObject`, `GetObject`,
-`ListBucket`, `DeleteObject` and `AbortMultipartUpload`; on Cloudflare R2 the
+`ListBucket`, `DeleteObject` and `AbortMultipartUpload`. On Cloudflare R2 the
 **Object Read & Write** token covers them. Add `GetLifecycleConfiguration` if
-you want the admin page to confirm your lifecycle rule. The app deletes
+you want the admin page to confirm your lifecycle rule.
+
+The app deletes
 objects only when an account's data goes (account deleted, managed profile
 deleted, **Delete all data**), once the
 [grace window](/account/data-deletion/#the-grace-window) has ended, retried
@@ -512,7 +536,7 @@ never deletes a database dump in the bucket. The admin's global wipe deletes not
 the bucket: those copies are how you get back from a wipe pressed by mistake.
 
 **Lifecycle.** The app does not expire copies by age. Set a lifecycle rule on
-the bucket (on R2 under the bucket's **Settings > Lifecycle**) that covers
+the bucket (on R2 under the bucket's **Settings, Lifecycle**) that covers
 both the account objects and `database/`, for example one rule for the whole
 bucket, and set `BACKUP_RETENTION_DAYS` to the same number. Without a rule
 every nightly copy is kept forever, and so is every deleted account inside
@@ -520,7 +544,7 @@ the dumps.
 
 ### Which account has no copy
 
-**Admin > Backups > Off-host copies** shows per account when this host last
+**Admin, Backups, Off-host copies** shows per account when this host last
 wrote its copy and how big it was: **fresh** is inside one run, **due** means
 one run produced nothing for that account, **stale** means two did not,
 **never** means no object has ever landed for it, and **no record yet** means
@@ -534,7 +558,7 @@ listed.
 Decrypt an object with the restore script, from a checkout of the repository
 (the production image does not carry the script's dependencies), with the
 backup credentials and **the key the copy was written under**. A freshly
-generated key cannot decrypt anything; after a rotation, put the old key into
+generated key cannot decrypt anything. After a rotation, put the old key into
 `BACKUP_ENCRYPTION_PREVIOUS_KEYS`.
 
 ```bash
@@ -549,10 +573,10 @@ pnpm dlx tsx scripts/restore-backup.ts \
   /tmp/restored.json.gz
 ```
 
-The file is decrypted health data, written with owner-only permissions; an
+The file is decrypted health data, written with owner-only permissions. An
 output name ending in `.gz` writes it compressed. Upload it under
-**Admin > Backups** and restore it from its row as described
-[above](#restore-from-the-console).
+**Admin, Backups** and restore it from its row as described in
+[Restore from the console](#restore-from-the-console).
 
 ### Rotating the off-host key
 

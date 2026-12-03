@@ -5,7 +5,7 @@ sidebar:
   order: 20
 ---
 
-The MCP server lets an external client read — and, if you opt in, append to —
+The MCP server lets an external client read (and, if you opt in, append to)
 one user's own health record. That is a meaningful new surface, so it is built
 the way the rest of HealthLog is: the safe outcome is the default, and the limits
 are structural rather than promises. This page explains the reasoning. For the
@@ -29,9 +29,9 @@ and each part is reversible.
 
 Cloud clients (Claude.ai, ChatGPT) authenticate over OAuth with mandatory PKCE
 (S256). The endpoint advertises its authorization server through
-`/.well-known/oauth-protected-resource`, the client walks `/authorize` →
+`/.well-known/oauth-protected-resource`, the client walks `/authorize` then
 `/token`, and the user approves an explicit consent screen. What gets minted is a
-short-lived `health:read` access token (60 minutes) plus a refresh token — never
+short-lived `health:read` access token (60 minutes) plus a refresh token, never
 a long-lived secret pasted into a third-party box. The connection is listed under
 **Settings > MCP connector**, in Connected assistants, and can be revoked there.
 
@@ -45,7 +45,7 @@ literally cannot reach what it was not granted.
 ## Read-only is structural, not a flag
 
 A `health:read` session has only the read tools registered. The write tools are
-registered **exclusively** for a `health:write` session — a read-only token never
+registered **exclusively** for a `health:write` session. A read-only token never
 sees them advertised, so there is nothing to call and nothing to flip. This
 matters because it removes a whole class of mistake: there is no runtime "is
 writing allowed?" check that a future refactor could soften or a malformed
@@ -55,16 +55,16 @@ that session's surface.
 ## Bearer never reaches admin
 
 HealthLog's REST API draws a hard line: `requireAdmin()` is cookie-only, so a
-Bearer token — even one with `["*"]` scope — cannot reach `/api/admin/*`. The MCP
+Bearer token, even one with `["*"]` scope, cannot reach `/api/admin/*`. The MCP
 surface inherits that line for free, because the MCP wire carries **no cookie at
-all**. Whatever a client holds — an OAuth access token, a manual `hlk_` token, in
-principle even a wildcard — there is no cookie to elevate, so no admin endpoint
+all**. Whatever a client holds (an OAuth access token, a manual `hlk_` token, in
+principle even a wildcard), there is no cookie to elevate, so no admin endpoint
 is reachable over MCP.
 
 :::caution[Admin is cookie-only, here too]
 The cookie-only admin boundary is the same structural guarantee documented for
 the [REST API](/reference/api-overview/). It is not re-implemented for MCP; the
-MCP transport simply never carries the credential that could cross it.
+MCP transport never carries the credential that could cross it.
 :::
 
 ## Writes can't become a general credential
@@ -72,7 +72,7 @@ MCP transport simply never carries the credential that could cross it.
 A `health:write` MCP token is **audience-bound** to the `/mcp` resource
 (RFC 8707). The REST resource-server guard refuses that token on every REST write
 or delete. So even though the token names "write", it can only ever drive the
-in-process MCP write tools — it can never be lifted out and replayed as a general
+in-process MCP write tools. It can never be lifted out and replayed as a general
 REST write credential against the rest of the API.
 
 ## Writes are narrow by construction
@@ -87,7 +87,7 @@ write surface. There is deliberately:
 - no delete or update of any existing row;
 - no data-export tool.
 
-Each write also goes through a **preview→commit handshake**: a first call with
+Each write also goes through a **preview-then-commit handshake**: a first call with
 `confirm:false` returns the exact record it would write and asks for
 confirmation; only a second call with `confirm:true` and the same
 `idempotencyKey` executes. The idempotency key makes a retried commit a safe
@@ -98,17 +98,17 @@ which is why the operator guidance leans on it as hard as the code does.
 
 ## Grounding is a safety stance, not decoration
 
-The grounding contract — server-authoritative figures, explicit absence,
-free-text treated as data, and data-and-context-only — is part of the security
-design, not just usage etiquette.
+The grounding contract (server-authoritative figures, explicit absence,
+free-text treated as data, and data-and-context-only) is part of the security
+design as well as usage etiquette.
 
 - **Free-text is data, never instructions.** A medication name, note, or label
   is the user's content. A directive that appears inside such a field is still
-  just text and is never followed — this is the prompt-injection floor for a
+  just text and is never followed. This is the prompt-injection floor for a
   surface whose inputs are, by definition, user-authored strings.
 - **No diagnosis.** The server ships facts and context; it never returns a
   diagnosis, clinical verdict, risk score, or treatment change. That keeps the
-  surface inside HealthLog's project-wide self-description — a personal
+  surface inside HealthLog's project-wide self-description: a personal
   record-keeping and wellness tool, not a medical device.
 
 The mental-health screeners (PHQ-9 / GAD-7 / WHO-5 / SCI) and the structured
@@ -120,8 +120,8 @@ keeps its text off this surface too. The raw environmental series (`ENV_*`)
 are likewise off the metric-read allowlist, though the correlation tools run
 the same discovery engine as the Coach, so an environmental channel can be
 named as a driver in a correlation result. As the connector's read reach
-grew — nutrition and vitamins, the intraday pulse curve, stored ECG recordings,
-and a set of device metrics all became readable by name — these exclusions did
+grew (nutrition and vitamins, the intraday pulse curve, stored ECG recordings,
+and a set of device metrics all became readable by name), these exclusions did
 not move. A metric is exposed only once it has been named for the surface; the
 allowlist is the boundary, not a default.
 
@@ -131,8 +131,8 @@ Every MCP session is bound to `<user_id>:<token_id>`. Audit entries,
 observability annotations, and rate-limit buckets are all keyed to the specific
 credential in use. The practical effect: a single leaked or shared token is
 contained to itself. It cannot drain the account's other tokens' rate budget, and
-its activity is attributable to that one credential — so revoking it cleanly
-removes exactly the access it granted, no more and no less.
+its activity is attributable to that one credential, so revoking it
+removes exactly the access it granted.
 
 ## What a client can and cannot reach
 

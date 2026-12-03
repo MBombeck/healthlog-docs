@@ -5,7 +5,7 @@ sidebar:
   order: 11
 ---
 
-The web PWA uses cookie sessions; native clients (the HealthLog iOS app, n8n, Health Connect bridges, custom shortcuts) authenticate with [bearer tokens](https://datatracker.ietf.org/doc/html/rfc6750) — an opaque credential sent in the `Authorization: Bearer …` header that the server resolves to a user on every request. Both flows share the same handlers, so every protected route accepts either credential.
+The web PWA uses cookie sessions; native clients (the HealthLog iOS app, n8n, Health Connect bridges, custom shortcuts) authenticate with [bearer tokens](https://datatracker.ietf.org/doc/html/rfc6750): an opaque credential sent in the `Authorization: Bearer …` header that the server resolves to a user on every request. Both flows share the same handlers, so every protected route accepts either credential.
 
 A Bearer client acts on its owner's own record unless it names another one it holds a [shared-access grant](/guides/shared-access/) on, with an `X-HealthLog-Account: <accountId>` header on each request. Bearer traffic is never fenced, and a token cannot offer a manage grant or change a managed profile, because both need a fresh second factor in a browser; send the person there with copy that says why. The wire rules, including the levels `GET /api/auth/me` reports, are under [Shared access](/reference/api-endpoints/#shared-access).
 
@@ -88,7 +88,7 @@ The raw `hlk_<64-hex>` and `hlr_<64-hex>` values are returned **exactly once**. 
 
 ## Refresh-Token Rotation
 
-Access tokens are short-lived; a long-lived **refresh token** mints new ones without re-prompting for credentials. HealthLog uses [rotating refresh tokens](https://datatracker.ietf.org/doc/html/rfc6749#section-10.4) — each refresh consumes the old token and issues a fresh one, so a leaked token is single-use.
+Access tokens are short-lived; a long-lived **refresh token** mints new ones without re-prompting for credentials. HealthLog uses [rotating refresh tokens](https://datatracker.ietf.org/doc/html/rfc6749#section-10.4): each refresh consumes the old token and issues a fresh one, so a leaked token is single-use.
 
 `POST /api/auth/refresh` exchanges a refresh token for a fresh access + refresh pair.
 

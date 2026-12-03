@@ -119,7 +119,7 @@ Work through these in order:
 4. **Delivery ledger.** The admin notification diagnostic
    (`/api/admin/notifications/diagnostic`) shows the channel state and the last
    20 delivery attempts for the calling user, with masked tokens. It is the
-   fastest way to see whether APNs is rejecting or simply not attempting.
+   fastest way to see whether APNs is rejecting or not attempting.
 
 ## OAuth callbacks land on `localhost` or the wrong host
 
@@ -198,7 +198,7 @@ ran, often because the container ran out of memory.
 **Fix.** Check the container's restart count and that its memory limit is at
 least the [supported floor](/getting-started/self-host-in-10-minutes/#requirements).
 The admin page says what the job's limit was, and the log names long, expired
-and cut-off jobs by queue; see [App logs](/guides/admin-overview/#app-logs).
+and cut-off jobs by queue; see [App logs](/admin/app-logs/).
 A full-history import of a connected service may run for up to sixteen hours;
 a second start of the same import for the same account stops at once and says
 so in the log.
@@ -364,7 +364,7 @@ finished text is scrubbed for the instance's own usernames, emails, names and
 ids, and for tokens, URLs, IP addresses and host names, before it is shown.
 
 To find the event behind an error id, type the id into **Error ID** under
-**Admin, App logs**; see [App logs](/guides/admin-overview/#app-logs). The
+**Admin, App logs**; see [App logs](/admin/app-logs/). The
 same search works on the API:
 
 ```
