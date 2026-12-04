@@ -62,6 +62,9 @@ The modern multi-key path; see [key rotation](/guides/encryption-key-rotation/).
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `SESSION_COOKIE_SECURE` | tracks `NODE_ENV=production` | Force or disable the cookie `Secure` flag. Set `false` for trusted plain-HTTP LANs. A `Secure` session cookie is named `__Host-healthlog_session` (an old `healthlog_session` cookie is read once and moved over, nobody is signed out); without `Secure` it stays `healthlog_session`. |
+| `SESSION_IDLE_TIMEOUT_DAYS` | `30` | Days a browser session lasts without use, a whole number from 1 to 90. Each use moves the end out again, at most once a day and never past `SESSION_MAX_LIFETIME_DAYS`. Lower it to sign out idle browsers sooner; shortening it pulls in an open session's expiry at its next use. |
+| `SESSION_MAX_LIFETIME_DAYS` | `90` | Days after sign-in when a browser session ends however often it is used, a whole number from 1 to 365. The person then signs in again. Lower it to bound how long a stolen cookie stays useful; raise it if your users find the regular sign-in a nuisance. |
+| `REFRESH_TOKEN_MAX_LIFETIME_DAYS` | `180` | Days after sign-in when the iOS app's refresh token ends for good, a whole number from 1 to 730. An MCP connection ends the same number of days after consent. Each refresh still lasts 60 days (MCP 30) and renews on use, but never past this point. The app then shows its sign-in, and an MCP client asks for consent again. |
 | `TRUST_PROXY_HOPS` | `1` | How many `X-Forwarded-For` hops to trust. `0` trusts neither `X-Forwarded-For` nor `X-Real-IP` and uses the connection's own address. A value that is not a non-negative integer resolves no client address and is named in the boot log. See [reverse proxy](/guides/reverse-proxy/#trust_proxy_hops). |
 | `TRUSTED_PROXY_CIDRS` | unset | Comma-separated CIDRs your reverse proxy connects from. Set, only those connections may send forwarding headers. Unset, any loopback, private, CGNAT or unique-local peer may. Set it behind Docker Desktop, OrbStack or `docker-proxy`, which make every caller look private, and list a proxy that reaches HealthLog from a public address, or every user shares one sign-in rate limit. The boot log's `[proxy-trust]` line names the rule in force. See [reverse proxy](/guides/reverse-proxy/#trusted_proxy_cidrs). |
 | `TRUST_CF_CONNECTING_IP` | unset | Set `1` **only** behind Cloudflare to trust the `cf-connecting-ip` header. It skips every other check, so it is safe only when the origin accepts connections from Cloudflare alone. See [reverse proxy](/guides/reverse-proxy/#trust_cf_connecting_ip). |
@@ -74,6 +77,8 @@ The modern multi-key path; see [key rotation](/guides/encryption-key-rotation/).
 | `HEALTHLOG_PROCESS_TYPE` | `all` | `all` / `web` / `worker` process split. |
 | `HEALTHLOG_IMAGE_REF` | `:latest` | **Compose-level substitution only**: the suffix of the `app` image reference. `:v1.46.0` pins a tag, `@sha256:<digest>` pins the immutable digest. See [pin the image by digest](/guides/updates-and-deploy/#pin-the-image-by-digest). |
 | `APP_MEMORY_LIMIT` | `1536m` | **Compose-level substitution only**: the app container's `mem_limit`. Node sizes its heap from it: `1536m` gives about 792 MB. This is the supported floor: below it a long-used account fills the heap, and the boot log, the support report and Admin > System status say so. Raise it on a busy instance; never lower it (see [Requirements](/getting-started/self-host-in-10-minutes/#requirements)). The worker example in the compose file carries `WORKER_MEMORY_LIMIT` with the same default. The Unraid Community Applications template and the TrueNAS app set no memory limit, so it does not apply there. See [Scaling](/self-hosting/scaling/#memory). |
+
+For the three lifetimes above, a value that is not a whole number inside its range is ignored. The default applies, and the start-up log names the variable once.
 
 ## OIDC SSO (optional)
 
@@ -153,6 +158,19 @@ has to turn the relay on under **Admin > Push and channels**.
 | `PUSH_RELAY_URL` | `https://push.healthlog.dev` | The relay origin; `https` only. Set it only for a relay you run yourself. |
 | `PUSH_RELAY_KEYS` | the hosted relay's keys | The relay's identity public keys (Ed25519, unpadded base64url, comma separated). Every relay answer must be signed by one of them; without pinned keys the relay cannot be used. |
 | `PUSH_RELAY_LIVE_ACTIVITY` | off | `on` lets the server start and update a medication Live Activity over the relay, for devices whose owner turned on the separate Live Activity switch in the app. Their content state is then readable by the relay and Apple; see [Live Activity over the relay](/guides/push-relay/#live-activity-over-the-relay). Off, only the end of a Live Activity goes over the relay. A server with its own APNs key is not affected. |
+
+## Apple Wallet signing (optional)
+
+By default an emergency card pass is signed by the project's signing service over the [push relay](/guides/push-relay/). With an Apple developer account of your own you can sign on this server instead. See [Emergency card](/guides/emergency-card/#what-the-server-needs). Set the first four together or none of them. A partial set turns Wallet off on this server, and so does a set that does not hold together. That covers a key that does not match the certificate and a certificate the intermediate did not issue. It also covers a certificate for another Pass Type ID or team, or with fewer than seven days left. The server never falls back to the signing service then. All six are on the compose whitelist.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `WALLET_APPLE_PASS_TYPE_ID` | unset | The Pass Type ID, for example `pass.org.example.emergency`. |
+| `WALLET_APPLE_TEAM_ID` | unset | The 10 character team id, the certificate's `OU`. |
+| `WALLET_APPLE_CERT_B64` | unset | The Pass Type ID certificate, PEM or DER, base64 encoded. |
+| `WALLET_APPLE_KEY_B64` | unset | Its RSA private key (2048 bits or more), PEM, base64 encoded. Can also come from a file as `WALLET_APPLE_KEY_B64_FILE`. |
+| `WALLET_APPLE_KEY_PASSPHRASE` | unset | The key's passphrase. Set it only when the key is encrypted; without it an encrypted key is refused. Can also come from a file as `WALLET_APPLE_KEY_PASSPHRASE_FILE`. |
+| `WALLET_APPLE_WWDR_B64` | Apple WWDR G4, built in | The intermediate certificate that issued yours, PEM or DER, base64 encoded. Set it only when Apple issued your certificate under a different WWDR generation than G4. |
 
 ## Email (SMTP) notification channel
 
@@ -354,6 +372,7 @@ reaches the container.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `DOCUMENT_UPLOAD_LIMIT_PER_HOUR` | `120` | Hourly upload ceiling for each document token, the credential a Paperless-ngx workflow or the import script uploads with. Counted per token, and every upload that sends a file counts, duplicates included; uploads from the web app and the phone keep their own limit of 60 an hour per person. Clamped to 1 to 1000; a value that is not a number falls back to the default. Raise it to let a large import finish sooner; the per-account storage quota still applies. See [Import documents](/guides/import-documents/#limits-and-storage). |
+| `IMPORT_RATE_LIMIT_PER_HOUR` | `5` | Imports per account per hour, a whole number from 1 to 1000. The JSON import, the measurements CSV, the labs and medications CSV and the dose history import share this one bucket. The file uploads for Apple Health, Health Connect, FIT, Gadgetbridge and FHIR bundles keep their own limits. It is there to stop a runaway script, so raise it when a household imports a lot at once. A value outside the range is ignored: the default applies and the log says so once. |
 | `DOCUMENT_SOURCE_ORIGINS` | unset | The Paperless-ngx and Papra instances the [document picker](/guides/import-documents/#pick-documents-inside-healthlog) may contact, as comma-separated exact origins, e.g. `https://paperless.example.com,http://papra.lan:1221`. Unset or empty, the picker is off and the Document archives card does not appear. Same grammar as [`NOTIFICATION_PRIVATE_ORIGINS`](#notification-targets-on-a-private-network-optional): one `scheme://host[:port]` per entry, no path, wildcard or CIDR; link-local, metadata and unspecified addresses are never granted; a malformed entry is logged once and grants nothing. Unlike that list it is the whole decision: an origin that is not listed is refused even when it is public. Requests are pinned to the listed origin and never follow a redirect. Removing an origin cuts off the connections that use it; people can still see and remove a stored connection. Needs a restart. |
 
 The per-file cap and the per-account quota for documents are admin settings,
