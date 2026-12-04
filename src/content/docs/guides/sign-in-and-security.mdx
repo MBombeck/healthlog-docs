@@ -331,7 +331,9 @@ the app works from then on. Device setup is in [Connect the iOS app](/getting-st
 ## Sessions, devices and activity
 
 Web sessions last 30 days and slide: after a day of use the expiry is
-extended back to a full 30 days. Under Settings > Security you can see
+extended back to a full 30 days. It still ends 90 days after the sign-in,
+however often it is used. An operator can change both with
+[`SESSION_IDLE_TIMEOUT_DAYS` and `SESSION_MAX_LIFETIME_DAYS`](/reference/environment-variables/#session-proxy--database-pool). Under Settings > Security you can see
 every session with device label, masked IP, location and last activity, sign
 one out, or use **Sign out everywhere else**. That ends every way
 into your account except the device you press it on:

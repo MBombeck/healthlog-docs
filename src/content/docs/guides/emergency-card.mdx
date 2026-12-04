@@ -134,7 +134,13 @@ ways a server gets one:
 - **Your own Pass Type ID**, for an operator with an Apple developer account.
   The server then signs by itself and no relay is involved. Set
   `WALLET_APPLE_PASS_TYPE_ID`, `WALLET_APPLE_TEAM_ID`, `WALLET_APPLE_CERT_B64`
-  and `WALLET_APPLE_KEY_B64`, all four or none.
+  and `WALLET_APPLE_KEY_B64`, all four or none. Add
+  `WALLET_APPLE_KEY_PASSPHRASE` when the key is encrypted, and
+  `WALLET_APPLE_WWDR_B64` (the issuing intermediate, base64) only when Apple
+  issued your certificate under an intermediate other than WWDR G4, which is
+  built in. A partial or mismatched set turns Wallet off on the server rather
+  than falling back to the signing service. Details are in
+  [Environment variables](/reference/environment-variables/#apple-wallet-signing-optional).
 
 If neither is in place, the card page says so and tells you to ask the
 server's admin.
