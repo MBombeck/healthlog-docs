@@ -5,17 +5,29 @@ sidebar:
   order: 36
 ---
 
+import { Image } from 'astro:assets';
+import careTabs from '../../../assets/screenshots/care-tabs.png';
+
 You want the app to remind you of a recurring check (a blood panel, a skin
 check, a blood-pressure reading), to keep your doctors in one place, and to
 record visits, past and upcoming, including procedures and surgeries. All of
 this lives on the **Care** page (`/care`, **Vorsorge** in German), which has
 four tabs: **Care** (preventive-care reminders), **Visits**, **Procedures** and
-**Body sites**. The older address `/checkups` redirects to it. None of it is a module.
+**Body sites**. **Add** in the page header adds what the open tab holds: a
+reminder on **Care**, a visit or a treatment series on **Visits**, a procedure
+on the other two. The wrench beside it opens the page's order and view
+settings, and **Address book** at the foot of the page opens your
+[practitioners](#practitioners). None of it is a module.
 Preventive-care reminders can target core vitals and free-text exams that
 belong to no module, so they are available to every account and cannot
 be switched off, by users or by the admin. The only module influence is on
 the link pickers: linking a lab result, a document or an illness episode to
 a visit follows the module that owns it.
+
+<figure>
+  <Image src={careTabs} alt="The Care page with the tabs Care, Visits, Procedures and Body sites. The Care tab shows three reminder cards: a WHO-5 check-in every 14 days, an annual physical and a dental check-up, each with its next due date, a progress bar and the buttons Postpone and Done or Start check-in. Add and the wrench sit in the page header, Address book at the foot." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The Care tab with three reminders. The header and the tab strip stay the same on all four tabs.</figcaption>
+</figure>
 
 ## Preventive-care reminders
 
@@ -41,7 +53,7 @@ Each reminder is a card sorted by its next due date, which the server
 computes; the card stays neutral whatever the state, and due-ness reads as
 "Due today", "Due tomorrow", "In N days", "Overdue since yesterday" or
 "Overdue by N days" in calendar days of your profile timezone. The action
-depends on the target: a free-text exam is simply marked done; a
+depends on the target: a free-text exam is marked done; a
 measurement-linked reminder opens the measurement form, so completing a
 blood-pressure reminder records an actual reading. You can also snooze to a
 day you pick or skip (a skip does not count as done), and each reminder keeps
@@ -65,7 +77,7 @@ after that depends on how it repeats:
   less often than once a week (`FREQ=YEARLY`, a fortnightly questionnaire),
   and a rule on its last date: it stays due after the notification, and from
   the next day reads as overdue, on the Care page, the dashboard card and
-  the [start page](/insights/today/#the-worth-a-look-rail). It stays there
+  the [start page](/insights/today/#what-today-asks). It stays there
   until you log the reading, fill in the questionnaire or mark it done (a lab
   result also completes a free-text reminder), skip it, or snooze it to
   another day. While it stays open an interval is reminded again every N
@@ -77,15 +89,9 @@ after that depends on how it repeats:
   on to its next date after the notification, because that date brings the
   next reminder anyway.
 
-Since v1.47.2 this holds for every interval, short ones included. Before, an
-interval of a week or less, such as blood pressure every two days, moved on
-by its interval as soon as its reminder went out, so a missed reading read
-"In 2 days" every evening and never showed as due or overdue. A reminder that
-had already moved on that way corrects itself at its next notification.
-
 On the start page a reminder on a cycle longer than a week (an interval of
 more than seven days, or a rule whose dates lie more than a week apart) shows
-from the morning of its due day and keeps its place when the rail is full. A
+from the morning of its due day. A
 shorter one appears once its notify hour has come, and if it is missed it
 stays there, overdue, until it is done.
 
@@ -105,7 +111,8 @@ repeats within a week is scheduled from that moment.
 
 ## Practitioners
 
-`/care/practitioners` is your own list of doctors and practices. Each has
+**Address book** at the foot of the Care page opens `/care/practitioners`,
+your own list of doctors and practices. Each has
 a name (a person or a practice, whichever you think of first), a free-text
 specialty and practice, and an address, a phone number and a note (parking,
 which entrance, who to ask for). The address, phone number and note are stored
@@ -123,7 +130,7 @@ hospital, therapy, procedure or surgery, other), a practitioner, an
 encrypted reason and an encrypted outcome. A visit can also carry a body site
 in your own words (encrypted) and a side: left, right or both. Future dates are allowed up to ten years ahead; that is
 what makes a visit an appointment. Cancelled and no-show visits keep their
-row so the history stays honest. The list shows upcoming visits soonest-first
+row so the history stays complete. The list shows upcoming visits soonest-first
 and past visits newest-first.
 
 A visit can link up to 100 documents, lab results and illness episodes each,
@@ -222,8 +229,8 @@ managed through the visit itself. These reminders are kept out of the
 checkup list and the preventive-care insight so the list does not fill with
 appointments. The start page reads the visits themselves instead: a visit
 booked for today stays there for the whole day, also after it has started, and
-one in the next two days shows ahead of time (see
-[The Today view](/insights/today/#the-worth-a-look-rail)).
+one booked for tomorrow shows a day ahead (see
+[The Today view](/insights/today/#what-today-asks)).
 
 ### Report for a visit
 
@@ -239,8 +246,7 @@ template. **Surgical history** is a leaf of its own and part of the standard
 template: every procedure that took place, oldest first, with its date, what
 was done (the visit's reason), the body site with its side and the outcome.
 Like the vaccination record it covers the whole record, not only the report
-period. A report selection saved before v1.39.1 keeps what you chose and does
-not include it until you tick it. It also appears on the clinician share page
+period. It also appears on the clinician share page
 when the link includes it. The FHIR export carries no visits or procedures
 section yet; a condition's body site is exported (see the
 [illness journal](/guides/illness/#settings-and-where-it-goes)), a procedure's

@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-For single-user self-hosts, the bundled `docker-compose.yml` is enough — a single container runs the web app and the pg-boss worker side by side. Once you grow past that, the worker / web split below lets each scale independently. Two related operations tasks have their own runbooks: [encrypted off-host backups](/guides/backups/) and [encryption-key rotation](/guides/encryption-key-rotation/).
+For single-user self-hosts, the bundled `docker-compose.yml` is enough: a single container runs the web app and the pg-boss worker side by side. Once you grow past that, the worker / web split below lets each scale independently. Two related operations tasks have their own runbooks: [encrypted off-host backups](/guides/backups/) and [encryption-key rotation](/guides/encryption-key-rotation/).
 
 ## Worker / Web Split
 
@@ -13,11 +13,11 @@ The optional `HEALTHLOG_PROCESS_TYPE` env var splits HTTP traffic and pg-boss ba
 
 | Value | Behaviour |
 |-------|-----------|
-| `all` (default) | Single container — HTTP + pg-boss in the same process. |
+| `all` (default) | Single container: HTTP + pg-boss in the same process. |
 | `web` | HTTP only. No background job runs here; the container opens a send-only pg-boss connection to hand jobs (imports, document reads, lab scans) to the worker. Reminders, insight caching, and the nightly off-host backup run only on the worker. |
 | `worker` | pg-boss only. The proxy refuses HTTP traffic with `503 Service Unavailable` and an `X-HealthLog-Process-Type: worker` header so a misrouted request fails loudly. |
 
-Run **one** worker per database. pg-boss claims jobs atomically via row-level locking (`FOR UPDATE SKIP LOCKED`), so a second worker replica is safe — no job runs twice — but it doubles the DB load and muddies telemetry without adding throughput a personal instance needs. Scale the web containers instead.
+Run **one** worker per database. pg-boss claims jobs atomically via row-level locking (`FOR UPDATE SKIP LOCKED`), so a second worker replica is safe (no job runs twice), but it doubles the DB load and muddies telemetry without adding throughput a personal instance needs. Scale the web containers instead.
 
 ```yaml title="docker-compose.scale.yml"
 services:
@@ -40,7 +40,7 @@ A startup gate refuses to boot the reminder worker when
 `HEALTHLOG_PROCESS_TYPE=web`, so an accidental cross-mode invocation aborts
 immediately instead of silently doubling cron load. The off-host backup job
 runs in the worker only, while the admin backup smoke test runs in the web
-container — set the `BACKUP_*` vars on **both** (see
+container, so set the `BACKUP_*` vars on **both** (see
 [Backups](/guides/backups/)).
 
 ## Document and lab-scan reads run on the worker
@@ -117,7 +117,7 @@ Rules of thumb:
 
 - Set `DB_CONNECTION_LIMIT` on every container that needs a non-default
   ceiling; web and worker read the same variable.
-- Keep the limit at 8 or above on web replicas — the analytics fan-out holds
+- Keep the limit at 8 or above on web replicas: the analytics fan-out holds
   up to 4 concurrent slots per request.
 - Worker replicas mostly use one connection per active job; `8` is plenty.
 - If the sum approaches `max_connections`, raise the Postgres ceiling, lower
@@ -163,7 +163,7 @@ seconds, from [`DATABASE_STATEMENT_TIMEOUT_MS`](/reference/environment-variables
   `canceling statement due to statement timeout`.
 - **Admin > System status** lists `rollup-full-backfill` under failing
   background jobs, and every admin gets a
-  [push about it](/guides/admin-overview/#failing-background-jobs).
+  [push about it](/admin/system-status/#failing-background-jobs).
 
 ### What the app does about it
 

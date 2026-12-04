@@ -1,0 +1,120 @@
+---
+/*
+ * The one-minute intro film, the same as on healthlog.dev and played from
+ * there, so the film exists once. Poster and captions live here: the poster
+ * is this page's first paint, and a caption track from another origin would
+ * need CORS. Nothing but the poster loads before the click. It never plays
+ * on its own, which also covers reduced motion. The native controls stay on
+ * for pause, volume, captions and full screen, and without JavaScript.
+ */
+const FILM = 'https://healthlog.dev/video/intro.';
+const WEBM = `${FILM}6581bca5.webm`;
+const MP4 = `${FILM}fb8819f7.mp4`;
+const POSTER = '/video/intro-poster.c3a4e8a4.webp';
+const CAPTIONS = '/video/intro.62ff6b96.en.vtt';
+---
+
+<figure class="intro-film not-content">
+	<div class="intro-frame">
+		<video
+			controls
+			preload="none"
+			playsinline
+			poster={POSTER}
+			width="1920"
+			height="1080"
+			aria-label="HealthLog in one minute: why your health data ends up in five apps, how HealthLog brings it onto your own server, and what a year with it looks like. With music."
+		>
+			<source src={WEBM} type='video/webm; codecs="av01.0.09M.10, opus"' />
+			<source src={MP4} type="video/mp4" />
+			<track kind="captions" src={CAPTIONS} srclang="en" label="English" />
+		</video>
+		<button type="button" class="intro-play" hidden>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor"></polygon></svg>
+			<span>Watch the 1-minute intro</span>
+		</button>
+	</div>
+	<figcaption>One minute, with music. Captions in the player.</figcaption>
+</figure>
+
+<script>
+	for (const fig of document.querySelectorAll<HTMLElement>('.intro-film')) {
+		const video = fig.querySelector('video');
+		const button = fig.querySelector<HTMLButtonElement>('.intro-play');
+		if (!video || !button) continue;
+		button.hidden = false;
+		const start = () => button.remove();
+		video.addEventListener('play', start, { once: true });
+		button.addEventListener('click', () => {
+			start();
+			void video.play();
+		});
+	}
+</script>
+
+<style>
+	.intro-film {
+		margin: 1.5rem 0 2rem;
+	}
+	.intro-frame {
+		position: relative;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.75rem;
+		overflow: hidden;
+		background: #efede9;
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+	/* The film is paper and ink in both themes; the button keeps that ink. It
+	   sits in the gap between the end card's demo line and its last line. */
+	.intro-play {
+		position: absolute;
+		left: 50%;
+		top: 73.5%;
+		translate: -50% -50%;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		height: 2.75rem;
+		padding: 0 1.125rem 0 0.875rem;
+		border: 0;
+		border-radius: 999px;
+		background: #2b2926;
+		color: #faf8f5;
+		font: inherit;
+		font-size: 0.9375rem;
+		font-weight: 500;
+		white-space: nowrap;
+		box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+		cursor: pointer;
+	}
+	.intro-play[hidden] {
+		display: none;
+	}
+	.intro-play:hover {
+		background: #42403c;
+	}
+	.intro-play:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 3px;
+	}
+	.intro-play svg {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+	@media (max-width: 30rem) {
+		.intro-play {
+			height: 2.25rem;
+			font-size: 0.875rem;
+		}
+	}
+	figcaption {
+		margin-top: 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>

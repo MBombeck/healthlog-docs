@@ -10,7 +10,7 @@ import { Steps } from '@astrojs/starlight/components';
 HealthLog connects to Withings via OAuth2 plus a push webhook for
 near-real-time sync. Once linked, every Body+ scale weighing, BPM
 blood-pressure reading, ScanWatch sleep stage, and activity sample lands in
-HealthLog within seconds — no polling, no third-party relay.
+HealthLog within seconds, with no polling and no third-party relay.
 
 ## What gets synced
 
@@ -111,18 +111,18 @@ account, not of your instance.
    leaves out.
 
    - **Callback URL:** `https://your-instance.example.com/api/withings/callback`.
-     Withings allows multiple callbacks — add one per environment.
+     Withings allows multiple callbacks, so add one per environment.
    - **Scopes:** request `user.metrics` **and** `user.activity`. The first
      covers weight / BP / heart-list / sleep / SpO₂ / body comp; the second is
      the steps / energy / distance / floors stream.
 
-   Withings issues a **Client ID** and **Client Secret** — keep the secret out
+   Withings issues a **Client ID** and **Client Secret**. Keep the secret out
    of any log; it grants read access to every linked account's full history.
 
 2. **Paste the credentials in Settings.** Withings credentials are
    **per user**: sign in as the target user, open **Settings > Integrations >
    Withings**, and paste the client ID and secret there. They are stored
-   AES-256-GCM-encrypted on your user record — there is no server-wide
+   AES-256-GCM-encrypted on your user record. There is no server-wide
    `WITHINGS_CLIENT_ID` / `WITHINGS_CLIENT_SECRET` env path. On a shared
    instance, each user brings their own Withings app.
 
@@ -135,13 +135,13 @@ account, not of your instance.
    ```
 
    `WITHINGS_WEBHOOK_SECRET` is the path-segment token the webhook handler
-   validates against — a 64-char hex value keeps it indistinguishable from
+   validates against. A 64-char hex value keeps it indistinguishable from
    random. Both it and the `WITHINGS_REDIRECT_URI` override are already on the
-   compose `environment:` whitelist — set them in `.env` and restart the `app`
+   compose `environment:` whitelist. Set them in `.env` and restart the `app`
    container.
 
 3. **Link from the Settings page.** On **Settings > Integrations**, click
-   **Connect Withings**. The flow redirects to Withings, exchanges the
+   **Connect with Withings**. The flow redirects to Withings, exchanges the
    returned code for an access + refresh token (stored
    AES-256-GCM-encrypted), and subscribes the webhook URL. The first sync
    runs on the next hourly pass or the first webhook delivery, reaching back
@@ -162,7 +162,7 @@ https://your-instance.example.com/api/withings/webhook/<WITHINGS_WEBHOOK_SECRET>
 Withings cannot add HTTP headers or sign webhook bodies, so the callback URL
 itself is the only authenticity surface. The secret lives in a **path segment**
 (not a query parameter) so it stays out of the `query_string` column most
-reverse proxies log. You do not register this URL in the developer portal —
+reverse proxies log. You do not register this URL in the developer portal.
 HealthLog subscribes it per-user during the OAuth callback. See
 [Webhooks](/reference/webhooks/) for the verification pattern.
 
@@ -178,17 +178,17 @@ database as an audit trail. Override per user under **Settings > Source priority
 
 ## Troubleshooting
 
-- **`Withings credentials not configured`** — the signed-in user has no
+- **`Withings credentials not configured`**: the signed-in user has no
   client ID / secret saved yet. Paste both under **Settings > Integrations >
   Withings**; credentials are per user, not server env vars.
-- **`Callback URI mismatch`** — the redirect URL must exactly match an entry in
+- **`Callback URI mismatch`**: the redirect URL must exactly match an entry in
   the developer-portal app's callback list, including the `https://` scheme.
   The integration card can warn about a callback origin that differs from the address in the browser;
   [troubleshooting](/self-hosting/troubleshooting/#oauth-callbacks-land-on-localhost-or-the-wrong-host) says when that check works.
 - **Webhook stopped firing.** Subscriptions can lapse after a token revoke.
   Disconnect and reconnect from the settings page to re-run `Notify.subscribe()`
   with a fresh URL. Test the inbound path:
-  `curl -I https://your-instance.example.com/api/withings/webhook/<secret>` — a
+  `curl -I https://your-instance.example.com/api/withings/webhook/<secret>`. A
   `200` means the secret matches, a `401` means the running container's secret
   no longer matches the URL Withings holds.
 - **Withings stopped syncing around 12 October 2026.** That is the Withings
@@ -199,7 +199,7 @@ database as an audit trail. Override per user under **Settings > Source priority
   12 October 2026, check that its Withings+ membership is active (see
   [Withings API plans](#withings-api-plans-october-2026)).
 - **"Reauthorisation required".** Withings revokes refresh tokens on password
-  change or extended inactivity. Click **Connect Withings** again; the next sync
+  change or extended inactivity. Click **Reconnect**; the next sync
   catches up the last 30 days.
 
 ## Disconnect
@@ -207,7 +207,7 @@ database as an audit trail. Override per user under **Settings > Source priority
 The Settings **Disconnect** button unsubscribes the webhook categories at
 Withings, removes the connection and its stored tokens locally, and audits the
 action; the OAuth grant itself is managed on the Withings side. Existing
-measurements tagged `source = WITHINGS` stay in the database — disconnect does
+measurements tagged `source = WITHINGS` stay in the database. Disconnect does
 not delete data. Re-linking the same Withings account merges back onto the same
 metric timeline: the upsert path matches on `(userId, type, measuredAt,
 source, sleepStage)`, so previously-synced rows update in place instead of
@@ -219,4 +219,4 @@ duplicating.
 signed-in user's stored credentials and returns the latency; the Settings card
 exposes it, and it is rate-limited to five calls per minute. A green test plus
 a stale `lastSyncedAt` usually means the webhook URL Withings holds is out of
-sync — re-subscribe.
+sync. Re-subscribe.

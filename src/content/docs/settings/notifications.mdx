@@ -1,0 +1,31 @@
+---
+title: Notification settings
+description: "Settings > Notifications: the reminders that are not tied to one item, the alerts, and the table that sets each kind per channel."
+---
+
+import { Image } from 'astro:assets';
+import settingsNotifications from '../../../assets/screenshots/settings-notifications.png';
+
+Settings > Notifications decides what HealthLog tells you about. Where it is
+delivered is set under **Delivery channels**, linked at the foot of the page;
+see [Reminder channels](/guides/reminder-channels/). The account menu's
+**Notifications** entry opens this page.
+
+<figure>
+  <Image src={settingsNotifications} alt="Settings > Notifications: a Reminders card with the daily mood reminder, 'Remind me later' with its length and a row for medication doses, the low-stock alert with its two thresholds, and the proactive Coach with its topics and how often it may write" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The top of the Notifications page. The per-channel table is the last group on it.</figcaption>
+</figure>
+
+The page has four groups.
+
+| Group | Setting | What it does |
+| --- | --- | --- |
+| **Reminders** | **Daily mood reminder** | A daily reminder to log your mood, at the hour you pick. |
+| | **Remind me later** | How far **Later** pushes a dose reminder back. See [Remind me later](/guides/track-medications/#remind-me-later). |
+| | **Medication doses** | Opens Medications. Dose reminders are set on each medication. |
+| | **Low-stock alert** | Warns when a medication's supply runs low. |
+| | **Proactive Coach** | See [The proactive Coach nudge](/explanation/proactive-coach/). |
+| | **Check-up reminders** | One switch per reminder on the Care page. |
+| **Alerts** | Three switches | Account security alerts, the opt-in [lasting change notification](/guides/lasting-change-notification/) and the notice when a source stops syncing. Each switch covers every delivery channel. |
+| **On your phone** | **Health figures in notifications** | Whether a notification may show values such as the morning score. Figures then also show on the lock screen. |
+| **Notifications per channel** | A table | Each kind of notification per channel. |

@@ -1,9 +1,12 @@
 ---
 title: The night timeline
-description: The night timeline on the sleep page draws one night's sleep stages in the order they happened. How to step between nights, what the header shows, why some nights have no timeline, and which clock it uses after travel.
+description: One night's sleep stages in the order they happened, with pulse, HRV and other readings as lines over them. Stepping between nights, naps, and nights without a timeline.
 sidebar:
   order: 33
 ---
+
+import { Image } from 'astro:assets';
+import sleepNightLines from '../../../assets/screenshots/sleep-night-lines.png';
 
 The **Night timeline** card sits at the top of the sleep page
 (**Insights**, **Sleep**). It draws one night's sleep stages in the order they
@@ -22,6 +25,41 @@ The axis is marked in whole hours of local time, every one, two or three hours
 depending on the length of the night, also in time zones that sit half an hour
 off and on the nights the clocks change. A day with no night
 recorded says "No night recorded for this day."
+
+## Lines over the night
+
+Under the chart, **Lines over the night** has a switch for each reading that
+was recorded through that night: pulse, HRV, breathing, SpO₂, skin temperature
+and room temperature. Switch one on and it is drawn as a line over the stages,
+so you can see what your pulse did while you were in deep sleep or what the
+room was like when you woke at four. Two lines fit at a time. Each has its own
+scale, and the switch shows the range its line spans.
+
+<figure>
+  <Image src={sleepNightLines} alt="Night timeline with the stages of one night as blocks from deep at the bottom to awake at the top, and two lines drawn over them: pulse, which rises in REM and at each awakening, and HRV, which is highest in deep sleep" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>One night with pulse and HRV switched on. The switches under the chart show the range each line spans.</figcaption>
+</figure>
+
+Point at the chart, or tap it, to read the stage and each line's value at that
+moment. A reading that exists only as one figure for the whole night, with no
+course through it, is listed under **For the night** instead of being drawn.
+Your choice of lines is kept with your account, so the next night and the next
+device open the same way.
+
+## Naps
+
+A nap is not part of a night. The timeline, the time asleep in its header, the
+sleep score and last night's figures everywhere in the app describe the main
+night alone, however close a nap lies to it. The stage composition below the
+timeline shows a nap as its own **Nap** part of the day it was taken on, and a
+day with naps and no night shows the naps.
+
+Sleep debt is the one place a nap counts, because a nap pays some of the debt
+back.
+
+A band that marks a sleep as a nap, as WHOOP does, decides it: that sleep is a
+nap. For sources that do not say, a sleep more than three hours away from the
+night is its own session.
 
 ## Nights without a timeline
 

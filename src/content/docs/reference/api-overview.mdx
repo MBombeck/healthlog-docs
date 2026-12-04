@@ -32,7 +32,7 @@ Two methods, with a hard structural boundary between them:
   and only its HMAC-SHA256 hash is stored, so the value in the browser exists
   nowhere on the server.
 - **Bearer tokens** are HMAC-SHA256-hashed under `API_TOKEN_HMAC_KEY` before
-  storage — there is no plaintext path, and the raw `hlk_<hex>` value is shown
+  storage. There is no plaintext path, and the raw `hlk_<hex>` value is shown
   exactly once at creation. Tokens are scoped. The scopes in use are
   `fhir:read` for the [FHIR API](/reference/fhir-api/), `health:read` and
   `health:write` for the [MCP connector](/guides/mcp-server/),
@@ -55,8 +55,8 @@ audit row. Adding a route therefore never widens what an existing token reaches.
 :::
 
 :::caution[Admin is cookie-only]
-`requireAdmin()` is a cookie-only boundary. A Bearer token — even with `["*"]`
-scope — cannot reach any `/api/admin/*` endpoint. This is structural, not a
+`requireAdmin()` is a cookie-only boundary. A Bearer token, even with `["*"]`
+scope, cannot reach any `/api/admin/*` endpoint. This is structural, not a
 runtime check future code can soften.
 :::
 
@@ -154,7 +154,7 @@ key is executed and saved, not answered with the first one's response. Use
 **one key per write**: two halves of one reading sent as two requests need two
 keys.
 
-- Keys are **user-scoped** — a composite unique index by
+- Keys are **user-scoped**: a composite unique index by
   `userId_key_method_path` means a client cannot replay another user's key.
 - `401`, `403`, `408`, `429` and every `5xx` are not cached, so a retry runs
   again. A `422` is cached, so a broken retry does not reach the database

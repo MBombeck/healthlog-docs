@@ -19,9 +19,9 @@ On `/measurements`, add a custom metric with:
 - **Unit**, a free-text label up to 40 characters ("kg", "reps", "score").
 - **Target low** and **target high**, each optional; when both are set, low
   must not exceed high. They are drawn as a band on the chart.
-- **Decimals** from 0 to 6, or leave it for a sensible default.
+- **Decimal places** from 0 to 6, or leave it for a sensible default.
 - **Description**, up to 2000 characters, stored in plain text.
-- **Include in correlations**, off by default (see below).
+- **Use in correlation discovery**, off by default (see below).
 
 Name, unit and description are plain text so the list can sort and search.
 There is no type or aggregation setting; every metric is a series of numbers.
@@ -43,7 +43,7 @@ measurement type: it does not sync to the iOS app's measurement store, does
 not appear in the doctor report, and has no FHIR resource. It is included in
 backups and in the data wipe.
 
-The one bridge into the rest of the app is **Include in correlations**. With
+The one bridge into the rest of the app is **Use in correlation discovery**. With
 it on, the metric becomes a bounded behaviour channel in correlation
 discovery, so Insights and the Coach can relate it to your other data. Leave
 it off and the metric stays isolated.

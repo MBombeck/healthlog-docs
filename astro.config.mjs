@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
+import lastmod from './src/lastmod.json' with { type: 'json' };
 
 export default defineConfig({
 	site: 'https://docs.healthlog.dev',
@@ -31,16 +33,24 @@ export default defineConfig({
 		'/admin/backups/': '/guides/backups/',
 		'/settings/ai-providers/': '/guides/ai-providers/',
 		// Links the app itself opens (Garmin note, guardian note, README).
-		'/integrations/garmin/': '/guides/connect-google-health/#garmin-owners',
+		'/integrations/garmin/': '/guides/connect-garmin/',
 		'/self-hosting/account-sharing/': '/guides/managed-profiles/',
 		'/self-hosting/': '/getting-started/self-host-in-10-minutes/',
 		// The introduction now lives at the site root.
 		'/getting-started/introduction/': '/',
 	},
 	integrations: [
+		// Declared here so the entries carry <lastmod>; Starlight would add the
+		// same integration without it. The dates come from src/lastmod.json.
+		sitemap({
+			serialize(item) {
+				const day = lastmod[new URL(item.url).pathname];
+				return day ? { ...item, lastmod: day } : item;
+			},
+		}),
 		starlight({
 			title: 'HealthLog',
-			description: 'Self-hosted health tracking PWA — documentation',
+			description: 'Documentation for HealthLog, a health record you run yourself.',
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'English', lang: 'en' },
@@ -55,24 +65,46 @@ export default defineConfig({
 			lastUpdated: true,
 			head: [
 				// Social preview card. Starlight emits og:title / og:description per
-				// page but no image; public/og-image.png is 1200x630.
-				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.healthlog.dev/og-image.png' } },
+				// page but no image; public/og-docs.png is 1200x630.
+				{ tag: 'meta', attrs: { property: 'og:image', content: 'https://docs.healthlog.dev/og-docs.png' } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'HealthLog documentation: a health record you run yourself' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
-				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.healthlog.dev/og-image.png' } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: 'https://docs.healthlog.dev/og-docs.png' } },
+				// The one font file nearly every page needs (src/styles/custom.css).
+				{ tag: 'link', attrs: { rel: 'preload', href: '/fonts/inter-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: true } },
 				// Visit counting with the self-hosted Rybbit server, no consent banner:
 				// nothing is stored on the device (public/analytics.js).
 				{ tag: 'script', attrs: { src: '/analytics.js', defer: true } },
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
+				Head: './src/components/Head.astro',
 			},
 			customCss: ['./src/styles/custom.css'],
 			expressiveCode: {
-				themes: ['dracula', 'github-light'],
+				themes: ['github-dark-default', 'github-light'],
+				// A code block is the same card as everything else: the card
+				// surface, a hairline, 12 px corners, no shadow (custom.css).
+				useStarlightUiThemeColors: true,
 				styleOverrides: {
-					borderRadius: '0.5rem',
+					borderRadius: '0.75rem',
+					borderColor: 'var(--hl-border)',
+					codeBackground: 'var(--hl-card)',
+					codeLineHeight: '1.6',
+					frames: {
+						editorBackground: 'var(--hl-card)',
+						terminalBackground: 'var(--hl-card)',
+						editorTabBarBackground: 'var(--hl-card)',
+						editorActiveTabBackground: 'var(--hl-card)',
+						terminalTitlebarBackground: 'var(--hl-card)',
+						editorTabBarBorderBottomColor: 'var(--hl-border)',
+						terminalTitlebarBorderBottomColor: 'var(--hl-border)',
+						editorActiveTabIndicatorTopColor: 'transparent',
+						editorActiveTabIndicatorBottomColor: 'transparent',
+						frameBoxShadowCssValue: 'none',
+					},
 				},
 			},
 			sidebar: [
@@ -100,6 +132,7 @@ export default defineConfig({
 						{ slug: 'guides/connect-polar' },
 						{ slug: 'guides/connect-strava' },
 						{ slug: 'guides/connect-google-health' },
+						{ slug: 'guides/connect-garmin' },
 						{ slug: 'guides/connect-nightscout' },
 						{ slug: 'guides/connect-dawarich' },
 						{ slug: 'guides/import-apple-health' },
@@ -145,7 +178,39 @@ export default defineConfig({
 						{ slug: 'guides/invites' },
 						{ slug: 'guides/sign-in-and-security' },
 						{ slug: 'guides/settings-overview' },
+						{
+							label: 'Settings sections',
+							collapsed: true,
+							items: [
+								{ slug: 'settings/account' },
+								{ slug: 'settings/modules' },
+								{ slug: 'settings/notifications' },
+								{ slug: 'settings/targets' },
+								{ slug: 'settings/medical-history' },
+								{ slug: 'settings/coach' },
+								{ slug: 'settings/export-import' },
+								{ slug: 'settings/health-record' },
+							],
+						},
 						{ slug: 'guides/admin-overview' },
+						{
+							label: 'Admin sections',
+							collapsed: true,
+							items: [
+								{ slug: 'admin/system-status' },
+								{ slug: 'admin/general' },
+								{ slug: 'admin/push-and-channels' },
+								{ slug: 'admin/monitoring' },
+								{ slug: 'admin/api-tokens' },
+								{ slug: 'admin/coach' },
+								{ slug: 'admin/module-availability' },
+								{ slug: 'admin/reminders' },
+								{ slug: 'admin/users' },
+								{ slug: 'admin/login-overview' },
+								{ slug: 'admin/app-logs' },
+								{ slug: 'admin/server-data' },
+							],
+						},
 					],
 				},
 				{

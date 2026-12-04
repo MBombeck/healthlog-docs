@@ -132,7 +132,7 @@ configuration of an account, so a manager may record them.
 **Offering it can only happen from a browser session,** and when the owner has
 a second factor enrolled, the offer demands a fresh step-up through that
 session first. An account that never enrolled a second factor is not blocked
-from offering manage; it simply has no factor to be asked for. (Creating a
+from offering manage; it has no factor to be asked for. (Creating a
 managed profile is the surface with the unconditional fresh-MFA gate.)
 Accepting it needs
 nothing special, because the consent that matters at that end is the delegate
@@ -168,7 +168,7 @@ discover.
 section can mention any other part of a person's health, so sharing a section
 shares everything written in it. The vault is the sharpest case, because a
 document can contain anything at all. Saying this on the screen where the choice
-is made is the honest version; the alternative is a scope that reads tighter
+is made is the accurate version; the alternative is a scope that reads tighter
 than it is.
 
 **Whole-record figures need the whole record.** The dashboard overview, the
@@ -181,7 +181,7 @@ summary and the insights need manage.
 
 That second point is also why a manage grant is whole-record by construction. A
 level that can rewrite entries, over a slice of a record whose notes can be
-about any other slice, is a boundary that cannot be honestly drawn. An
+about any other slice, is a boundary that cannot be drawn. An
 invitation naming both a scope and manage is refused rather than quietly
 narrowed to one of them.
 
@@ -243,7 +243,7 @@ That looks like the wrong answer for about a minute. The reasoning is that a
 blood-pressure reading is a fact about the owner's body. Who held the cuff is a
 fact about an evening. Storing the second one on the row would mean every chart,
 every average, every export and every clinician-facing surface has to decide
-what to do with a reading that belongs to two people, and the honest answer at
+what to do with a reading that belongs to two people, and the answer at
 each of those sites is "treat it as the owner's". A column that every reader
 resolves the same way is a column that should not exist.
 
@@ -346,7 +346,7 @@ serves and which section of the record it touches, and every declared set is
 frozen by a test. Adding a route therefore cannot silently widen a delegate's
 reach, because the default arm denies.
 
-That default has one honest limit, and it is worth stating for anyone reading
+That default has one limit, stated here for anyone reading
 the API contract. The published OpenAPI document does not describe every route
 that can serve a shared record; a number of them predate the contract and have
 never been published. The refusal is identical on all of them, and a guard

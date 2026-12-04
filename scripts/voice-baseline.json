@@ -1,0 +1,574 @@
+{
+	"/": {
+		"callouts": 1,
+		"long": 8
+	},
+	"/account/data-deletion/": {
+		"callouts": 0,
+		"long": 13
+	},
+	"/admin/app-logs/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/admin/coach/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/admin/module-availability/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/admin/monitoring/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/admin/push-and-channels/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/admin/server-data/": {
+		"callouts": 1,
+		"long": 3
+	},
+	"/admin/system-status/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/dashboard/comparison/": {
+		"callouts": 0,
+		"long": 5
+	},
+	"/explanation/blood-pressure-targets/": {
+		"callouts": 1,
+		"long": 7
+	},
+	"/explanation/composite-health-score/": {
+		"callouts": 0,
+		"long": 7
+	},
+	"/explanation/encryption-at-rest/": {
+		"callouts": 0,
+		"long": 19
+	},
+	"/explanation/environmental-module/": {
+		"callouts": 0,
+		"long": 9
+	},
+	"/explanation/health-scores/": {
+		"callouts": 1,
+		"long": 3
+	},
+	"/explanation/mcp-security/": {
+		"callouts": 1,
+		"long": 10
+	},
+	"/explanation/medication-compliance/": {
+		"callouts": 1,
+		"long": 4
+	},
+	"/explanation/non-diagnostic-standard/": {
+		"callouts": 2,
+		"long": 4
+	},
+	"/explanation/privacy-architecture/": {
+		"callouts": 0,
+		"long": 17
+	},
+	"/explanation/proactive-coach/": {
+		"callouts": 1,
+		"long": 1
+	},
+	"/explanation/push-relay-security/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/explanation/record-sharing/": {
+		"callouts": 0,
+		"long": 34
+	},
+	"/explanation/source-priority/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/explanation/timezone-model/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/features/": {
+		"callouts": 0,
+		"long": 37
+	},
+	"/features/achievements-hidden/": {
+		"callouts": 1,
+		"long": 7
+	},
+	"/features/dashboard-customization/": {
+		"callouts": 0,
+		"long": 12
+	},
+	"/features/fhir-export/": {
+		"callouts": 1,
+		"long": 6
+	},
+	"/getting-started/first-steps/": {
+		"callouts": 1,
+		"long": 4
+	},
+	"/getting-started/self-host-in-10-minutes/": {
+		"callouts": 2,
+		"long": 9
+	},
+	"/guides/ai-providers/": {
+		"callouts": 1,
+		"long": 17
+	},
+	"/guides/backups/": {
+		"callouts": 1,
+		"long": 26
+	},
+	"/guides/care-calendar-feed/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/guides/checkups-and-practitioners/": {
+		"callouts": 0,
+		"long": 28
+	},
+	"/guides/clinical-signals/": {
+		"callouts": 2,
+		"long": 6
+	},
+	"/guides/coach-conversations/": {
+		"callouts": 1,
+		"long": 28
+	},
+	"/guides/coach-plans/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/guides/connect-dawarich/": {
+		"callouts": 1,
+		"long": 2
+	},
+	"/guides/connect-garmin/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/connect-google-health/": {
+		"callouts": 2,
+		"long": 21
+	},
+	"/guides/connect-nightscout/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/guides/connect-oura/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/guides/connect-polar/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/guides/connect-strava/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/guides/connect-whoop/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/connect-withings/": {
+		"callouts": 1,
+		"long": 6
+	},
+	"/guides/custom-metrics/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/guides/cycle-tracking/": {
+		"callouts": 0,
+		"long": 13
+	},
+	"/guides/day-view/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/guides/document-vault/": {
+		"callouts": 1,
+		"long": 21
+	},
+	"/guides/emergency-card/": {
+		"callouts": 0,
+		"long": 5
+	},
+	"/guides/encryption-key-rotation/": {
+		"callouts": 1,
+		"long": 6
+	},
+	"/guides/illness/": {
+		"callouts": 0,
+		"long": 9
+	},
+	"/guides/import-apple-health/": {
+		"callouts": 0,
+		"long": 10
+	},
+	"/guides/import-csv/": {
+		"callouts": 0,
+		"long": 16
+	},
+	"/guides/import-documents/": {
+		"callouts": 1,
+		"long": 12
+	},
+	"/guides/import-fit/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/import-health-connect/": {
+		"callouts": 0,
+		"long": 8
+	},
+	"/guides/ingest-token/": {
+		"callouts": 1,
+		"long": 21
+	},
+	"/guides/integrations/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/labs/": {
+		"callouts": 0,
+		"long": 29
+	},
+	"/guides/lasting-change-notification/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/life-circumstances/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/managed-profiles/": {
+		"callouts": 0,
+		"long": 20
+	},
+	"/guides/mcp-server/": {
+		"callouts": 1,
+		"long": 5
+	},
+	"/guides/medication-leaflets/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/guides/nutrients/": {
+		"callouts": 1,
+		"long": 13
+	},
+	"/guides/pregnancy/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/guides/push-relay/": {
+		"callouts": 1,
+		"long": 23
+	},
+	"/guides/related-records/": {
+		"callouts": 0,
+		"long": 7
+	},
+	"/guides/reminder-channels/": {
+		"callouts": 1,
+		"long": 20
+	},
+	"/guides/reverse-proxy/": {
+		"callouts": 1,
+		"long": 11
+	},
+	"/guides/scheduled-doctor-report/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/guides/search/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/guides/seizure-diary/": {
+		"callouts": 1,
+		"long": 11
+	},
+	"/guides/shared-access/": {
+		"callouts": 0,
+		"long": 15
+	},
+	"/guides/sign-in-and-security/": {
+		"callouts": 0,
+		"long": 24
+	},
+	"/guides/sleep-night-timeline/": {
+		"callouts": 0,
+		"long": 7
+	},
+	"/guides/source-priority/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/guides/structured-records/": {
+		"callouts": 1,
+		"long": 3
+	},
+	"/guides/timeline/": {
+		"callouts": 0,
+		"long": 8
+	},
+	"/guides/track-medications/": {
+		"callouts": 2,
+		"long": 36
+	},
+	"/guides/updates-and-deploy/": {
+		"callouts": 3,
+		"long": 16
+	},
+	"/guides/vaccinations/": {
+		"callouts": 0,
+		"long": 8
+	},
+	"/guides/webhook-notifications/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/insights/ecg-recordings/": {
+		"callouts": 1,
+		"long": 5
+	},
+	"/insights/how-it-works/": {
+		"callouts": 0,
+		"long": 12
+	},
+	"/insights/intraday-pulse/": {
+		"callouts": 0,
+		"long": 5
+	},
+	"/insights/metric-catalog/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/insights/today/": {
+		"callouts": 1,
+		"long": 10
+	},
+	"/ios/ios-app/": {
+		"callouts": 0,
+		"long": 14
+	},
+	"/knowledge/": {
+		"callouts": 1,
+		"long": 1
+	},
+	"/knowledge/blood-pressure/": {
+		"callouts": 2,
+		"long": 4
+	},
+	"/knowledge/body-composition/": {
+		"callouts": 4,
+		"long": 5
+	},
+	"/knowledge/environment/": {
+		"callouts": 2,
+		"long": 8
+	},
+	"/knowledge/glucose-hba1c/": {
+		"callouts": 5,
+		"long": 6
+	},
+	"/knowledge/grip-strength/": {
+		"callouts": 2,
+		"long": 7
+	},
+	"/knowledge/hrv/": {
+		"callouts": 2,
+		"long": 5
+	},
+	"/knowledge/longevity-labs/": {
+		"callouts": 3,
+		"long": 6
+	},
+	"/knowledge/menstrual-cycle/": {
+		"callouts": 2,
+		"long": 6
+	},
+	"/knowledge/mood/": {
+		"callouts": 3,
+		"long": 8
+	},
+	"/knowledge/pain/": {
+		"callouts": 2,
+		"long": 6
+	},
+	"/knowledge/respiratory-rate/": {
+		"callouts": 2,
+		"long": 0
+	},
+	"/knowledge/resting-heart-rate/": {
+		"callouts": 1,
+		"long": 7
+	},
+	"/knowledge/sleep/": {
+		"callouts": 2,
+		"long": 7
+	},
+	"/knowledge/spo2/": {
+		"callouts": 3,
+		"long": 3
+	},
+	"/knowledge/temperature/": {
+		"callouts": 2,
+		"long": 4
+	},
+	"/knowledge/vo2max-activity/": {
+		"callouts": 2,
+		"long": 8
+	},
+	"/knowledge/waist-circumference/": {
+		"callouts": 3,
+		"long": 6
+	},
+	"/knowledge/weight-bmi/": {
+		"callouts": 4,
+		"long": 3
+	},
+	"/license/": {
+		"callouts": 1,
+		"long": 0
+	},
+	"/methodology/chronotype/": {
+		"callouts": 0,
+		"long": 9
+	},
+	"/methodology/glucose-clinical/": {
+		"callouts": 1,
+		"long": 6
+	},
+	"/methodology/glycemic-risk/": {
+		"callouts": 0,
+		"long": 5
+	},
+	"/methodology/recovery/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/reference/api-endpoints/": {
+		"callouts": 0,
+		"long": 9
+	},
+	"/reference/api-overview/": {
+		"callouts": 3,
+		"long": 10
+	},
+	"/reference/data-model/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/reference/environment-variables/": {
+		"callouts": 4,
+		"long": 2
+	},
+	"/reference/fhir-api/": {
+		"callouts": 2,
+		"long": 5
+	},
+	"/reference/mcp/": {
+		"callouts": 2,
+		"long": 18
+	},
+	"/reference/native-clients/": {
+		"callouts": 1,
+		"long": 17
+	},
+	"/reference/sync/": {
+		"callouts": 0,
+		"long": 12
+	},
+	"/reference/webhooks/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/security/certificate-pinning/": {
+		"callouts": 1,
+		"long": 8
+	},
+	"/security/overview/": {
+		"callouts": 1,
+		"long": 19
+	},
+	"/self-hosting/coolify/": {
+		"callouts": 0,
+		"long": 3
+	},
+	"/self-hosting/database-maintenance/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/self-hosting/database-role/": {
+		"callouts": 0,
+		"long": 12
+	},
+	"/self-hosting/external-postgres/": {
+		"callouts": 0,
+		"long": 12
+	},
+	"/self-hosting/gdpr/": {
+		"callouts": 0,
+		"long": 23
+	},
+	"/self-hosting/geolite2/": {
+		"callouts": 0,
+		"long": 7
+	},
+	"/self-hosting/portainer-and-unraid/": {
+		"callouts": 0,
+		"long": 5
+	},
+	"/self-hosting/postgres-upgrade/": {
+		"callouts": 0,
+		"long": 4
+	},
+	"/self-hosting/scaling/": {
+		"callouts": 0,
+		"long": 13
+	},
+	"/self-hosting/tailscale/": {
+		"callouts": 1,
+		"long": 6
+	},
+	"/self-hosting/tls-certificates/": {
+		"callouts": 1,
+		"long": 4
+	},
+	"/self-hosting/troubleshooting/": {
+		"callouts": 0,
+		"long": 18
+	},
+	"/self-hosting/truenas/": {
+		"callouts": 0,
+		"long": 2
+	},
+	"/settings/export-import/": {
+		"callouts": 1,
+		"long": 0
+	},
+	"/settings/modules/": {
+		"callouts": 0,
+		"long": 1
+	},
+	"/settings/targets/": {
+		"callouts": 1,
+		"long": 0
+	},
+	"/support/": {
+		"callouts": 0,
+		"long": 1
+	}
+}

@@ -1,6 +1,6 @@
 ---
 title: Security and privacy
-description: The consolidated security statement for HealthLog — encryption at rest, what leaves the instance, the threat model, and the commands that verify the image you are about to run.
+description: "The consolidated security statement for HealthLog: encryption at rest, what leaves the instance, the threat model, and the commands that verify the image you are about to run."
 sidebar:
   order: 0
 ---
@@ -120,7 +120,7 @@ what closes SSRF via DNS rebinding and via redirect.
 <img src={securityModel.src} alt="Three layers a request passes through: an auth perimeter (passkey first, Argon2id password fallback), a session perimeter (HttpOnly SameSite cookie, Postgres-backed sessions, requireAuth and requireAdmin), and the encrypted core (AES-256-GCM under versioned keys, Bearer tokens stored as HMAC digests). Side rails: rate limiter, audit log, CSP and HSTS, SSRF guard, API tokens, refresh tokens, off-host backup, per-user scope." />
 
 Self-hosting changes *who holds the data*. It does not make the data
-unreachable, and the honest version of that is short.
+unreachable.
 
 **What self-hosting plus encryption at rest gets you.** There is no vendor
 account and no key escrow, so no third party can be served process for data it

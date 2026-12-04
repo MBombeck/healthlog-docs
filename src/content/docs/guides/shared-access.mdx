@@ -5,45 +5,18 @@ sidebar:
   order: 26
 ---
 
+import { Image } from 'astro:assets';
 import sharedAccess from '../../../assets/screenshots/settings-shared-access.png';
 
-Two accounts on the same instance can be connected so that one of them can open
-the other's health record. A parent and an adult child, two partners, somebody
-keeping an eye on a relative's blood pressure: the case this exists for is a
-household.
-
-Both people keep their own account, their own password and their own second
-factor. Nobody signs in as anybody else. What you are handing over is a grant
-from your account to theirs, and that grant carries two things you choose when
-you send the invitation: a level, which decides what they may do, and a scope,
-which decides how much of the record they can open.
-
-If the person you want to look after has no account at all, and never will
-because they are a child or somebody in your care, the thing you want is a
-[managed profile](/guides/managed-profiles/) rather than a grant.
-
-:::note[Three levels, and none of them is full access]
-A grant is **read**, **write** or **manage**. You choose when you send the
-invitation, and the choice is fixed for the life of that grant.
-
-Read lets somebody open your record and change nothing in it. Write lets them
-add entries from a short, closed list. Manage lets them change and remove what
-is already recorded, including entries you made yourself, and read the insights
-generated from the record.
-
-None of the three reaches the account around the record (see
-[What a delegate cannot reach](#what-a-delegate-cannot-reach-at-any-level)).
-
-There is no way to raise a grant you already sent. Moving somebody up a level
-means ending the grant and inviting them again at the level you mean. Why is
-explained in
-[What a shared record is](/explanation/record-sharing/#it-is-a-grant-never-a-shared-login).
-:::
+This page shows how to let another account on your instance open your health
+record, how to see what they did there, and how to end the access. You choose
+a level (read, write or manage) and a scope (the whole record or named
+sections) when you send the invitation.
 
 ## Before you start
 
 The person you want to invite needs an account on this instance already. There
-is no invite-by-e-mail flow here; if they have never registered, they have to do
+is no invite-by-e-mail flow. If they have never registered, they have to do
 that first, either through open registration or through an
 [invite link](/guides/invites/) from your operator.
 
@@ -56,14 +29,23 @@ second factor enrolled, it asks for a fresh one at the moment you send the
 invitation. The other two levels can
 be offered from anywhere, and accepting any of the three can be done anywhere.
 
+Both people keep their own account, their own password and their own second
+factor. Nobody signs in as anybody else. The access is a grant from your
+account to theirs, made for a household: a parent and an adult child, two
+partners, somebody keeping an eye on a relative's blood pressure.
+
+If the person you want to look after has no account and never will, because
+they are a child or somebody in your care, use a
+[managed profile](/guides/managed-profiles/) instead of a grant.
+
 ## Send the invitation
 
 1. Open **Settings > Shared access**.
 2. Under **Invite someone**, enter the username or e-mail address they sign in
    with.
 3. Under **What they may do**, pick the level. **Can view** is the default.
-   **Can view and add** is the write level and **Can manage** is the third; the
-   form spells out underneath each one exactly what it covers.
+   **Can view and add** is the write level and **Can manage** is the third. The
+   form says under each one what it covers.
 4. Under **What they can open**, either leave **Entire record** selected or
    choose **Only the sections you pick** and tick the sections. Manage access
    always covers the entire record, so the choice disappears when you select it.
@@ -72,17 +54,21 @@ be offered from anywhere, and accepting any of the three can be done anywhere.
 6. Choose **Send invitation**.
 
 <figure>
-  <img src={sharedAccess.src} alt="Shared access settings: an 'Invite someone' form with a username field, three access levels labelled Can view, Can view and add, and Can manage, each with a sentence explaining what it covers, a choice between the entire record and only selected sections, and an optional access-end date" />
-  <figcaption>The invitation form with the three levels and their explanations, the scope choice, and the optional end date.</figcaption>
+  <Image src={sharedAccess} alt="Settings > Shared access: three cards saying that nobody else can open the record, that nobody has shared a record with you and that nobody has opened yours, above an 'Invite someone' form with a username field and the access levels Can view and Can view and add, each with a sentence on what it covers" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The Shared access page before anyone is invited. The invitation form continues below with the third level, the scope choice and the optional end date.</figcaption>
 </figure>
 
-Nothing is shared yet. The invitation sits in their own settings and gives them
-nothing until they accept it, and until then your record is exactly as private
-as it was a minute ago. The level and the scope travel with the invitation, so
-what they accept is what you offered.
+Nothing is shared yet. The invitation sits in their settings and gives them
+nothing until they accept it. The level and the scope travel with the
+invitation, so what they accept is what you offered.
+
+The level is fixed for the life of the grant. There is no way to raise a grant
+you already sent: moving somebody up a level means ending the grant and
+inviting them again. Why is explained in
+[What a shared record is](/explanation/record-sharing/#it-is-a-grant-never-a-shared-login).
 
 If the name you typed does not belong to an account on this instance, the form
-says so rather than creating a pending invitation nobody will ever see.
+says so and creates no pending invitation.
 
 The endpoint allows ten invitations an hour per account. If you are setting up
 several people at once and hit that, wait and carry on.
@@ -113,15 +99,18 @@ To leave, use the button in the strip or pick **My own record** from the same
 menu.
 
 If you have the app open in more than one browser tab, switching records moves
-the whole session rather than the one tab. The other tabs notice, re-read who
-they are and land in the same record as the tab you switched in. See
-[Two tabs, one record](#two-tabs-one-record) below.
+the whole session, and the other tabs follow. See
+[Two tabs, one record](#two-tabs-one-record).
 
 ## What each level may do
 
+A grant is **read**, **write** or **manage**. None of the three reaches the
+account around the record (see
+[What a delegate cannot reach](#what-a-delegate-cannot-reach-at-any-level)).
+
 **Read** opens the record and changes nothing in it.
 
-**Write** adds these, and this list is the whole of it:
+**Write** can add the following and nothing else:
 
 - A measurement, single or in a batch. Weight, a blood-pressure reading, a
   glucose value, anything the record tracks as a reading.
@@ -137,16 +126,18 @@ they are and land in the same record as the tab you switched in. See
 - A practitioner in your address book.
 - A vaccination dose.
 
-Every member of that list makes something new. A write-level delegate cannot
+Every item on that list makes something new. A write-level delegate cannot
 correct the medication they added ten seconds ago with a typo in the dose, and
 cannot delete a reading they entered. Editing, deleting, restoring a deleted
 entry, bulk actions and importing a file are yours.
 
-**Manage** adds the other half. A manager can change and remove entries,
+**Manage** adds the rest. A manager can change and remove entries,
 including ones you wrote yourself, can record your health background (allergies,
 family history and the facts under Anamnesis), and can read the insights
-generated from the record. Some entries are *created* at manage rather than at
-write, and the split runs by entry rather than by section: an allergy, a
+generated from the record.
+
+Some entries are *created* at manage, not at
+write, and the split runs by entry, not by section: an allergy, a
 family-history entry, a mood entry, a screener, a cycle day, a water entry and
 a preventive-care reminder are all created at manage, in sections a write grant
 can otherwise add to. A screener also writes its total score as one point in
@@ -154,14 +145,14 @@ the readings, so a grant scoped to Mood and mind adds a point to the owner's
 measurement series; the invitation screen says so.
 
 Everything a delegate does is recorded under their own name, with a verb that
-says what it was rather than "made a change".
+says what it was.
 
 Two refusals hold at every level, manage included: a delegate cannot defer one
 of your reminders, and cannot turn a dose you marked "taken" into "skipped"
 (re-sending the same decision is accepted). See
 [Why write is a list rather than a permission](/explanation/record-sharing/#why-write-is-a-list-rather-than-a-permission).
 
-One entry needs two sections rather than a higher level. Planning the booster
+One entry needs two sections, not a higher level. Planning the booster
 a vaccination suggests files it as a preventive-care reminder, which lives
 under Readings, so a grant that opens Health background alone logs the dose
 and is refused the booster. The dose is recorded either way, and the app does
@@ -180,8 +171,8 @@ Saving confirms where the entry went, naming the record by its owner.
 ## Sharing only part of the record
 
 An invitation can name the sections it opens. Everything you do not pick stays
-closed, and a section you kept back is refused exactly the way a record nobody
-shared with you is, so what you held back is not visible from the outside.
+closed. A section you kept back is refused the same way as a record nobody
+shared, so the other person cannot tell what you held back.
 
 There are eight sections.
 
@@ -196,13 +187,17 @@ There are eight sections.
 | Cycle | Cycle tracking. |
 | Documents | Everything stored in the document vault. |
 
-The invitation screen says two things out loud. A section carries whatever was
+The invitation screen states two things. A section carries whatever was
 written in it, so notes inside one section can mention the rest of your health;
-the vault is the sharpest case. And the whole-record views (the dashboard
+the vault is the clearest case.
+
+The whole-record views (the dashboard
 overview, the Health Score, the daily digest and the insights) appear only when
 the entire record is shared: the digest and the dashboard's snapshot at read,
-the Health Score, the dashboard's summary and the insights at manage. A view
-inside one section that compares against another is trimmed rather than
+the Health Score, the dashboard's summary and the insights at manage.
+
+A view
+inside one section that compares against another is trimmed, not
 withheld: the cycle insights add the weight, heart-rate, sleep, glucose and
 mood columns only for a grant that also opens Readings or Mood and mind, and
 the [Body sites](/guides/checkups-and-practitioners/#body-sites) view adds
@@ -230,8 +225,8 @@ clinician share links, the Coach or a fresh insight, and not sharing itself, so
 a delegate can neither invite a third person nor pass their access on. Display
 preferences stay with the person at the keyboard.
 
-These are refusals the server makes, and the screens match them: a control the
-record will not accept is not drawn. The full list, and why each line is there,
+The server makes these refusals, and the screens match them: a control the
+record will not accept is not shown. The full list, and why each line is there,
 is in
 [Why the account is not part of the record](/explanation/record-sharing/#why-the-account-is-not-part-of-the-record).
 
@@ -239,13 +234,15 @@ is in
 
 An entry a delegate makes is stored as yours. It carries your account, appears
 in your charts and exports, and reads the same as anything you typed in
-yourself. Who wrote it down is kept in the audit trail rather than on the row,
-and shows up in the activity view described below. The reasoning is in
+yourself. Who wrote it down is kept in the audit trail, not on the row,
+and shows up in the activity view (see
+[See what the access is being used for](#see-what-the-access-is-being-used-for)).
+The reasoning is in
 [Why a delegate's entry is stored as the owner's](/explanation/record-sharing/#why-a-delegates-entry-is-stored-as-the-owners).
 
 ## See what the access is being used for
 
-**Settings > Shared access** answers three questions for the owner at any time.
+**Settings > Shared access** shows the owner three things.
 
 - **Who can open my record** lists everybody with access, at which level and
   over which sections, when they accepted, and when they last opened it. Access
@@ -255,22 +252,20 @@ and shows up in the activity view described below. The reasoning is in
   day, with how many times.
 - The same view names what was done, not only that somebody was there. A line
   reads "added a reading", "marked a dose", "changed a lab result", "removed an
-  illness entry", and a refused attempt is on the list too. Nothing a delegate
-  does is silent, and nothing they do is disguised as your own doing.
+  illness entry", and a refused attempt is on the list too.
 
-Two things the list states about itself, and both are worth reading.
+The list has two limits, and the page states both.
 
 **How far back it reaches.** The view is bounded by your instance's audit
 retention, which defaults to 365 days and is set with
-`AUDIT_LOG_RETENTION_DAYS`. The page prints the number your instance actually
-uses rather than a hardcoded one, and so does the dialog that ends somebody's
-access. An empty list means nobody opened the record inside that window, not
-that nobody ever did.
+`AUDIT_LOG_RETENTION_DAYS`. The page prints the number your instance
+uses, and so does the dialog that ends somebody's
+access. An empty list means nobody opened the record inside that window. It
+does not mean nobody ever did.
 
 **Whether you are seeing all of it.** A busy record can produce more activity
-than one read returns. When that happens the page says it is showing the most
-recent activity rather than all of it, so the oldest line you can see never
-reads as the beginning.
+than one read returns. The page then says it is showing the most
+recent activity, so the oldest line you see is not necessarily the first.
 
 Marking a dose also reaches you at the time it happens. When somebody records
 one of your doses as taken or skipped, you are notified on whatever channels you
@@ -299,9 +294,8 @@ confirmation.
 - **As the delegate:** **Settings > Shared access > Records I can open**, then
   **Hand back**.
 
-It takes effect on their very next request, not at their next login. The grant is
-checked against the database on every request, so there is no cached verdict to
-wait out. If their browser is sitting inside your record when you end it, that
+It takes effect on their next request, without waiting for their next login. The grant is
+checked against the database on every request, so nothing is cached. If their browser is sitting inside your record when you end it, that
 same browser lands back in their own account.
 
 Ending access cannot take back what was already read, and the confirmation
@@ -312,18 +306,18 @@ with who ended it. Inviting the same person again creates a new row beside the
 old one, and they have to accept again.
 
 The one refusal here is on a managed profile, where the last guardian may not
-leave the record with nobody looking after it. That is covered in
+leave the record with nobody looking after it. See
 [Records with no login of their own](/guides/managed-profiles/#the-last-guardian).
 
 ## Access that lapses on a date
 
 A grant can carry a date it lapses on, set in the **Access ends on** field when
-you send the invitation. The date is checked against the clock on every request
-rather than by a sweep that may not have run, so a grant one second past it is
-already inert.
+you send the invitation. The date is checked against the clock on every
+request, not by a periodic sweep, so a grant one second past it no longer
+works.
 
-The field is optional and empty by default, because the common household case is
-access that simply runs. It earns its place when the access has a known end: a
+The field is optional and empty by default, because household access usually
+has no end date. Use it when the access has a known end: a
 stay in hospital, a course of treatment, a relative visiting for a month. The
 earliest date you can pick is tomorrow, and the access runs to the end of the
 day you name.
@@ -337,7 +331,7 @@ inviting again. Through the API it is `expiresAt` on
 ## Sharing with a clinician is a different thing
 
 **Settings > Shared access** is for another account on this instance.
-The **Sharing** card under **Settings > Health record** mints a public,
+The **Sharing** card under **Settings > Doctor report** mints a public,
 time-boxed, passphrase-protected link for somebody with no account at all,
 which is what you hand a doctor at the desk.
 The two do not overlap, and a delegate cannot mint one of those links from
@@ -350,7 +344,7 @@ Nothing to configure. Sharing is available on every instance, needs no
 environment variable to switch on, and does nothing until one account invites
 another.
 
-Worth knowing before somebody asks:
+What operators get asked:
 
 - An invitation to a username nobody uses is refused by name, which tells the
   caller the name is free. Invitations are limited to ten an hour per account.
@@ -367,6 +361,6 @@ Why each of these is the way it is:
 [Operator obligations](/explanation/record-sharing/#operator-obligations).
 
 Backups do not carry grants. Restoring onto the same instance leaves shared
-access exactly as it was; restoring onto a fresh instance means both people have
-to invite and accept again. That is covered in
+access as it was; restoring onto a fresh instance means both people have
+to invite and accept again. See
 [Backups](/guides/backups/#what-a-backup-does-not-carry).

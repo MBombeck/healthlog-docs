@@ -22,9 +22,9 @@ association guidance for glucose, consensus pulse-oximetry guidance). Glucose is
 stored in mg/dL and shown in whichever unit you pick under Settings > Account;
 entry and editing follow the same choice, so a value typed in mmol/L is filed as
 one. Every stored
-HealthKit metric has a chart surface — flights climbed, walking speed / step
+HealthKit metric has a chart surface (flights climbed, walking speed / step
 length / asymmetry, respiratory rate, the body-composition family, mobility,
-daylight, and more — and a metric/imperial display toggle renders values in your
+daylight, and more), and a metric/imperial display toggle renders values in your
 preferred units while storage and exports stay canonical SI.
 
 Anything a device does not send can be typed in by hand. The manual form covers
@@ -79,27 +79,24 @@ snapshot, and charts reveal together once their data is in.
 
 ## Daily companion
 
-The dashboard opens with a [Today view](/insights/today/): the
-[Health Score](/explanation/composite-health-score/) ring with how long it has
-been steady, a lead line about the day (built from your own readings when no AI
-provider is set up), a short [**Today** list](/insights/today/#the-today-overview)
-of what is on (medications taken, an appointment, last night, vitals, cycle day),
-a "worth a look" rail of tap-through priority items you can dismiss, and a
-coach check-in when a plan is due for a look-back. The score starts provisional
-overnight, finalises the moment last night's sleep syncs (morning freshness),
-and says which areas of health it rests on. [Quiet milestones](/insights/today/#quiet-milestones) mark durable
-states reached — a personal best, a return to your usual range — never streaks to
-keep. An optional once-a-day morning note (off by default, opt-in per channel)
-carries the day's read. Everything reads the insight prepared overnight; nothing
-generates on open.
+The dashboard opens with a [Today view](/insights/today/). A card lists
+[what today asks of you](/insights/today/#what-today-asks): a dose that is
+due or overdue, a check-up, a visit today or tomorrow, a coach check-in, a
+connection that needs you. Each row has two buttons, and on a day when nothing
+asks there is no card. Below it are the
+[Health Score](/explanation/composite-health-score/), last night's sleep score
+and today's readiness as three rings. The sleep-dependent parts refresh when
+last night's sleep syncs. An optional once-a-day morning note (off by default,
+opt-in per channel) carries the day's read. Everything is prepared overnight;
+nothing is generated when you open the page.
 
 ## Intraday pulse
 
 Heart rate drawn [across the day](/insights/intraday-pulse/) as a 10-minute-mean
-curve with a day navigator — dense detail for 90 days, an honest hourly fallback
-for older days, and no fake line across gaps. When heart rate stays lifted while
-you're at rest and not moving, it's noted plainly as possible tension —
-conservatively, never as a verdict.
+curve with a day navigator: dense detail for 90 days, an hourly fallback
+for older days, and no line drawn across gaps. When heart rate stays lifted while
+you're at rest and not moving, it's noted plainly as possible tension,
+conservatively and never as a verdict.
 
 ## Nutrients
 
@@ -121,7 +118,7 @@ guess.
 ## Metric catalog
 
 A [quiet "All metrics" view](/insights/metric-catalog/) lists everything
-HealthLog can track and which device supplies each — so a metric you don't have
+HealthLog can track and which device supplies each, so a metric you don't have
 data for stays out of your daily views but is discoverable in one place.
 
 ## Mood logging
@@ -138,13 +135,13 @@ a cause. See [Mood](/knowledge/mood/).
 
 Flexible scheduling driven by a single recurrence engine: time windows,
 day-of-week recurrence, interval weeks, rolling intervals, RFC-5545 RRULE,
-one-time doses, as-needed (PRN), and cyclic on/off plans — so non-daily plans
-[score honestly against their real cadence](/explanation/medication-compliance/).
+one-time doses, as-needed (PRN), and cyclic on/off plans, so non-daily plans
+[score against their real cadence](/explanation/medication-compliance/).
 Route of administration (oral / injection / other) carries an injection-site
 picker. Take / skip / snooze logging, a traceable dose history, supply runway,
 and structured side-effect tracking. An
 [efficacy chart](/guides/track-medications/#see-a-medications-effect-on-a-metric)
-plots how a metric moved since a medication started — a data-scaled axis, a
+plots how a metric moved since a medication started: a data-scaled axis, a
 "% since start" view, and the full intake history. A medication can have
 several [courses](/guides/track-medications/#courses-medications-that-come-and-go),
 each with its own start and end, and **End** finishes the running one at once;
@@ -166,7 +163,7 @@ Additive to the everyday metrics, on by default and inert until data arrives:
 [validated mental-wellbeing self-checks](/guides/clinical-signals/) (PHQ-9,
 GAD-7, WHO-5 and the Sleep Condition Indicator, in every app language: the
 validated translation where one exists, otherwise a faithful one marked as
-such, with published severity bands and calm crisis-resource handling), grip strength, a 0–10 pain
+such, with published severity bands and calm crisis-resource handling), grip strength, a 0 to 10 pain
 score, waist and body measurements, and a longevity
 [lab panel](/knowledge/longevity-labs/). Each is added through one
 signal registry, so a new signal wires into
@@ -181,7 +178,7 @@ can leave out. An
 [environmental module](/explanation/environmental-module/), on by default,
 folds weather, daylight, temperature, air quality, pollen and UV in as influence signals; nothing is fetched until you configure a home
 location. **Custom metrics** let you
-define your own measurement — name, unit, optional target range — and log and
+define your own measurement (name, unit, optional target range) and log and
 chart it alongside the built-ins; custom definitions stay private to your
 account and deliberately stay out of device sync and FHIR export, though they
 do feed the correlation discovery that the Coach and the insights surfaces
@@ -237,7 +234,8 @@ Google Health; a
 continuous glucose; a [Dawarich](/guides/connect-dawarich/) instance adds daily
 movement (distance, time away from home, travel days) without any coordinate; an [Apple Health `export.zip`](/guides/import-apple-health/)
 folds your full history in, lab results from Health Records included, and so does an Android
-[Health Connect export](/guides/import-health-connect/); the native iOS app streams HealthKit live.
+[Health Connect export](/guides/import-health-connect/); the native iOS app streams HealthKit live, and the
+[HealthLog Sync app](/guides/import-health-connect/#healthlog-sync-for-android-early-preview), an early preview, does the same from Health Connect on Android.
 Lab results and medications come in from a
 [spreadsheet](/guides/import-csv/), and a scale, a Home Assistant sensor or
 an indoor-climate sensor writes readings through a
@@ -333,8 +331,9 @@ and saying no health figure on the lock screen unless you
 [allow it](/guides/reminder-channels/#health-figures-in-notifications);
 a [search](/guides/search/) in the command palette (⌘K or Ctrl K) that reaches
 into your own visits, documents, lab results, medications and notes; a sub-second dashboard on years of imported history;
-gamification achievements; ten display languages (English, German, Spanish,
-French, Italian, Polish, Korean, Dutch, Brazilian Portuguese and Russian) end to end; an
+gamification achievements; eleven display languages (English, German, Spanish,
+French, Italian, Polish, Korean, Dutch, Brazilian Portuguese, Russian and
+Simplified Chinese) end to end; an
 explicit language choice sticks everywhere, and the automatic setting follows
 your system language. Invite links with QR codes for closed
 registration. Light and dark themes share one token system, so both stay

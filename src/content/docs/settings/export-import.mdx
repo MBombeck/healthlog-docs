@@ -1,0 +1,44 @@
+---
+title: Export and import
+description: "Settings > Export & import: the CSV exports, the full backup with or without a passphrase, and the import paths with the guide for each."
+---
+
+Settings > Export & import gets your data out of HealthLog and in again.
+
+## Export
+
+| Card | What you get |
+| --- | --- |
+| **Doctor report** | PDF, FHIR or ZIP. See [Doctor report](/settings/health-record/). |
+| **Measurements (CSV)** | Your readings for a date range. |
+| **Mood (CSV)** | Your mood entries for a date range. |
+| **Medications (CSV)** | Your medications, with every dose if you tick **Include intake history**. |
+| **Full backup** | Everything in one file, encrypted if you like. |
+
+### Full backup
+
+The full backup is a portable copy of your record: values in plain JSON,
+documents as metadata only. Original document files and workout GPS and
+sample data are not in it.
+
+Tick **Encrypt with a passphrase** (at least 12 characters) to get an
+encrypted `.hlx` file instead.
+
+:::caution[There is no recovery for the passphrase]
+If you lose it, the archive cannot be opened.
+:::
+
+A full backup is for you to keep and read. It does not rebuild a server. See
+[Which backup covers what](/guides/backups/#which-backup-covers-what).
+
+## Import
+
+The server deletes each file after the import, and the same file twice adds
+nothing twice.
+
+| Source | Guide |
+| --- | --- |
+| Apple Health | [Import Apple Health](/guides/import-apple-health/) |
+| Health Connect | [Import Health Connect](/guides/import-health-connect/) |
+| Measurement CSV, dose history, lab results and medications from a spreadsheet | [Import a CSV](/guides/import-csv/) |
+| A HealthLog JSON backup | [Backups and restore](/guides/backups/) |

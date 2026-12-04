@@ -5,6 +5,7 @@ sidebar:
   order: 6
 ---
 
+import { Image } from 'astro:assets';
 import bloodPressureTarget from '../../../assets/screenshots/blood-pressure-target.png';
 
 HealthLog charts blood pressure against reference ranges so a reading reads in
@@ -28,21 +29,21 @@ at an office systolic BP ≥ 140 mmHg or diastolic ≥ 90 mmHg, graded:
 | Category | Systolic (mmHg) | | Diastolic (mmHg) |
 | --- | --- | --- | --- |
 | Optimal / normal / high-normal | < 140 | and/or | < 90 |
-| Grade 1 hypertension | 140–159 | and/or | 90–99 |
-| Grade 2 hypertension | 160–179 | and/or | 100–109 |
+| Grade 1 hypertension | 140 to 159 | and/or | 90 to 99 |
+| Grade 2 hypertension | 160 to 179 | and/or | 100 to 109 |
 | Grade 3 hypertension | ≥ 180 | and/or | ≥ 110 |
 
 (ESH also stages patients by risk factors and organ damage in addition to these
 BP-based grades.)
 
 <figure>
-  <img src={bloodPressureTarget.src} alt="Blood-pressure target card on a phone in dark theme: banded systolic and diastolic scales with a marker sitting in the green band, a Normal verdict chip, a 30-day average of 121 over 74, seven of seven readings in range, a link reading 'Source: ESH 2023', and a paragraph explaining pulse pressure and mean arterial pressure" width="360" />
-  <figcaption>How the bands reach the reader: the current value against the reference scale, the verdict, and a link to the guideline the bands come from.</figcaption>
+  <Image src={bloodPressureTarget} alt="Blood-pressure target card on a phone: banded systolic and diastolic scales, each with a marker in its green band, the 30-day average, seven of seven readings in range and a link reading 'Source ESH 2023'. Below it are pulse pressure and mean pressure, and the assessment paragraph." width={360} densities={[1, 2]} />
+  <figcaption>How the bands reach the reader: the latest value on the reference scale, how many recent readings were in range, and a link to the guideline the bands come from.</figcaption>
 </figure>
 
 ## By time of day
 
-Since v1.47.0 the blood pressure page has a card with the morning, midday and
+The blood pressure page has a card with the morning, midday and
 evening averages side by side, each with its count and pulse, and the morning
 minus evening difference once both parts have at least three readings. Morning
 runs 04:00 to 11:59, midday 12:00 to 17:59 and evening 18:00 to 03:59, in your
@@ -64,8 +65,8 @@ on the daily series).
 ## Why guidelines differ
 
 The US [2017 ACC/AHA guideline](https://www.acc.org/Latest-in-Cardiology/Articles/2024/02/05/11/43/2023-ESH-Hypertension-Guideline-Update)
-draws the line lower, labelling 130–139/80–89 mmHg as "Stage 1 hypertension"
-where ESH calls a similar range "high-normal." Neither is "wrong" — they reflect
+draws the line lower, labelling 130 to 139 over 80 to 89 mmHg as "Stage 1 hypertension"
+where ESH calls a similar range "high-normal." Neither is "wrong": they reflect
 different thresholds for when a label changes management. HealthLog defaults to
 the ESH 2023 thresholds and lets a clinician override them, rather than picking a
 side for you. A
@@ -75,7 +76,7 @@ is worth reading if you want the detail.
 ## Clinician-set targets override the default
 
 The default bands are a starting point. Under custom thresholds you can replace
-the computed range with the target your clinician actually set for you — for
+the computed range with the target your clinician set for you, for
 instance a tighter target after a cardiac event, or a looser one where strict
 control is not the goal. Overrides are audit-logged, and the doctor-report PDF
 prints the range actually in force, so an override you set is the one the
@@ -85,8 +86,8 @@ report reflects.
 
 The blood-pressure share of the [Health Score](/explanation/composite-health-score/) grades
 by *how close* a reading sits to its target band, with recent readings weighted
-more — so being consistently a little high reads as borderline, not a crisis,
-while genuinely high pressure still scores low. A reading slightly over target
+more, so being consistently a little high reads as borderline, not a crisis,
+while high pressure still scores low. A reading slightly over target
 does not collapse the score the way an all-or-nothing rule would.
 
 ## Other metrics, same principle

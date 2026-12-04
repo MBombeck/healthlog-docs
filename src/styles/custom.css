@@ -1,3 +1,91 @@
+/* The docs site wears the app's clothes: one typeface, the app's type and
+   spacing scales, its paper-and-ink surfaces, its card. Everything below is a
+   token first and a rule second, so a page author never picks a size.
+
+   Type scale   12 / 14 / 16 / 18 / 24 px
+   Space scale   4 /  8 / 12 / 16 / 24 / 40 px
+   Radius       12 px cards and callouts, 6 px controls and inline code */
+
+/* Inter, the files the app ships (public/fonts, SIL OFL). One variable file
+   per script subset covers every weight. */
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/inter-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/inter-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Arial with Inter's metrics, so text keeps its box while the font loads. */
+@font-face {
+	font-family: 'Inter Fallback';
+	src: local('Arial');
+	ascent-override: 90.44%;
+	descent-override: 22.52%;
+	line-gap-override: 0%;
+	size-adjust: 107.12%;
+}
+
+:root {
+	--sl-font: 'Inter', 'Inter Fallback';
+
+	/* Type scale. Starlight's larger steps collapse onto 24 px, so nothing on
+	   the site can be bigger than a page title. */
+	--sl-text-2xs: 0.75rem;
+	--sl-text-xs: 0.75rem;
+	--sl-text-sm: 0.875rem;
+	--sl-text-base: 1rem;
+	--sl-text-lg: 1.125rem;
+	--sl-text-xl: 1.125rem;
+	--sl-text-2xl: 1.5rem;
+	--sl-text-3xl: 1.5rem;
+	--sl-text-4xl: 1.5rem;
+	--sl-text-5xl: 1.5rem;
+	--sl-text-6xl: 1.5rem;
+	--sl-text-h1: 1.5rem;
+	--sl-text-h2: 1.125rem;
+	--sl-text-h3: 1rem;
+	--sl-text-h4: 0.875rem;
+	--sl-text-h5: 0.875rem;
+	--sl-text-h6: 0.875rem;
+	--sl-text-body-sm: 0.875rem;
+	--sl-text-code: 0.875rem;
+	--sl-text-code-sm: 0.875rem;
+	--sl-line-height: 1.625;
+	--sl-line-height-headings: 1.3;
+
+	/* Space scale. */
+	--hl-space-1: 0.25rem;
+	--hl-space-2: 0.5rem;
+	--hl-space-3: 0.75rem;
+	--hl-space-4: 1rem;
+	--hl-space-6: 1.5rem;
+	--hl-space-10: 2.5rem;
+	--hl-radius-card: 0.75rem;
+	--hl-radius-control: 0.375rem;
+
+	/* A line of running text holds about 72 characters. */
+	--sl-content-width: 40rem;
+	--sl-content-gap-y: var(--hl-space-4);
+
+	/* No lifted surfaces: a card is told apart by its hairline. */
+	--sl-shadow-sm: none;
+	--sl-shadow-md: none;
+}
+
 /* Starlight declares its dark palette on a bare `:root` and its light palette on
    `:root[data-theme='light']`, and wins the light case on specificity because both
    live in its own cascade layer. Custom CSS is unlayered, so it beats the layer at
@@ -5,48 +93,255 @@
    site rendered dark for a light-mode visitor. Exclude the light theme from the
    dark block instead. With no attribute stamped yet the block still applies, which
    is Starlight's own default, so there is no flash of the wrong palette. */
-:root {
-	--sl-font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-}
-
 :root:not([data-theme='light']) {
-	--sl-color-accent-low: #3b1f6e;
-	--sl-color-accent: #7c3aed;
-	--sl-color-accent-high: #c4b5fd;
-	--sl-color-white: #f8fafc;
-	--sl-color-gray-1: #e2e8f0;
-	--sl-color-gray-2: #94a3b8;
-	--sl-color-gray-3: #64748b;
-	--sl-color-gray-4: #334155;
-	--sl-color-gray-5: #1e293b;
-	--sl-color-gray-6: #0f172a;
-	--sl-color-black: #020617;
+	/* The app's dark theme: ink on near-black, no accent colour. */
+	--sl-color-accent-low: #2a2b31;
+	--sl-color-accent: #ebebf5;
+	--sl-color-accent-high: #ebebf5;
+	--sl-color-white: #f8f8f2;
+	--sl-color-gray-1: #ebebf5;
+	--sl-color-gray-2: #ebebf5;
+	--sl-color-gray-3: #acadb5;
+	--sl-color-gray-4: #6c6d76;
+	--sl-color-gray-5: #2f3036;
+	--sl-color-gray-6: #1a1b1f;
+	--sl-color-black: #101113;
+	--sl-color-bg-inline-code: #25262b;
+	--hl-card: #1a1b1f;
+	--hl-border: rgb(120 120 128 / 0.32);
+	--hl-warning: #ffb86c;
+	--hl-danger: #ff5555;
 }
 
 :root[data-theme='light'] {
-	--sl-color-accent-low: #ede9fe;
-	--sl-color-accent: #7c3aed;
-	--sl-color-accent-high: #3b1f6e;
+	/* The app's light theme: warm paper, text and accent in the same ink. */
+	--sl-color-accent-low: #e3dfd6;
+	--sl-color-accent: #42403c;
+	--sl-color-accent-high: #2b2a27;
+	--sl-color-white: #2b2a27;
+	--sl-color-gray-1: #33312e;
+	--sl-color-gray-2: #42403c;
+	--sl-color-gray-3: #67645f;
+	--sl-color-gray-4: #8f8b83;
+	--sl-color-gray-5: #d6d2c9;
+	--sl-color-gray-6: #e9e6e0;
+	--sl-color-gray-7: #ebe8e2;
+	--sl-color-black: #f2f0eb;
+	--sl-color-bg-inline-code: #e9e6e0;
+	--hl-card: #faf8f5;
+	--hl-border: rgb(120 120 128 / 0.24);
+	--hl-warning: #96460f;
+	--hl-danger: #b23e3b;
+}
+
+/* Text. Numbers line up in tables; headings carry weight, not size. */
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)),
+h1#_top {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.sl-markdown-content :is(td, th) {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Vertical rhythm: 16 px between blocks, 40 px before a section, 24 px before
+   a subsection, 12 px between a heading and what it heads. */
+.sl-markdown-content
+	:not(.sl-heading-wrapper)
+	+ .sl-heading-wrapper.level-h2:not(:where(.not-content *)) {
+	margin-top: var(--hl-space-10);
+}
+.sl-markdown-content
+	:not(.sl-heading-wrapper)
+	+ .sl-heading-wrapper:not(.level-h2):not(:where(.not-content *)) {
+	margin-top: var(--hl-space-6);
+}
+.sl-markdown-content .sl-heading-wrapper + :not(.sl-heading-wrapper):not(:where(.not-content *)) {
+	margin-top: var(--hl-space-3);
+}
+.sl-markdown-content li + li:not(:where(.not-content *)) {
+	margin-top: var(--hl-space-1);
+}
+
+/* With the accent gone, a link in running text is told apart by its underline. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	text-decoration-color: var(--sl-color-gray-4);
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+	text-decoration-color: currentColor;
+}
+
+/* The card: hairline, 12 px corners, the card surface, nothing else. The same
+   box for a card, a link card, a callout and a code block. */
+.sl-markdown-content .card,
+.sl-markdown-content .sl-link-card,
+.starlight-aside,
+.pagination-links a {
+	border: 1px solid var(--hl-border);
+	border-radius: var(--hl-radius-card);
+	background-color: var(--hl-card);
+	box-shadow: none;
+}
+.sl-markdown-content .card {
+	padding: var(--hl-space-4) var(--hl-space-6);
+	gap: var(--hl-space-2);
+}
+.sl-markdown-content .card .title {
+	font-size: var(--sl-text-base);
+	gap: var(--hl-space-3);
+}
+.sl-markdown-content .card .icon {
+	border: 0;
+	background: none;
+	padding: 0;
+	color: var(--sl-color-gray-3);
+}
+.sl-markdown-content .card .body {
+	font-size: var(--sl-text-sm);
+}
+.sl-markdown-content .card-grid {
+	gap: var(--hl-space-4);
+}
+.sl-markdown-content .sl-link-card {
+	padding: var(--hl-space-4);
+	align-items: center;
+}
+.sl-markdown-content .sl-link-card a {
+	text-decoration: none;
+}
+.sl-markdown-content .sl-link-card .title {
+	font-size: var(--sl-text-base);
+}
+.sl-markdown-content .sl-link-card .description {
+	font-size: var(--sl-text-sm);
+}
+.sl-markdown-content .sl-link-card:hover {
+	background-color: var(--hl-card);
+	border-color: var(--sl-color-gray-3);
+}
+
+/* Callouts. A note is ink on the card surface. Only a caution or a danger
+   takes a status colour, and only on its title, with the word beside it. */
+.starlight-aside {
+	--sl-color-asides-text-accent: var(--sl-color-white);
+	padding: var(--hl-space-4) var(--hl-space-6);
+	border-inline-start-width: 1px;
+	color: var(--sl-color-text);
+}
+.starlight-aside--caution {
+	--sl-color-asides-text-accent: var(--hl-warning);
+}
+.starlight-aside--danger {
+	--sl-color-asides-text-accent: var(--hl-danger);
+}
+.starlight-aside__title {
+	font-size: var(--sl-text-base);
+}
+.starlight-aside__icon {
+	font-size: 1.125em;
+}
+.starlight-aside__content a {
+	color: var(--sl-color-text-accent);
+}
+.sl-markdown-content .starlight-aside code:not(:where(.not-content *)) {
+	background-color: var(--sl-color-bg-inline-code);
+}
+.sl-markdown-content .starlight-aside :is(th, td, hr, blockquote):not(:where(.not-content *)) {
+	border-color: var(--hl-border);
+}
+
+/* Code. Inline code sits on the muted surface; a block is a card (the frame
+   itself is set in astro.config.mjs). */
+.sl-markdown-content code:not(:where(.not-content *)) {
+	border-radius: var(--hl-radius-control);
+	padding: 0.0625rem 0.375rem;
+}
+
+.sl-markdown-content .expressive-code .frame {
+	--ec-codeBg: var(--hl-card);
+	--ec-frm-edBg: var(--hl-card);
+	--ec-frm-trmBg: var(--hl-card);
+	--ec-frm-edTabBarBg: var(--hl-card);
+	--ec-frm-edActTabBg: var(--hl-card);
+	--ec-frm-trmTtbBg: var(--hl-card);
+}
+
+/* Tables: 14 px, hairline rows, a quiet header. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	font-size: var(--sl-text-sm);
+	line-height: 1.5;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	border-bottom-color: var(--hl-border);
+	padding: var(--hl-space-2) var(--hl-space-4);
+}
+.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
+	padding-inline-start: 0;
+}
+.sl-markdown-content :is(th:last-child, td:last-child):not(:where(.not-content *)) {
+	padding-inline-end: 0;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+	color: var(--sl-color-gray-3);
+	font-weight: 500;
 }
 
 /* Screenshots. A hairline frame keeps a light-theme capture from bleeding into
    the page background, and figcaption carries the line that says what the
    reader is looking at. */
 .sl-markdown-content figure {
-	margin: 1.5rem 0;
+	margin: var(--hl-space-6) 0;
 }
 
 .sl-markdown-content figure img {
 	display: block;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 0.5rem;
+	border: 1px solid var(--hl-border);
+	border-radius: var(--hl-radius-card);
 }
 
 .sl-markdown-content figcaption {
-	margin-top: 0.5rem;
+	margin-top: var(--hl-space-2);
 	color: var(--sl-color-gray-3);
 	font-size: var(--sl-text-sm);
 	line-height: 1.5;
+}
+
+/* Chrome: the header, the sidebar and the page outline in the app's sizes. */
+.site-title {
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+.sidebar-content .large {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+.sidebar-content a {
+	border-radius: var(--hl-radius-control);
+}
+starlight-toc h2 {
+	font-size: var(--sl-text-sm);
+}
+/* An outline entry is a 24 px target at least, also in 12 px type. */
+starlight-toc nav a {
+	padding-block: 0.25rem;
+	line-height: 1.5;
+}
+site-search button[data-open-modal] {
+	border-radius: var(--hl-radius-control);
+}
+.pagination-links a {
+	padding: var(--hl-space-4);
+}
+.pagination-links .link-title {
+	font-size: var(--sl-text-base);
+	font-weight: 600;
+}
+.pagination-links a:hover {
+	border-color: var(--sl-color-gray-3);
 }
 
 /* Visit-counting panel (public/analytics.js, src/components/Footer.astro). */
@@ -58,12 +353,12 @@
 	bottom: max(1rem, env(safe-area-inset-bottom));
 	max-width: 46rem;
 	margin: 0 auto;
-	padding: 1rem 1.25rem;
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: 1rem;
+	padding: 1rem 1.5rem;
+	border: 1px solid var(--hl-border);
+	border-radius: var(--hl-radius-card);
 	background: var(--sl-color-bg-nav);
 	color: var(--sl-color-text);
-	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 	font-size: var(--sl-text-sm);
 	line-height: 1.5;
 }
@@ -77,7 +372,7 @@
 	color: var(--sl-color-white);
 }
 .hl-consent p {
-	margin: 0.4rem 0 0;
+	margin: 0.5rem 0 0;
 }
 .hl-consent a {
 	color: var(--sl-color-text-accent);
@@ -103,9 +398,9 @@
 }
 .hl-consent__button {
 	min-height: 2.75rem;
-	padding: 0 1.25rem;
+	padding: 0 1rem;
 	border: 1px solid var(--sl-color-accent);
-	border-radius: 999px;
+	border-radius: var(--hl-radius-control);
 	background: transparent;
 	color: var(--sl-color-white);
 	font: inherit;
@@ -123,7 +418,7 @@
 	padding: 0;
 	border: 0;
 	background: none;
-	color: var(--sl-color-gray-3);
+	color: var(--sl-color-gray-2);
 	font: inherit;
 	text-decoration: underline;
 	text-underline-offset: 2px;

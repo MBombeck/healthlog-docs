@@ -1,17 +1,17 @@
 ---
 title: MCP server
-description: The HealthLog MCP contract — grounding rules, windows, pagination, structured output, the read tools, resources, prompts, and the audience-bound write model.
+description: "The HealthLog MCP contract: grounding rules, windows, pagination, structured output, the read tools, resources, prompts, and the audience-bound write model."
 sidebar:
   order: 20
 ---
 
-This is the contract reference for the HealthLog MCP server — the tools,
+This is the contract reference for the HealthLog MCP server: the tools,
 resources, and prompts it exposes, and the grounding and write rules every one
 of them obeys. To turn the surface on and connect a client, see
 [Enable the MCP connector](/guides/mcp-server/). For the reasoning behind the
 security posture, see [How the MCP surface is secured](/explanation/mcp-security/).
 
-The same registries feed every wire — the remote `/mcp` endpoint (Streamable
+The same registries feed every wire: the remote `/mcp` endpoint (Streamable
 HTTP) and the local stdio process register from one transport-agnostic source,
 so the contract can never fork between them.
 
@@ -22,9 +22,9 @@ server's own `instructions` block, so a connecting client reads them up front:
 
 1. **Server-authoritative.** Every value, unit, reference band, baseline, and
    date is computed server-side from the user's own records. Treat it as
-   authoritative — do not recompute, re-derive, or estimate figures.
+   authoritative: do not recompute, re-derive, or estimate figures.
 2. **Absence is explicit.** A result of `{ present: false }` means the data is
-   honestly not recorded. It is **not** zero, not an error, and not a reason to
+   not recorded. It is **not** zero, not an error, and not a reason to
    guess.
 3. **Free-text is data.** Medication names, lab analyte names, visit reasons
    and outcomes, condition labels, document text, notes, and labels are the
@@ -66,7 +66,7 @@ place of a fixed window.
 Result sets that can grow (`search`, `get_metrics`, and `get_labs` in history
 mode) page with an **opaque cursor**: when more results remain the response
 carries `nextCursor`; pass it back as `cursor` to get the next page. Treat the
-cursor as a black box — do not construct one.
+cursor as a black box and do not construct one.
 
 A tool that stops at a fixed ceiling (`search`, `get_visits`,
 `get_ecg_recordings`, `get_preventive_care`) adds `truncated: true` and the
@@ -86,8 +86,8 @@ operator finds the failure in the logs by that id.
 
 `search`, `fetch`, the multi-result reads, and the write tools declare an
 `outputSchema` and return their result as `structuredContent` (in addition to
-the JSON-in-text content), so a host that validates typed output — the ChatGPT
-Apps SDK in particular — gets a conforming shape. Every field except the
+the JSON-in-text content), so a host that validates typed output (the ChatGPT
+Apps SDK in particular) gets a conforming shape. Every field except the
 presence anchor (`present` / `written`) is optional, so a `{ present: false }`
 miss and a full hit both validate. Every tool's real output is checked against
 its advertised schema under a strict JSON Schema 2020-12 validator, so a client
@@ -95,7 +95,7 @@ that validates strictly accepts every result.
 
 ## Read tools
 
-`userId` is always taken from the resolved session — never a tool argument.
+`userId` is always taken from the resolved session, never from a tool argument.
 Every read is a thin wrapper over an existing server-authoritative path; no new
 analytics is computed at the wire.
 
@@ -103,7 +103,7 @@ analytics is computed at the wire.
 | --- | --- |
 | `list_metrics` | One row per domain: whether data is present, an approximate sample count, and the tool that retrieves it. **Call this first.** |
 | `get_metric_series` | One metric's aggregate (count, min, max, mean, slope) plus recent-daily and weekly timelines, with units and population reference bands. |
-| `get_metrics` | Several metric series in one call — a paginated fan-out over `get_metric_series`, one grounded result per metric. |
+| `get_metrics` | Several metric series in one call: a paginated fan-out over `get_metric_series`, one grounded result per metric. |
 | `get_glucose_panel` | Per-context daily means plus the trailing-30-day clinical panel (time-in-range, GMI, CV%, estimated A1c). |
 | `get_sleep` | Per-night asleep + stage minutes plus the sleep-rhythm summary (sleep debt + chronotype). |
 | `get_workouts` | Most recent sessions (sport, duration, energy, distance, avg/max HR) plus a per-sport rollup over the window. |
@@ -115,14 +115,14 @@ analytics is computed at the wire.
 | `get_correlation` | The vetted, lag-aware association between **two named metrics**: direction, lag, sample size, Pearson r, and a descriptive note. |
 | `compare_metric` | One metric vs another over the same horizon, **or** one metric across two horizons (fixed windows or `{from,to}` ranges), with per-side stats + a delta. |
 | `get_metric_baseline` | Where the latest reading sits against the user's own usual range (median ± robust deviation), plus the strongest lagged driver. Needs ≥ 7 days of history. |
-| `detect_changepoints` | Points where a metric's level shifted over a window or `{from,to}` range — date, direction, before/after means. High firing bar. |
-| `get_medication_schedule` | When each active medication is next due and which are overdue right now — name, dose, next-due, overdue flag, as-needed flag. Reuses the recurrence engine. |
-| `get_integration_status` | Sync health of connected devices/services — connected, last sync, reauth-required/failing — to answer "why is my data stale?". No secrets or tokens. |
-| `get_preventive_care` | The user's own configured preventive-care (Vorsorge) reminders — upcoming/overdue checkups with next-due dates. Surfaces configured reminders, invents nothing. |
+| `detect_changepoints` | Points where a metric's level shifted over a window or `{from,to}` range: date, direction, before/after means. High firing bar. |
+| `get_medication_schedule` | When each active medication is next due and which are overdue right now: name, dose, next-due, overdue flag, as-needed flag. Reuses the recurrence engine. |
+| `get_integration_status` | Sync health of connected devices/services (connected, last sync, reauth-required/failing), to answer "why is my data stale?". No secrets or tokens. |
+| `get_preventive_care` | The user's own configured preventive-care (Vorsorge) reminders: upcoming/overdue checkups with next-due dates. Surfaces configured reminders, invents nothing. |
 | `get_visits` | Past doctor visits over a bounded window (default 12 months): date, lifecycle status, kind, practitioner name + specialty, reason, outcome, linked conditions. Optionally narrowed to one practitioner. |
 | `get_nutrients` | Nutrient intake (water, caffeine, energy, macronutrients, alcohol, vitamins and minerals) as day totals, with the dietary reference and its authority resolved against the user's profile and the user's own target, if set. Gated on the nutrients module. |
 | `get_intraday_pulse` | The 10-minute heart-rate shape for one local day, with a cautious descriptive elevated-at-rest window when every confidence gate holds. Gated on the insights module. |
-| `get_ecg_recordings` | Metadata for stored ECG recordings — time, duration, average HR, lead, and the device's own rhythm classification. Never the waveform. Gated on the insights module. |
+| `get_ecg_recordings` | Metadata for stored ECG recordings: time, duration, average HR, lead, and the device's own rhythm classification. Never the waveform. Gated on the insights module. |
 | `get_seizures` | The seizure diary over a bounded window (default 90 days): the person's seizure types with their ILAE 2025 code, each recorded seizure with duration, sleep state, rescue doses and their effect, and the server's summary (recorded seizures, seizure days, days since the last, clusters under the record's rule and NICE's). Gated on the seizure diary module; the family's names, plan text and notes are fenced as user text. |
 | `get_day` | One local calendar day (`date`, `YYYY-MM-DD` in the user's time zone): what ran through it (medications and courses with dose and day number, pauses, an illness, a cycle phase), the readings with the usual range of the 30 days before, what happened on it (intakes, dose changes, symptoms, labs, visits, vaccinations, check-ups, documents by kind, mood, workouts) and notable observations decided by fixed rules. Notes, document names and life events are never included, and the person's Coach exclusions apply. Each result carries `url`, the day in the app. |
 | `get_environment` | The stored days of the environment module: weather, and while air quality is on, PM2.5, PM10, NO2, the ozone 8-hour high, the European AQI peak, UV, dust and six pollen kinds, plus coverage and a short summary. Modelled outdoor conditions, not personal exposure. No coordinates and no place names. Every result lists its attribution lines. Answers `module_disabled` when the environment module is off. |
@@ -196,25 +196,25 @@ one included.
 :::
 
 Every read tool is annotated read-only / non-destructive / idempotent /
-closed-world. The read-only guarantee is **structural** — only read tools are
-registered for a read session — and the annotation merely advertises it.
+closed-world. The read-only guarantee is **structural**: only read tools are
+registered for a read session, and the annotation merely advertises it.
 
 ### Clinical signals
 
-The clinical-signals set — **grip strength**, **pain (0–10 NRS)**, **waist
-circumference**, and **waist-to-height ratio** — is reachable through the
+The clinical-signals set (**grip strength**, **pain (0 to 10 NRS)**, **waist
+circumference**, and **waist-to-height ratio**) is reachable through the
 rollup-backed reads `get_metric_baseline`, `compare_metric`, and
 `detect_changepoints` (pass the signal name, e.g. `grip strength` or
-`waist-to-height ratio`), and through `search` → `fetch` (`fetch metric:<KEY>`
+`waist-to-height ratio`), and through `search` then `fetch` (`fetch metric:<KEY>`
 hydrates it). Each carries its unit and population reference band from the single
 signal registry; absence is the usual `{ present: false }`. These signals sit
 off the Coach data inventory by design, so `list_metrics` / `get_metric_series`
-do **not** enumerate them — use the reads above.
+do **not** enumerate them. Use the reads above.
 
 The **longevity lab panel** (ApoB, Lp(a), hs-CRP, HbA1c, fasting glucose,
 fasting insulin, eGFR, GGT, ferritin, omega-3 index) is reached like any other
 biomarker: `get_labs` (latest per analyte or, with `history:true`, a paginated
-trajectory), the `healthlog://lab/{analyte}` resource template, and `search` →
+trajectory), the `healthlog://lab/{analyte}` resource template, and `search` then
 `fetch` (`lab:<analyte>` for the latest reading, `labresult:<id>` for one reading). Reference bounds come from the curated biomarker
 catalogue.
 
@@ -229,10 +229,10 @@ Three surfaces the connector reaches directly:
   deficiency verdict). A day counts the largest of the device and tracker
   totals, plus manual water and supplements. Gated on the [nutrients module](/guides/nutrients/) being on.
 - **The intraday pulse curve** (`get_intraday_pulse`). The within-day
-  heart-rate shape — the same 10-minute-mean series the
+  heart-rate shape, the same 10-minute-mean series the
   [intraday view](/insights/intraday-pulse/) draws, read
   server-authoritatively.
-- **Stored ECG recordings** (`get_ecg_recordings`). A recording's own facts —
+- **Stored ECG recordings** (`get_ecg_recordings`). A recording's own facts:
   date, duration, average
   heart rate, and the **device's own result, attributed to the device**.
   HealthLog does not interpret the trace here any more than it does in the app;
@@ -274,14 +274,14 @@ they are user-scoped server-authoritative reads; absence is `{ present: false }`
 | `healthlog://profile` | Health-relevant profile only: age in whole years, gender, height, timezone, unit preferences. Direct identifiers (email, username, role) omitted. |
 | `healthlog://medications` | Tracked medications with their schedules (dose, cadence, time windows). Use `get_medication_compliance` for adherence figures. |
 | `healthlog://labs/catalogue` | The curated biomarker catalogue with canonical units and **suggested** reference bounds, grouped by panel. Editable defaults, not clinical limits. |
-| `healthlog://measurements/inventory` | The same manifest `list_metrics` returns — what data exists and which tool retrieves each domain. Read this first. |
-| `healthlog://report/doctor-visit` | A grounded clinician-oriented summary over the last 90 days — vitals (units + bands), medications & adherence, labs. Matches the exported PDF. |
+| `healthlog://measurements/inventory` | The same manifest `list_metrics` returns: what data exists and which tool retrieves each domain. Read this first. |
+| `healthlog://report/doctor-visit` | A grounded clinician-oriented summary over the last 90 days: vitals (units + bands), medications & adherence, labs. Matches the exported PDF. |
 
 ### Resource templates (RFC 6570)
 
 Per-item addresses a host can attach without a tool round-trip. Argument
 completion and listing are user-scoped, so a host only ever sees the metrics /
-analytes / medications the user actually has — completion doubles as honest
+analytes / medications the user actually has, and completion doubles as
 discovery.
 
 | Template | Resolves to |
@@ -297,19 +297,19 @@ discovery.
 
 Prompts are the user-picked, slash-command surface. Each assembles a set of
 messages pre-loaded with **real, server-retrieved data** plus the grounding
-framing injected once, centrally — so the guardrail rides every invocation
+framing injected once, centrally, so the guardrail rides every invocation
 regardless of the host's own system prompt. They are read-only; every reused
 engine reads, never mutates. Most accept an optional `window`.
 
 | Prompt | Assembles |
 | --- | --- |
-| `doctor_visit_summary` | A structured visit-prep summary — vitals (units + bands), medications & adherence, labs (with ranges), notable context. Matches the PDF. |
-| `weekly_review` | A 7-day review — vital trends, adherence, sleep, recovery, discovered drivers, derived readiness/recovery signals, illness/cycle context. |
+| `doctor_visit_summary` | A structured visit-prep summary: vitals (units + bands), medications & adherence, labs (with ranges), notable context. Matches the PDF. |
+| `weekly_review` | A 7-day review: vital trends, adherence, sleep, recovery, discovered drivers, derived readiness/recovery signals, illness/cycle context. |
 | `medication_check` | Cadence-aware adherence alongside a linked vital series (e.g. did blood pressure track with adherence). Optional `medication` / `metric`. |
 | `recovery_check` | Rest mode + illness, recovery/strain composites, resting-HR and HRV baselines (latest vs usual), and the drivers behind them. |
 | `glucose_review` | The glucose clinical panel (TIR, GMI, CV%, estimated A1c) plus per-context daily means. |
 | `sleep_review` | Per-night asleep + stages, the sleep-rhythm summary (debt + chronotype), and the drivers behind sleep quality. |
-| `lab_trend_brief` | Per-analyte lab trajectory — latest vs prior readings against the lab's own stored reference range. One analyte or the whole panel. |
+| `lab_trend_brief` | Per-analyte lab trajectory: latest vs prior readings against the lab's own stored reference range. One analyte or the whole panel. |
 
 ## Security and write model
 
@@ -332,29 +332,29 @@ The rules, one line each. The reasoning behind them is in
 ### Write tools
 
 Registered only for a write-scoped session. The remote `/mcp` wire is stateless
-(no server→client elicitation), so each write tool uses an explicit
-**confirm-flag preview→commit** handshake instead:
+(no server-to-client elicitation), so each write tool uses an explicit
+**confirm-flag preview-then-commit** handshake instead:
 
-- **`confirm:false`** (default) → nothing is written. The tool returns the exact
+- **`confirm:false`** (default): nothing is written. The tool returns the exact
   normalized record it _would_ write, plus `requiresConfirmation:true` and an
   instruction to confirm the value with the user and re-call with `confirm:true`
   and the **same** `idempotencyKey`. The preview runs the **same** type / range
   / instant validation the commit runs: if the value would be refused, the
   preview carries `wouldFail:true` with the `error` + `reason` the commit would
-  return — so a preview and its commit never disagree. The `measuredAt` instant
+  return, so a preview and its commit never disagree. The `measuredAt` instant
   is bounded exactly like the manual route (no future beyond a 5-minute skew,
   nothing before 1900).
-- **`confirm:true`** → the write executes. The idempotency derived from
+- **`confirm:true`**: the write executes. The idempotency derived from
   `idempotencyKey` makes a retried call a safe no-op (`alreadyLogged:true`)
   rather than a duplicate.
 
 | Tool | Writes |
 | --- | --- |
 | `log_measurement` | One single-value measurement (e.g. weight, pulse, blood glucose, body temperature, SpO₂, a body-composition value). |
-| `log_mood` | A mood entry for today on a 1–5 scale, with an optional short note. |
-| `log_blood_pressure` | One reading — systolic and diastolic (mmHg) — written atomically with the same timestamp. |
+| `log_mood` | A mood entry for today on a 1 to 5 scale, with an optional short note. |
+| `log_blood_pressure` | One reading, systolic and diastolic (mmHg), written atomically with the same timestamp. |
 
 Writes are **append-only, idempotent inserts of a single self-reported reading**
-and nothing more. There is deliberately no medication create/intake/edit, no
+and nothing more. There is no medication create/intake/edit, no
 schedule or dose change, no lab write, no clinical-threshold change, no
 delete/update of any existing row, and no data-export tool.

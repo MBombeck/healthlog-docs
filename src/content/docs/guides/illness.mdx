@@ -9,7 +9,7 @@ You are coming down with something, or managing a condition that flares, and
 want a record of it next to your vitals. The illness module keeps episodes
 with per-day logs, freezes streaks while you are unwell, and afterwards
 shows a retrospective of how your body tracked against how you felt. It is
-on by default and can be switched off under Settings, Modules; with the
+on by default and can be switched off under Settings > Modules; with the
 module off, every illness route refuses, including for the native app.
 
 The retrospective looks backwards only. It never predicts, and a red flag
@@ -19,20 +19,27 @@ only ever escalates to "consider seeking care"; it never reassures.
 
 On `/illness`, start an episode with:
 
-- **Label**, your own words ("cold", "hay fever").
+- **Name**, your own words ("cold", "hay fever").
 - **Type**: infection, allergy, injury, mental health, autoimmune, chronic,
   or other.
 - **Body site** and **Side**, optional on every type: where on the body, in
   your own words ("knee", "lower back"), and left, right, both sides or not
   stated. The site is encrypted at rest.
-- **Lifecycle**: acute (default), chronic ongoing, recurring, or flare. A
-  flare can be threaded under a parent condition.
-- **Onset**; defaults to now.
+- **Course**: Acute (default), Chronic / ongoing, Recurring, or Flare. With
+  Flare or Recurring, **Part of** links the episode to a condition you
+  already have.
+- **Started on**; defaults to today.
+- **Ended on**; leave it empty while the episode is still going.
 - **Note**, encrypted at rest.
 
-A chronic ongoing episode has no end date by design. Any other episode is
-closed with **Mark recovered**, or by setting the resolved date when editing.
-Deletion is soft with undo.
+The Course decides how the app treats the episode; the Type only describes
+it. The type "Chronic" on its own changes nothing: an episode with the type
+Chronic and the course Acute behaves like any other acute episode.
+
+An episode with the course Chronic / ongoing is meant to stay open, so its
+menu has no **Mark recovered**. Any other episode is closed with **Mark
+recovered**, and every episode can be closed by setting **Ended on** when
+editing. Deletion is soft with undo.
 
 ## Body site
 
@@ -42,7 +49,7 @@ knee is written the same way every time. The suggestions narrow as you type
 and never restrict: anything up to 200 characters is accepted.
 
 An episode with a body site shows it in its header, with the side when one is
-set ("Knee · Left"). Tapping it opens the
+set ("Knee, Left"). Tapping it opens the
 [Body sites](/guides/checkups-and-practitioners/#body-sites) tab of the
 Care page (`/care`) on that site and side, with the visits and other conditions filed
 there.
@@ -55,10 +62,10 @@ because the app does not send the field.
 
 Each episode takes one log per calendar day:
 
-- **Functional impact** on a four-step slider, from fully functional to
+- **How you function** on a four-step slider, from fully functional to
   bedbound.
-- **Fever** in degrees Celsius, optional; stored as a plain number so the
-  fever curve can be drawn.
+- **Temperature** in your temperature unit, optional; stored as a plain
+  number so the fever curve can be drawn.
 - **Symptoms** from a short catalog (runny nose, stuffy nose, sneezing, sore
   throat, cough, headache, body aches, fatigue), each with a severity from 1
   to 3.
@@ -90,20 +97,33 @@ them, and a portable backup carries their names and notes readable.
 
 ## While you are unwell
 
-An active episode puts the account into rest mode when its lifecycle is
-acute, recurring or flare. The health score keeps its value with a "you were
-unwell" note instead of dropping, achievement streaks freeze rather than
-break, cadence nudges pause, and Today counts the days since onset. Rest mode
-carries only the label, type and onset; the note is never read.
+An open episode puts the account into rest mode when its Course is Acute,
+Recurring or Flare. Rest mode ends when the last such episode is closed or
+deleted. It never changes a reading; it changes how readings are framed and
+what the app asks of you:
 
-A chronic ongoing condition on its own does not start rest mode. It has no
-end date, so it would otherwise keep the account in rest
-mode for good: the day counter would run from an onset years back, nudges
-would never resume and streaks could never break. The condition stays
-context. The Coach sees it, and a reading that moves while it is active is
+- The health score is calculated from your readings as always. Rest mode
+  neither lowers it nor holds it up; it adds a **Rest mode** note saying
+  that the score reflects a recovery window.
+- Achievement streaks freeze over the days you are ill instead of breaking.
+- The Coach's nudges to measure more often pause, and so do three of Today's
+  prompts: preventive care, the Coach check-in and the emergency card.
+  Medication reminders keep coming.
+- Today shows **Rest mode** with **Day 3**, counted from the start of the
+  earliest episode that keeps rest mode on. The day it started is Day 1.
+
+Rest mode reads an episode's name, type, course and start; the note is never
+read.
+
+An episode with the course Chronic / ongoing does not start rest mode on its
+own. It is meant to stay open, so it would otherwise keep the account in
+rest mode for good: the day counter would run from a start years back,
+nudges would never resume and streaks could never break. The condition stays
+context. The Coach sees it, and a reading that moves while it is open is
 still framed as possibly explained by it. When a chronic condition gets
-worse, log a flare under it; the flare starts rest mode, and the day count
-runs from the flare's onset.
+worse, log an episode with the course Flare and pick the condition under
+**Part of**; the flare starts rest mode, and the day count runs from the
+flare's start.
 
 Sustained low blood oxygen or sustained fever raise a red flag notification.
 The thresholds are the app's fixed clinical floors and are not configurable.
@@ -133,10 +153,10 @@ The same read is available to the Coach and through the MCP
 
 ## Settings and where it goes
 
-Settings, Arrangement, Illness journal holds the card-or-list view and the manual
+Settings > Arrangement > Illness holds the card-or-list view and the manual
 order; both are stored in the browser. Episodes are a leaf of the standard
 doctor-report template: the PDF lists those that overlap the report period in
-the **Conditions & illnesses** table. When at least one of them has a body
+the **Illness episodes** table. When at least one of them has a body
 site, the table gains a **Body site** column after the condition; a report
 without any keeps its old layout. The clinician share page shows the site in
 the same section. Episodes are exported to FHIR as a Condition with a bounding

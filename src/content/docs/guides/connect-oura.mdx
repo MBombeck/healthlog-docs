@@ -43,7 +43,7 @@ Oura enforces these per data type: a grant without one of them is refused on exa
 
 ### Existing connections: reconnect once
 
-A connection made before HealthLog asked for a scope holds a grant without it. HealthLog notices when Oura refuses only those data types, keeps syncing everything else and does not count it as a broken connection. The Oura card in **Settings > Integrations** then shows a short hint naming what is missing (for example resilience, workouts or heart rate) with a **Reconnect Oura** button. Reconnect once and approve the new permissions; the hint goes away with the new grant.
+A connection made before HealthLog asked for a scope holds a grant without it. HealthLog notices when Oura refuses only those data types, keeps syncing everything else and does not count it as a broken connection. The Oura card in **Settings > Integrations** then shows a short hint naming what is missing (for example resilience, workouts or heart rate) with a **Reconnect** button. Reconnect once and approve the new permissions; the hint goes away with the new grant.
 
 If authorization fails after you approve, or Oura's consent screen does not offer the new permissions, open your application in Oura's developer portal and check that every scope above is enabled for it, then connect again.
 
@@ -61,7 +61,7 @@ OURA_CLIENT_SECRET="your-client-secret"
 OURA_REDIRECT_URI="https://your-instance.example.com/api/oura/callback"
 ```
 
-`OURA_REDIRECT_URI` is optional — when unset it is derived from `NEXT_PUBLIC_APP_URL` as `<app-url>/api/oura/callback`. Restart the `app` container after saving. A per-user credential override is also available from the Settings UI.
+`OURA_REDIRECT_URI` is optional. When unset it is derived from `NEXT_PUBLIC_APP_URL` as `<app-url>/api/oura/callback`. Restart the `app` container after saving. A per-user credential override is also available from the Settings UI.
 
 ## 3. Connect from Settings
 
@@ -83,7 +83,7 @@ Oura's daily readiness is read as a recovery source. The resolver ranks recovery
 
 ### Sleep stages do not appear
 
-The hypnogram comes from the `sleep` detail collection. A night that only produced a `daily_sleep` summary has no per-stage timeline — the breakdown shows once the detail record syncs.
+The hypnogram comes from the `sleep` detail collection. A night that only produced a `daily_sleep` summary has no per-stage timeline. The breakdown shows once the detail record syncs.
 
 ### Connecting fails right after you approve access
 

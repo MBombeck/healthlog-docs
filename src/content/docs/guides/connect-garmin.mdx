@@ -42,8 +42,8 @@ Garmin keys expire and cannot be extended. Garmin does not report when a key end
 | --- | --- |
 | Steps, step distance, floors, active calories | Steps, walking and running distance, flights climbed, active energy |
 | Resting heart rate | Resting heart rate |
-| All-day average stress | Stress level (Garmin's own, 0–100) |
-| Body Battery, the day's high | Body Battery (0–100) |
+| All-day average stress | Stress level (Garmin's own, 0 to 100) |
+| Body Battery, the day's high | Body Battery (0 to 100) |
 | Sleep stages and sleep score | Sleep (light, deep, REM, awake) and sleep score |
 | Overnight SpO₂ and breathing rate | Oxygen saturation, respiratory rate |
 | Overnight HRV | HRV (RMSSD) |
@@ -56,6 +56,7 @@ A few details:
 
 - Garmin's HRV is RMSSD. It is kept apart from the SDNN value Apple Health reports, because the two measures are not interchangeable.
 - Stress and Body Battery are Garmin's own scores and get metrics of their own. They are never mixed into HealthLog's computed stress score.
+- Heart rate, stress and Body Battery arrive as one figure per day. The Personal API also serves heart rate and Body Battery through the day; HealthLog does not read those. It has no stress curve, no timeline of sleep stages and no hourly steps.
 - Days you did not wear the watch import nothing rather than zeros.
 - Period days are added only on days you have not logged yourself. Your own entries are never changed, and cycles Garmin only predicts are not imported.
 - Weigh-ins are read back to the start of your Garmin Connect account, including from before your first watch, so a scale-only account gets its whole history.

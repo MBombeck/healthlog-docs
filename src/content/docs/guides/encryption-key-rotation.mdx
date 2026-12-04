@@ -7,29 +7,16 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-HealthLog encrypts sensitive at-rest data — provider tokens, AI keys,
-notification configs, web-push secrets, VAPID keys — with AES-256-GCM under a
-per-deployment key. A versioned key format lets you rotate the key **without
-downtime** and without re-encrypting every row by hand. For the design rationale,
-see [Encryption at rest](/explanation/encryption-at-rest/).
-
-## The versioned format
-
-| Layout | Marker | Where |
-| --- | --- | --- |
-| Versioned (new) | `<keyId>.<base64(iv ‖ tag ‖ ciphertext)>` | All new writes |
-| Legacy (≤ v1.3.x) | `<base64(iv ‖ tag ‖ ciphertext)>` | Existing rows until rotated |
-
-`<keyId>` matches `[A-Za-z0-9_-]{1,32}` and indexes into the `ENCRYPTION_KEYS`
-JSON map. Decryption tries the versioned format first; a value with no `.` is
-treated as legacy and decrypted under `v1` (the synthetic id for the existing
-`ENCRYPTION_KEY`).
+This page shows how to replace the AES-256-GCM key that protects data at rest
+(provider tokens, AI keys, notification configs, web-push secrets, VAPID keys)
+without downtime and without re-encrypting rows by hand. The design is explained
+in [Encryption at rest](/explanation/encryption-at-rest/).
 
 :::caution[Keep the old key until rotation completes]
 Legacy ciphertexts have no key id, so the only way to identify them is "no `.`
 in the value". If you remove the `v1` entry from `ENCRYPTION_KEYS` before every
 legacy row has rotated, those rows can no longer be decrypted. The decrypt path
-refuses to silently fall back to the active key and throws a clear error instead.
+does not fall back to the active key. It throws an error.
 :::
 
 ## Rotate from a single key to a new one
@@ -42,7 +29,7 @@ refuses to silently fall back to the active key and throws a clear error instead
    openssl rand -hex 32
    ```
 
-2. **Update the environment.** Keep the existing `ENCRYPTION_KEY` in place — it
+2. **Update the environment.** Keep the existing `ENCRYPTION_KEY` in place. It
    still decrypts legacy rows during the transition:
 
    ```env
@@ -58,7 +45,7 @@ refuses to silently fall back to the active key and throws a clear error instead
    Encryption** and press **Rotate now**. The button needs an admin account
    with a second factor, confirmed within the last five minutes. It queues one
    background run on the app's own worker, so it works on the published image
-   with nothing else installed, and the same page shows the per-column counts
+   with nothing else installed. The same page shows the per-column counts
    and the last run's result.
 
    Without a second factor on any admin account, run the rotation script from a
@@ -78,25 +65,30 @@ refuses to silently fall back to the active key and throws a clear error instead
    `v2.`. They rotate every encrypted column across the schema, from the
    connection credentials and notification channels through Coach content,
    mood entries, lab results, documents and the search index, so a new
-   release's encrypted columns ride along. The script's summary reports
-   `scanned` / `rotated` / `errors` per table and field; treat `errors > 0` as a
-   hard failure and re-run after fixing the cause.
+   release's encrypted columns are included.
+
+   The script's summary reports `scanned` / `rotated` / `errors` per table and
+   field. Treat `errors > 0` as a hard failure and re-run after fixing the
+   cause.
 
 4. **Drop the old key (optional, recommended)** once **Admin > Encryption**
    reports zero rows outside the active key (or a full script run reports
    `rotated=0`, `errors=0` and every column walked) **and no backup you may
-   still restore needs it**. Rotation re-encrypts every row, and every stored
-   backup's outer layer, but not the content inside a backup: a restore writes
-   that content back as it was stored, so a copy taken before the rotation
-   still needs the old key. The same goes for every copy in the off-host bucket
-   and every backup file you downloaded. **Admin > Encryption >
-   Keys the backups still need** lists, per key id, the stored copies that need
-   it with the oldest date, and when the last off-host copy that needs it
-   expires under your bucket's lifecycle rule. The weekly copy replaces itself
-   within a week; delete old uploaded copies you no longer want, and wait out
-   the off-host retention. Older copies that did not record their keys are
-   listed as such; treat them as needing every key that existed when they were
-   written. The coverage badge only says the old key is safe to
+   still restore needs it**.
+
+   Rotation re-encrypts every row, and every stored backup's outer layer, but
+   not the content inside a backup. A restore writes that content back as it
+   was stored, so a copy taken before the rotation still needs the old key. The
+   same goes for every copy in the off-host bucket and every backup file you
+   downloaded.
+
+   **Admin > Encryption > Keys the backups still need** lists, per key id, the
+   stored copies that need it with the oldest date, and when the last off-host
+   copy that needs it expires under your bucket's lifecycle rule. The weekly
+   copy replaces itself within a week. Delete old uploaded copies you no longer
+   want, and wait out the off-host retention. Older copies that did not record
+   their keys are listed as such. Treat them as needing every key that existed
+   when they were written. The coverage badge only says the old key is safe to
    drop when both the rows and the backups are clear.
 
    ```env
@@ -107,20 +99,32 @@ refuses to silently fall back to the active key and throws a clear error instead
 
 </Steps>
 
-Adding a third key (v2 → v3) is the same procedure with shifted labels — keep
+Adding a third key (v2 to v3) is the same procedure with shifted labels. Keep
 `v2` in the map until the rotation reports zero `v2.`-prefixed rows and no
 backup still needs it.
+
+## The versioned format
+
+| Layout | Marker | Where |
+| --- | --- | --- |
+| Versioned (new) | `<keyId>.<base64(iv ‖ tag ‖ ciphertext)>` | All new writes |
+| Legacy (≤ v1.3.x) | `<base64(iv ‖ tag ‖ ciphertext)>` | Existing rows until rotated |
+
+`<keyId>` matches `[A-Za-z0-9_-]{1,32}` and indexes into the `ENCRYPTION_KEYS`
+JSON map. Decryption tries the versioned format first. A value with no `.` is
+treated as legacy and decrypted under `v1` (the synthetic id for the existing
+`ENCRYPTION_KEY`).
 
 ## Rollback
 
 Once the script runs, ciphertexts start with `v2.`. The pre-rotation image
-expects bare base64 and will throw on that prefix. So:
+expects bare base64 and throws on that prefix. So:
 
 - **Prefer keeping the new image.** The new code reads both formats, so most
   rollbacks need no undo.
 - If you must run old code, **restore a database backup taken before the
-  rotation**. There is no script to convert `v2.`-prefixed rows back — rotation
-  is forward-only by design.
+  rotation**. There is no script to convert `v2.`-prefixed rows back. Rotation
+  only goes forward.
 
 Run rotation in a window where you have a fresh DB snapshot and the new image has
 been smoke-tested in production for at least 24 hours.
@@ -144,10 +148,10 @@ counted as an error.
 
 ## Troubleshooting
 
-- `Encryption key id 'v1' is not configured` — the DB still has `v1.`-prefixed
+- `Encryption key id 'v1' is not configured`: the DB still has `v1.`-prefixed
   rows but `v1` was removed. Re-add it, run the script, then remove again.
-- `Found a legacy-format ciphertext but no v1 key is configured` — same cause
+- `Found a legacy-format ciphertext but no v1 key is configured`: same cause
   for legacy bare-base64 rows. Restore `ENCRYPTION_KEY` (or add a `v1` entry)
   and run the script before removing it.
-- `Refusing to rotate: argv key id ... does not match the currently active id` —
+- `Refusing to rotate: argv key id ... does not match the currently active id`:
   pass the same id you set in `ENCRYPTION_ACTIVE_KEY_ID`.

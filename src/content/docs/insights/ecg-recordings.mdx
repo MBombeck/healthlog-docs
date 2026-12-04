@@ -1,13 +1,13 @@
 ---
 title: ECG recordings
-description: How a synced single-lead ECG is shown on a familiar calibration grid — with the recording device's own result attributed to the device, and no interpretation of the trace by HealthLog.
+description: How a synced single-lead ECG is shown on a familiar calibration grid, with the recording device's own result attributed to the device, and no interpretation of the trace by HealthLog.
 sidebar:
   order: 2
 ---
 
 When a compatible watch records a single-lead electrocardiogram (ECG) and that
 recording syncs in, HealthLog stores it and shows it on the **Insights** page as
-its own surface — next to the rhythm and vitals surfaces the page already carries.
+its own surface, next to the rhythm and vitals surfaces the page already carries.
 It is a **display** of a recording your device made, not a reading HealthLog
 performs on the trace.
 
@@ -17,15 +17,15 @@ have synced.
 
 ## What the surface shows
 
-Each recording renders on the **calibration grid** cardiologists read on paper —
-the familiar 25 mm/s horizontal, 10 mm/mV vertical layout, so the trace has the
+Each recording renders on the **calibration grid** cardiologists read on paper:
+the 25 mm/s horizontal, 10 mm/mV vertical layout, so the trace has the
 right shape and proportions at a glance rather than an arbitrary auto-scaled
 line. Around the trace, each recording carries:
 
 - **Date and time** it was taken.
 - **Duration** of the recording (a single-lead strip is typically 30 seconds).
 - **Average heart rate** over the recording.
-- **The device's own result** — see below.
+- **The device's own result**, see below.
 
 Recordings list newest first, so the most recent strip is the one you open.
 
@@ -46,8 +46,8 @@ the ECG files in its `electrocardiograms` folder are read as recordings. See
 
 The classification shown with a recording is the **recording device's own
 result**, attributed to the device. HealthLog collapses the device-native
-labels into three verdicts on import — "Atrial fibrillation detected", "No
-signs of atrial fibrillation", and "Inconclusive recording" — and does not
+labels into three verdicts on import ("Atrial fibrillation detected", "No
+signs of atrial fibrillation", and "Inconclusive recording") and does not
 re-run, second-guess, or add to that classification.
 
 **HealthLog does not read or interpret the waveform.** There is no model, no
@@ -75,7 +75,7 @@ own. A fresh recording also surfaces gently in the
 ## When a result is not normal
 
 When the device's own classification is anything other than a normal one, the
-surface points you to a clinician — plainly, without alarm. A single non-normal
+surface points you to a clinician, plainly and without alarm. A single non-normal
 strip is common and often benign; a recurring pattern is worth showing to someone
 who can examine you and confirm it with a clinical ECG. HealthLog's role stops at
 showing you the recording and making it easy to share: it never tells you what
@@ -83,7 +83,7 @@ the result means for your health.
 
 For the wider context on why an irregular reading is a screening prompt rather
 than a verdict, see
-[resting heart rate — irregular-rhythm and atrial-fibrillation awareness](/knowledge/resting-heart-rate/#irregular-rhythm-and-atrial-fibrillation-awareness).
+[resting heart rate: irregular-rhythm and atrial-fibrillation awareness](/knowledge/resting-heart-rate/#irregular-rhythm-and-atrial-fibrillation-awareness).
 
 ## What the AI never sees
 
@@ -92,7 +92,7 @@ Coach or insights reason over. No provider is ever sent the trace or asked to
 interpret it. What the insight-generation snapshot may carry is a small
 device-verdict summary: how many recordings exist, the device's own verdicts,
 and the latest recording's recency and average heart rate. The prompt binds
-that block to a strict device-verdict-only rule — the model may note that a
+that block to a strict device-verdict-only rule: the model may note that a
 recording exists and attribute its result to the device, and must never
 present a verdict as its own or read the waveform.
 

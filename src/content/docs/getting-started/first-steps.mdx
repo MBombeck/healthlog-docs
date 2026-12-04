@@ -1,220 +1,159 @@
 ---
 title: First steps
-description: After your first user lands, run the short server setup, answer the setup questions, get a first result on the dashboard, tour the admin panel, and point the instance at a public hostname.
+description: The first start of a new server and of every new account, the five-step tour, where things are on a page, the admin panel, and a public hostname.
 sidebar:
   order: 3
 ---
 
+import { Image } from 'astro:assets';
 import { Steps } from '@astrojs/starlight/components';
+import firstRun from '../../../assets/screenshots/first-run.png';
+import serverSetup from '../../../assets/screenshots/server-setup.png';
+import tourStep from '../../../assets/screenshots/tour-step.png';
+import settingsIntegrations from '../../../assets/screenshots/settings-integrations.png';
 
-Once you have a running instance and a first (admin) user, these are the things
-worth doing before you invite anyone or connect a device.
+A new server asks a few questions before it is ready, and so does every new
+account. Each question has a page of its own with a step bar on top, **Finish
+later** in the corner and two buttons at the bottom. Nothing you answer is
+final: every answer is written to the place in Settings or Admin where you
+would change it later, so there is no second Save.
 
 ## Set up the server
 
-The first admin is offered a short server setup at `/onboarding/server`: on
-the welcome screen of their own setup, on its last screen, and as a notice on
-the admin start page. It can run before your own setup or after it. Nothing in
-it is forced: every step can be skipped, and every step is the same admin
-cards you find under `/admin`, put in an order, so a later change is made in
-the usual place.
+A fresh server first asks for its **setup code**. The app prints it to its log
+at every start while no account exists:
+
+```bash
+docker compose logs app | grep "\[setup\]"
+```
+
+Paste the `hlu_…` code and create the owner account. To choose the code
+yourself, set `SETUP_TOKEN` (at least 32 characters) before the first start.
+Once the first account exists, the code opens nothing.
+
+The owner then makes five decisions, in this order:
 
 <Steps>
 
-1. **Accounts.** Whether people may sign up on their own (an invite link
-   works either way), whether every account needs a second factor, and
-   whether single sign-on is configured. Single sign-on is set in the
-   environment; the step says what it finds and links to
-   [Sign-in and security](/guides/sign-in-and-security/).
+1. **A second factor.** A passkey or an authenticator app for the admin
+   account. **Later** is allowed until the date the
+   [policy](/guides/sign-in-and-security/) sets, 14 days by default.
 
-2. **Notifications.** Which channels people may use, whether email is
-   configured (and which SMTP variables are missing), whether Telegram
-   replies work, and the [push relay](/guides/push-relay/) for the App Store
-   app. The relay stays off unless you switch it on, with its terms and
-   privacy notice linked. Saying yes is all it takes; there is no sign-up.
+2. **Who may sign up.** Open registration or invites only. An
+   [invite link](/guides/invites/) works either way.
 
-3. **AI.** Off, people's own keys, this server's key, or a local model. The
-   step says what leaves the server in each case: nothing when it is off; a
-   person's question and the readings it needs go to their own provider, or
-   to the provider you set here after each person consents, or stay with a
-   model on your own network.
+3. **The push relay.** Whether the App Store app gets its notifications
+   through the [push relay](/guides/push-relay/). It stays off unless you say
+   yes, and its terms and privacy notice are linked on the page.
 
-4. **Privacy.** How sign-in locations are worked out: on this server with the
-   [GeoLite2 databases](/self-hosting/geolite2/), through an online service
-   without them, or not at all. The analytics and error reporting switches
-   sit here too.
+4. **AI.** Off, each person's own key, or one key for everyone. A key you
+   enter here is tested on the spot. See [AI providers](/guides/ai-providers/).
 
-5. **Setup check.** A read-only list: encryption keys loaded, the
-   `SESSION_COOKIE_SECURE` setting against how you reached the page, the
-   nightly database dump, and `NEXT_PUBLIC_APP_URL` against the address you
-   used. Keep a copy of your encryption keys somewhere other than the server;
-   the recovery kit on the same step walks you through it. The list stays
-   under **Admin > System status**, where the setup can be opened again.
+5. **The recovery kit.** A copy of your encryption keys somewhere other than
+   the server. Without it, a lost server means unreadable backups.
 
 </Steps>
 
-A server that already had accounts when it was updated to 1.49 counts the
-setup as done and never offers it. A demo deploy never offers it either.
+<figure>
+  <Image src={serverSetup} alt="The first of the five server decisions, 'Add a second factor': a passkey, selected, with a field for the account password to confirm it, and an authenticator app as the other choice. Below are the buttons Later and Add passkey. The step bar on top names Account, Sign-ups, Notifications, AI and Recovery kit, and Finish later sits in the corner." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The first decision. Every page of the setup is built like this one.</figcaption>
+</figure>
 
-## Answer the setup questions
+**Admin > Setup** lists the five decisions with their current values, so you
+can see at any time what was chosen and change it.
 
-The first sign-in lands on `/onboarding`. The first run is a
-short set of questions that decide what the record shows first, not a
-walkthrough: five questions, a sixth about region and units when it concerns
-you, a confirm screen, up to two optional follow-ups, one first result, and a
-done screen. It takes about two minutes, and nothing in it is final.
+A server that already had accounts when it was updated counts the setup as
+done and does not ask. A demo deploy does not ask either.
 
-The welcome screen offers **Set up** and **Skip for now**. Both sit behind the
-one-time medical disclaimer, which you acknowledge once per version. **Skip
-for now** is a real exit: the account is past the first run, the dashboard
-opens with the getting-started checklist, the record keeps the default module
-map (the ordinary modules on, MCP and nutrients off), and the questions stay
-one click away under Settings.
+## Set up your account
 
-The questions, in order:
+Every new account answers four parts. It takes about two minutes.
 
-1. **Who is this record for?** Me, someone I look after, or both. The one
-   question that cannot be skipped.
-2. **What do you want to keep an eye on?** Any number of: blood pressure,
-   weight and body, blood glucose, sleep and recovery, mood and mental
-   wellbeing, cycle, activity and workouts, lab results, illnesses and
-   symptoms.
-3. **Do you take medication on a schedule?** Yes, no, or sometimes.
-4. **Where do your readings come from today?** Any number of: typed in,
-   Apple Health on an iPhone, Withings, Oura, WHOOP, Polar, Garmin, Fitbit,
-   Strava, Nightscout, or a file you already have. Fitbit is offered through
-   [Google Health](/guides/connect-google-health/) now.
-5. **Is there a doctor's visit coming up?** Within a month, later, or no.
-6. **Region & units.** Asked when an area needs a unit or you take medication
-   on a schedule, and the account does not hold its unit preferences yet. The
-   time zone arrives filled in from the account (your day and your reminder
-   times follow it); the units are asked only for the areas that need them
-   (blood glucose in mg/dL or mmol/L; weight and height in metric or
-   imperial); and with medication, the [medicine
-   registry](/guides/medication-leaflets/) the "Find leaflet" link opens,
-   filled in from your language and time zone. An account that already holds
-   both unit preferences is never asked.
+<figure>
+  <Image src={firstRun} alt="The first page of an account's setup: a progress bar that starts at You, the question 'Who is this record for?' with the answers Me, Someone I look after and Both, the medical disclaimer with a checkbox, and a Continue button" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The first question. The bar on top shows the four parts.</figcaption>
+</figure>
 
-Every answer is saved the moment it is given, so leaving and coming back
-resumes at the same step, and every question but the first can be skipped. The
-counter at the top counts questions only.
+<Steps>
 
-### The confirm screen
+1. **About the record.** Who it is for: you, someone you look after, or both.
+   The medical disclaimer is on this page. Then what you want to keep an eye
+   on, such as blood pressure, sleep, mood, cycle or lab results; your answer
+   decides which modules are switched on. Then your name, time zone and units.
 
-One look before anything is written. It shows what the answers switch on,
-read from the same derivation the server applies, so the list you confirm is
-the list that lands; the three modules that are always on (insights,
-achievements, the document vault) beside the core readings (weight, blood
-pressure, pulse); and the units, language and timezone the account holds.
-For your own record it also asks for the baseline the clinical surfaces derive
-from: height, date of birth, sex and a display name, each refused underneath
-its own field rather than silently dropped.
+2. **Where your readings come from.** The services this server can connect are
+   offered with a **Connect** button, and the iPhone app as a QR code to the
+   App Store. If you have years of history elsewhere, connect a device or
+   [import a file](/guides/import-apple-health/) and do not type it in by hand.
 
-What the answers switch on:
+3. **How reminders reach you.** The [delivery channels](/guides/reminder-channels/)
+   this server offers. The browser asks for permission only when you pick
+   browser notifications.
 
-| Answer | Switches on |
-| --- | --- |
-| Blood pressure, weight and body | Nothing beyond the core readings; the narrative layer (insights) is always on |
-| Blood glucose | Glucose |
-| Sleep and recovery | Sleep, recovery |
-| Mood and mental wellbeing | Mood, mental-health check-ins |
-| Cycle | Cycle tracking |
-| Activity and workouts | Workouts |
-| Lab results, illnesses and symptoms | Labs, illness |
-| Medication: yes or sometimes | Medications |
-| A visit within a month or later | Doctor report |
-| Someone I look after, or both | Vaccinations |
+4. **The Coach.** A plain yes or no, with a line that says where your readings
+   would go. It is asked only when the server offers AI.
 
-Everything else gets an explicit off and stays one click away under
-**Settings > Modules**. A skipped question counts as its conservative answer
-(no medication, no visit). The map is derived once: a module you switched on
-by hand, or one whose section already holds rows, is never turned off by a
-choice here, and the dashboard order is seeded from the answers only while
-you have not arranged one yourself.
+</Steps>
 
-Answering **someone I look after** changes what the confirm screen asks for.
-Instead of your baseline it shows the managed-profile form, and the profile is
-created right there, with your second factor; the module map from the answers
-is applied to that new record, and your own is left alone. **Finish without
-the profile** is allowed: nothing is derived onto your record either, and a
-profile you create later under **Settings > Shared access** starts from the
-defaults. See [Records with no login of their own](/guides/managed-profiles/).
+**Finish later** is a real exit. You land on the dashboard, your place is kept
+on every device, and you are not sent back.
 
-### The follow-ups
+Answering **someone I look after** creates that person's record during setup,
+and the modules you chose are applied to it and not to your own. See
+[Records with no login of their own](/guides/managed-profiles/).
 
-Two optional screens after the confirm screen, each shown only to people it
-concerns, each with **Skip**:
+### What is still open
 
-- **Reminders**, for a medication schedule or mood or cycle tracking: the
-  [delivery channels](/guides/reminder-channels/) this server offers
-  (Telegram, ntfy, Web Push, email when it is configured), the same cards as
-  in Settings. Nothing asks the browser for permission until you tap a card's
-  own button. The iPhone app brings its own reminders, so you can skip this
-  there. The "Remind me later" length stays in **Settings > Notifications**.
-- **Coach**, only when the server offers AI: a plain yes or no, with what
-  would be sent where (the services this server's key reaches, your own key,
-  or your own model) and that nothing is sent before you ask. **Yes** gives
-  the consent the server's key needs, **No** switches the Coach off, and
-  **Skip** changes nothing. Entering a key of your own happens under
-  **Settings > AI**.
+After setup the dashboard shows one **Finish setting up** card with what is
+left: a first medication, a second factor with its date, your medical history,
+a second way for reminders, the Coach. A row disappears once the thing is
+done, and a row for a module you switched off is not shown. **Hide this card**
+hides it on every device.
 
-A setup finished before these screens existed is not reopened by them.
+**Settings > Account > Setup** lists the same rows whether or not the card is
+hidden. **Set up again** on that page asks the questions once more with your
+old answers filled in. It never switches off a module you turned on by hand.
 
-### The first result
+## The tour
 
-After confirming, the flow ends on one task, chosen by a fixed priority:
+After setup, a short tour points at five things, one sentence each:
 
-- **Connect a source** the browser can finish on its own (Withings, Oura,
-  WHOOP, Polar, Fitbit through Google Health, Strava, Nightscout), if you
-  named one. Apple Health needs the phone and a file is an import, so
-  neither is offered here.
-- Otherwise **add the first medication** with a reminder, if you said yes to
-  a schedule.
-- Otherwise **log one reading** for the first area you picked. Blood pressure,
-  weight, glucose, sleep and steps open the measurement form inline; mood,
-  cycle, labs and illness have their own page, and the screen waits for you to
-  come back and mark the entry done.
+1. the dashboard,
+2. the **Add** button,
+3. **Insights**,
+4. the doctor report,
+5. where modules are switched on.
 
-The task can be skipped. Whatever the priority passed over goes to the
-checklist. If you have years of history elsewhere, do not type it in by hand;
-use a device sync or an [Apple Health import](/guides/import-apple-health/)
-instead. For **someone I look after** there is no first-result screen: the
-flow ends at the confirm screen, and the done screen opens the new record so
-the first entry lands in the right place.
+You can leave it at any step. If you do, it picks up where you stopped.
 
-### The done screen
+<figure>
+  <Image src={tourStep} alt="The dashboard dimmed, with the row of tiles highlighted and a small card over it: 'Step 1 of 5', 'Your dashboard', one sentence, a Skip tour link and a Next button" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The first of the five steps.</figcaption>
+</figure>
 
-The dashboard is one click away, already ordered, with the checklist open.
-The short tour is offered, not launched. A guardian is offered the record of
-the person they look after (or, after **both**, the button that creates it),
-and the AI panel shows a labelled sample briefing with the three ways to turn
-insights on; setup works without any of them.
+## Finding things on a page
 
-The checklist has six rows for every record (profile, first reading, first
-medication, a data source, a notification channel, insights), a **prepare the
-visit** row when you said a visit is within a month, and a **create the
-profile** row after **someone I look after** or **both**. Once the answers are
-confirmed the rows are ordered from them; nothing is removed. With a
-medication schedule the notification row comes right after the medication
-row.
+Pages are built the same way throughout, so what you learn on one holds on the
+next.
 
-Below the rows, a collapsed **More you can set up** group offers the optional
-extras: the [emergency card](/guides/emergency-card/), the [care calendar
-subscription](/guides/care-calendar-feed/), sharing, imports (Gadgetbridge,
-Health Connect, FHIR), a [regular doctor
-report](/guides/scheduled-doctor-report/) and the
-[iPhone app](/getting-started/connect-ios-app/). None of them counts towards
-the checklist's progress, each can be hidden, and nothing is read until you
-open the group. Inside a profile you look after, only the emergency card, the
-care calendar and the doctor report are offered.
+The page header has the title, a wrench and the page's main action, such as
+**Add** or **Upload**. Nothing else sits up there. Behind the wrench is what
+you need now and then: how the page is arranged, and tools that belong to it.
+On Documents that is the scheduled doctor report and the display settings, on
+Vaccinations the health calendar.
 
-### Coming back to it
+Notifications have one place, **Settings > Notifications**, and the account
+menu leads there too. Which kind of notification goes to which channel is the
+last group on that page.
 
-Under **Settings > Account > Setup**, **Set up again** asks the questions once
-more with your old answers prefilled. It resets the steps and the first result
-and keeps the module map: a re-run never switches off a module you turned on
-by hand. **Show the checklist again** brings back rows this browser hid; the
-dismissals live in the browser, not in the account.
+**Settings > Integrations** is two lists, your data sources and your delivery
+channels, showing only what is set up. Each row says **Active**, **Error** or
+**Off** and opens to the details. **Add** at the top offers the rest.
+
+<figure>
+  <Image src={settingsIntegrations} alt="Settings > Integrations: a 'Data sources' list with Apple Health and HealthLog Sync, each with the time of its last delivery and an Active chip, a 'Delivery channels' list with ntfy, also Active, and an Add button at the top" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>Integrations as two lists. This account has two sources and one delivery channel.</figcaption>
+</figure>
 
 ## Tour the admin panel
 
@@ -244,7 +183,7 @@ sections sit in six groups:
     briefing, status notes and reading documents; each one stops the AI work it
     covers), an optional shared AI key or ChatGPT connection for every user, AI
     provider health, and the feedback quality tables for the Coach and AI
-    Insights. See [Admin overview](/guides/admin-overview/#coach).
+    Insights. See [Coach and AI](/admin/coach/).
 - **Connectivity**
   - **Monitoring**: Umami analytics and GlitchTip error reporting.
   - **API tokens**: every issued token across accounts.
@@ -266,8 +205,8 @@ browser-session boundary, not a token scope.
 
 ## Point the instance at a public hostname
 
-Local-only is fine for a single-user trial. For anything more — and to unlock
-OAuth callbacks, webhook deliveries, and Web Push — set the public URL pair
+Local-only is fine for a single-user trial. For anything more, and to unlock
+OAuth callbacks, webhook deliveries, and Web Push, set the public URL pair
 before restarting:
 
 ```env
@@ -278,8 +217,8 @@ APP_URL="https://your-instance.example.com"
 Both must match. The server reads `NEXT_PUBLIC_APP_URL` at runtime for OAuth
 redirects and the other absolute URLs it emits; `APP_URL` is the mirror used by
 background jobs that have no request context. Restart the app container after
-editing — the pre-built image picks both values up at startup, no rebuild
-needed.
+editing. The pre-built image picks both values up at startup, so no rebuild
+is needed.
 
 ```bash
 docker compose up -d

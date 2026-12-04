@@ -1,6 +1,6 @@
 ---
 title: Why source priority works the way it does
-description: The reasoning behind HealthLog's two-ladder source-priority model — data fusion, why cumulative and point metrics differ, and why losing rows are never deleted.
+description: "The reasoning behind HealthLog's two-ladder source-priority model: data fusion, why cumulative and point metrics differ, and why losing rows are never deleted."
 sidebar:
   order: 3
 ---
@@ -8,8 +8,8 @@ sidebar:
 import sourcePriority from "../../../assets/diagrams/04-source-priority.svg";
 
 When several devices report the same metric, HealthLog does not average them and
-does not silently pick the newest. It applies a per-metric **source priority** —
-a deliberate ranking of which sensor to trust for which metric. This page covers
+does not silently pick the newest. It applies a per-metric **source priority**,
+a ranking of which sensor to trust for which metric. This page covers
 the why; for the how-to, see [Set source priority](/guides/source-priority/).
 
 ## It is a data-fusion problem
@@ -29,7 +29,7 @@ reliable reading" means something different for each.
 
 <img src={sourcePriority.src} alt="Three sources (an Apple Watch via HealthKit, a Withings scale and cuff, a manual entry) submit readings for the same day. The resolver keeps one canonical row per metric: the step count from Apple Health, the weight and blood pressure from Withings. The losing rows stay in the measurements list but drop out of aggregation." />
 
-### Point measurements — pick the best single sensor
+### Point measurements: pick the best single sensor
 
 Weight, blood pressure, pulse, body fat, SpO₂, VO₂ max: these are spot readings.
 The right answer is the most accurate instrument. A dedicated scale outranks a
@@ -38,10 +38,10 @@ wrist estimate; a cuff leads blood pressure. The default orders are listed in
 report the same point metric on the same source, an optional device-type
 tie-break resolves it.
 
-### Cumulative metrics — pick one source per day, never sum
+### Cumulative metrics: pick one source per day, never sum
 
 Steps, active energy, distance, flights, sleep, HRV, resting HR: these accumulate
-over a day. The danger here is **double-counting** — if both an Apple Watch and a
+over a day. The danger here is **double-counting**: if both an Apple Watch and a
 Withings ScanWatch report 8,000 steps, the user did not walk 16,000. So for
 cumulative metrics HealthLog picks exactly **one source per day** and ignores the
 others for that day. The defaults split this class in two. For the activity
@@ -63,7 +63,7 @@ every day of both.
 ## Losing rows survive
 
 A reading that loses the priority contest is never deleted. It stays stored,
-tagged with its source, and simply drops out of the active
+tagged with its source, and drops out of the active
 display and analytics. This matters for two reasons:
 
 1. **Auditability.** You can always see what every device reported.
@@ -73,9 +73,9 @@ display and analytics. This matters for two reasons:
 ## Why per-user, not global
 
 The default ladder encodes typical measurement reliability, but a given user's
-setup can invert it — someone might trust a Fitbit's resting heart rate over a
+setup can invert it: someone might trust a Fitbit's resting heart rate over a
 Withings estimate, or use a chest strap as their canonical HRV source. So the
-ladder is per-user adjustable. The defaults are a sensible starting point, not a
+ladder is per-user adjustable. The defaults are a starting point, not a
 verdict.
 
 ## Known limitation

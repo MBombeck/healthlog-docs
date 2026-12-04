@@ -61,7 +61,7 @@ Choose **Paperless-ngx** or **Papra**, then fill in:
   refused.
 - **Organization id** (Papra only): the part after `/organizations/` in the
   Papra address bar. It looks like `org_` followed by 24 letters and digits.
-- **API token**: in Paperless-ngx under **My Profile > API token**; in Papra an
+- **API token**: in Paperless-ngx under **My Profile, API token**; in Papra an
   API key with `documents:read` and `tags:read`. Saving checks both
   permissions.
 
@@ -145,9 +145,9 @@ Paperless-ngx's own search.
 
 ## Create a document token
 
-Open **Settings > API & tokens > Document tokens**, name the token after
-where it will live (for example "Paperless workflow" or "Import script") and
-select **Create**. Copy the token straight away: it starts with `hlk_`, is shown
+Open **Settings > API & tokens** and select **New token**. Choose
+**Documents** under **Access**, name the token after where it will live (for
+example "Paperless workflow" or "Import script") and select **Create**. Copy the token straight away: it starts with `hlk_`, is shown
 **once**, and is stored only as a hash, so no page can show it again. If you
 lose it, create another and revoke the old one.
 
@@ -161,8 +161,7 @@ the type or anything else about your vault.
 - **Lifetime.** A year. The token then stops working; create a new one and
   paste it where the old one was.
 - **Revoking.** Every token, document tokens included, is listed under
-  **API tokens** further down the same page, with `documents:write` in the
-  permissions column. Revoking takes effect at once.
+  **Tokens** on the same page, with **Documents** in the **Access** column. Revoking takes effect at once.
 - **Limits.** Ten live document tokens per account; the eleventh is refused
   until you revoke one. Creating a token needs a browser session, and it is
   refused while the operator has switched the API off under Admin.
@@ -340,7 +339,7 @@ and holds one file in memory.
   import. The summary lists every such document so you can correct its date
   in HealthLog.
 - **Where it came from.** The document's detail sheet in HealthLog shows
-  **Imported from Paperless-ngx · ID 123** (or Papra), so you can find it in
+  **Imported from Paperless-ngx, ID 123** (or Papra), so you can find it in
   the other system.
 
 ### The output
@@ -376,7 +375,7 @@ and then a line starting with `Stopped:` on standard error.
 
 ## Running it again, duplicates and deletions
 
-Running the script again is safe, and so is an interrupted run: it simply
+Running the script again is safe, and so is an interrupted run: it
 picks up where it stopped.
 
 - **Documents already copied** are recognised by the source system plus the
@@ -405,7 +404,7 @@ picks up where it stopped.
   already there, or as deleted, whichever instance you import from.
 
 A backup taken on 1.46 or later carries which imports you deleted, so a
-restore keeps them deleted. **Delete all data** under **Settings > Data >
+restore keeps them deleted. **Delete all data** under **Settings >
 Advanced** starts the record over and
 forgets them. A file you uploaded by hand and deleted before any import met it
 has no source id to remember, so an import stores it again.
@@ -463,7 +462,7 @@ reading back unless you add the `aiRead` parameter.
   the limit and run it again.
 - **File size and type.** A file over the per-file limit (25 MB by default)
   or of a type the vault refuses is skipped and named in the summary. The
-  [vault's format table](/guides/document-vault/#what-it-stores--and-how-it-is-served)
+  [vault's format table](/guides/document-vault/#what-it-stores-and-how-it-is-served)
   lists what is accepted.
 
 ## Keep it in step on a schedule

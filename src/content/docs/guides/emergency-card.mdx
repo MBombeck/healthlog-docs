@@ -1,13 +1,13 @@
 ---
 title: The emergency card
-description: Carry the emergency part of your health profile on your phone, in your wallet and behind a QR code a first responder can scan without signing in. What is on the card, the offline copy, the wallet card, and how the QR link is chosen, limited and revoked.
+description: Carry your emergency details on your phone, in your wallet, in Apple Wallet and behind a QR code a first responder can scan without signing in.
 sidebar:
   order: 34
 ---
 
 The emergency card is the emergency information from your health profile, in a
-form you can carry: on your phone, in your wallet, and behind a QR code a first
-responder can scan. It holds what you have entered and nothing more.
+form you can carry: on your phone, in your wallet, in Apple Wallet, and behind
+a QR code a first responder can scan. It holds what you have entered and nothing more.
 
 ## What is on it
 
@@ -25,10 +25,9 @@ The card is put together from what you already keep in HealthLog:
 - your date of birth.
 
 Open **Emergency card** from the account menu: the avatar menu at the foot of
-the sidebar, or the avatar in the top bar on a phone. It no longer has a place
-of its own in the sidebar or the **More** sheet. You also reach it from the
+the sidebar, or the avatar in the top bar on a phone. You also reach it from the
 button on **Emergency information** in **Settings > Medical history**, the card
-in **Settings > Health record**, or by searching for "emergency card". The
+in **Settings > Doctor report**, or by searching for "emergency card". The
 address is `/emergency-card`.
 
 It is the card of the record on screen. In your own record that is yours. The
@@ -39,7 +38,7 @@ record never sees or manages that person's card, at any access level.
 ## On your phone, without a connection
 
 HealthLog does not work offline on purpose: a signed-in page is never stored on
-the device, so a lost phone does not hand out your record. **Save offline copy**
+the device, so a lost phone does not hand out your record. **Offline copy**
 downloads the card as one HTML file instead. It has no script and makes no
 network request, so it opens from the Files app or a home-screen bookmark with no
 connection. It shows what the card held on the day you saved it, and says so.
@@ -47,7 +46,7 @@ Save it again after a change.
 
 ## In your wallet
 
-**Wallet card (PDF)** prints both sides of a credit-card-sized card on one A4
+**Card as PDF** prints both sides of a credit-card-sized card on one A4
 page: print at 100 percent, cut along the outline, fold at the dashed line. The
 front holds blood type, allergies, conditions, medications and a pregnancy; the
 back holds contacts, implants and the declarations. Text that does not fit is
@@ -66,7 +65,7 @@ The QR link lets someone read the card without signing in. You decide:
   then on.
 
 The link and its code are shown once, when you make the link, so the page offers
-**Wallet card with QR code (PDF)** right then. Making a link asks you to confirm
+**PDF with QR code** right then. Making a link asks you to confirm
 it is you. The page tells you how often the link was opened and when last, and
 every opening is written to your audit log. Only one link is live at a time; to
 change what it shows, revoke it, make a new one, and print the card again.
@@ -89,9 +88,53 @@ answers every unknown, revoked or expired link with the same "not found", keeps
 it out of its own logs, and never caches the page. Repeated openings cannot lock
 the card for the person who needs it.
 
-## Wallet passes
+## In Apple Wallet
 
-An Apple Wallet pass would need a pass-type certificate from Apple's developer
-program, signed on the server for every pass. HealthLog does not ship one, so it
-is not offered; the printed card and the iOS app's lock-screen options cover the
-same need.
+**Add to Apple Wallet**, under **Apple Wallet** on the card page, makes a pass
+of the card for Wallet on an iPhone, an iPad, a Mac or an Apple Watch. On
+another device the page asks you to open it on one of those.
+
+The front holds what a helper needs in a few seconds: your name, one short
+value beside it (a pregnancy when there is one, otherwise your blood type) and
+one warning line, which is your first allergy or else your first condition.
+Above them are the date the pass is as of and the QR code. Everything else you
+tick is in the pass's details. The name is ticked by default; untick it to keep
+it off the pass. What you tick is fixed when you add the pass. To change it,
+withdraw the pass and make a new one.
+
+When something on the card changes, such as an allergy, a medication or your
+emergency details, the pass is rebuilt about a minute later and Wallet fetches
+it. The date on the front moves with it.
+
+The pass carries a QR link of its own, apart from the printed card's, with the
+same rules: read-only, rate-limited, every opening in your audit log. Revoking
+the printed card's link leaves the pass alone, and the other way round.
+
+If you made the pass on a computer, the HealthLog app on your iPhone shows one
+notification about ten minutes later that the card is ready. Tapping it opens
+Apple's add sheet. Once one device has the pass, the card page offers **Add to
+another device**.
+
+**Withdraw pass** stops the pass's QR code at once, and Wallet replaces the
+pass with one that says it is withdrawn and holds no health data. A password
+change, an administrator's reset and a request to delete the account withdraw
+it the same way.
+
+### What the server needs
+
+A Wallet pass has to be signed with a certificate from Apple. There are two
+ways a server gets one:
+
+- **The project's signing service**, with nothing to configure. It needs the
+  [push relay](/guides/push-relay/) switched on and the server reached over
+  https. The pass is built on your server. Only a list of the pass's file names
+  and their hashes goes to the signing service, which returns the signature.
+  It never sees the card's content, its link or your name. An admin accepts a
+  short notice saying this before the first pass.
+- **Your own Pass Type ID**, for an operator with an Apple developer account.
+  The server then signs by itself and no relay is involved. Set
+  `WALLET_APPLE_PASS_TYPE_ID`, `WALLET_APPLE_TEAM_ID`, `WALLET_APPLE_CERT_B64`
+  and `WALLET_APPLE_KEY_B64`, all four or none.
+
+If neither is in place, the card page says so and tells you to ask the
+server's admin.

@@ -60,7 +60,7 @@ The gear opens these:
 - **What I can see.** The data areas the Coach may read, each a switch, and how
   far back it may look (see below). A change is saved at once.
 - **Memory.** A link, **Memory** with the number of things the Coach keeps,
-  opens the list under Settings, Coach. See
+  opens the list under Settings > Coach. See
   [What the Coach remembers](#what-the-coach-remembers).
 - **All AI settings.** Keys, sign-ins and the fallback order stay in
   **Settings > AI provider**.
@@ -104,7 +104,7 @@ with their own time windows; the lookback is a Coach setting.
 ## Thinking depth
 
 With a model that can reason, the Coach thinks before it answers. **Thinking
-depth**, in the quick settings and under Settings, Coach, sets how much:
+depth**, in the quick settings and under Settings > Coach, sets how much:
 **Off**, **Low**, **Medium** or **High**. **Medium** is the default. Deeper
 thinking gives more careful answers, takes a little longer and uses more
 tokens.
@@ -113,7 +113,7 @@ Some models cannot switch thinking off. With them the lowest option reads
 **Minimal**, and the model thinks as little as it can. That is the case for
 OpenAI's GPT-5 models before GPT-5.1 and its o-series, and for Claude models
 from generation 5 on. A model that cannot reason at all, such as `gpt-4o`,
-simply answers, and the setting changes nothing.
+answers as usual, and the setting changes nothing.
 
 The server's operator can switch thinking off for everyone or set the highest
 depth anyone may pick. A level above that limit stays in the list but cannot be
@@ -251,7 +251,7 @@ than drawing a histogram of noise.
 At the end of the opened status line, **How this was worked out** lists each
 source the answer rests on with its window, the number of readings and how
 they were combined, for example "Blood pressure, last 90 days: 142 readings,
-weekly averages · Sleep, last 30 days: no readings in this window". A source
+weekly averages; Sleep, last 30 days: no readings in this window". A source
 the Coach found nothing for says so, and a table taken from an earlier answer
 is marked **from an earlier answer**. The line is written by the server from
 what was read. It carries counts, never a health value.
@@ -363,7 +363,7 @@ only if you say yes; unanswered, it lapses after 14 days.
 
 ### The memory list
 
-**What the Coach remembers** under Settings, Coach lists everything, by
+**What the Coach remembers** under Settings > Coach lists everything, by
 category, each with where it came from: **from you** for what you asked it to
 keep or confirmed, **from the Coach** for what it kept or worked out itself.
 **Edit** changes the wording (3 to 160 characters); an edited health entry
@@ -401,10 +401,10 @@ A table's values are health data, so they are handled as such:
   short description of the tables earlier answers read (source, window, row
   count), never their values. To use one again, it asks the server to show the
   stored table.
-- **Excluded metrics never reach the model.** A metric you excluded under
-  **Exclude metrics** in Coach settings, or whose module is switched off, is
-  not read on any turn. An earlier table of that metric is no longer named to
-  the model and cannot be shown again.
+- **Excluded metrics never reach the model.** A metric you switched off under
+  **What the Coach sees** in the Coach settings, or whose module is switched
+  off, is not read on any turn. An earlier table of that metric is not named
+  to the model and cannot be shown again.
 - **Switched-off modules hide their tables.** If you later switch off the
   module a stored table belongs to, the table is not shown ("This table is
   hidden because its module is switched off") and is not even decrypted.

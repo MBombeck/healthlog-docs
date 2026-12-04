@@ -1,0 +1,18 @@
+---
+title: Push and channels
+description: "The Admin section for delivery: channel switches, the API switch, Web Push keys, the push relay and notification health."
+---
+
+Everything about push sits in this one section of the Notifications group.
+
+- **Channels and API**: four global kill-switches, Telegram, ntfy, Web Push and
+  the API. Each is a stored setting. Turning a channel off here hides its card
+  for every user; turning the API off refuses ingest and every MCP route
+  regardless of the tokens users hold.
+- **Web Push VAPID**: the keys, which you can generate here or supply through
+  `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT`.
+- **Push relay** for the App Store app, off until you switch it on. See
+  [Push relay](/guides/push-relay/).
+- **Notification health**: the last 24 hours of push attempts by channel and
+  result, the count of channels the dispatcher has auto-disabled, and a
+  send-test-notification action that pushes to your own channels.

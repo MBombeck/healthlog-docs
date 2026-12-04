@@ -5,8 +5,8 @@ sidebar:
   order: 1
 ---
 
-Medication compliance — sometimes called adherence or, in German, *Therapietreue*
-— is one number people read closely, so it has to be honest. HealthLog computes
+Medication compliance (sometimes called adherence or, in German, *Therapietreue*)
+is one number people read closely, so it has to be accurate. HealthLog computes
 it from a **per-slot dose ledger** and grades each slot against its own cadence
 and window. This page explains why that design exists and how the bands work.
 
@@ -14,12 +14,12 @@ and window. This page explains why that design exists and how the bands work.
 
 The World Health Organization's landmark 2003 report defines adherence as
 
-> "the extent to which a person's behaviour — taking medication, following a
-> diet, and/or executing lifestyle changes — corresponds with agreed
+> "the extent to which a person's behaviour, taking medication, following a
+> diet, and/or executing lifestyle changes, corresponds with agreed
 > recommendations from a health-care provider."
 
-That framing — behaviour measured against an *agreed schedule*, not against a
-fixed daily cadence — is exactly why HealthLog cannot just count pills per day.
+That framing (behaviour measured against an *agreed schedule*, not against a
+fixed daily cadence) is why HealthLog cannot just count pills per day.
 The "agreed recommendation" for a once-weekly injection is one dose a week;
 scoring it against seven days would manufacture six phantom misses. (See the WHO
 report [*Adherence to long-term therapies: evidence for action*](https://apps.who.int/iris/bitstream/handle/10665/42682/9241545992.pdf)
@@ -37,7 +37,7 @@ correct only for a once-daily medication. For everything else it is wrong:
   a fiction.
 
 HealthLog's recurrence engine knows each medication's real cadence, so the
-denominator is "doses that were actually due in this window" — not "days." A
+denominator is "doses that were actually due in this window", not "days." A
 weekly injection taken every week reads 100%, everywhere from the dashboard tile
 to the detail page.
 
@@ -60,16 +60,16 @@ percentage can never disagree with the timeline beneath it.
 | **Taken late** | Logged after the window but inside the catch-up reach |
 | **Skipped** | Explicitly skipped by the user. A skip leaves the denominator rather than counting against it, so a dose you decided not to take is a pause and never a miss. A day that is wholly skipped drops out of the window altogether |
 | **Missed** | The window (and catch-up reach) closed with no intake |
-| **Upcoming** | Pending — the window has not closed yet |
+| **Upcoming** | Pending: the window has not closed yet |
 
 A key correctness property: a pending dose stays **upcoming** until its window
-actually closes — hours for a daily schedule, days for a weekly one. It is not
+actually closes: hours for a daily schedule, days for a weekly one. It is not
 counted as missed the moment its nominal time passes, so the rate stops punishing
 doses that are still takeable.
 
 ## The window defines "on time"
 
-Each dose time carries a window — a point time with a default ±1 hour band, or an
+Each dose time carries a window: a point time with a default ±1 hour band, or an
 explicit range like `07:00–09:00`. A take inside the window counts as **on time**;
 outside but within the catch-up reach counts as **late**, not missed. A weekly
 injection has a multi-day catch-up reach, so a dose taken a few days late is late,
@@ -78,16 +78,14 @@ binary. See [Track medications](/guides/track-medications/) for how to set it.
 
 ## One ledger, eight surfaces
 
-The cadence-aware rate is the single source of truth across every surface that
-shows a percentage — the coach prompt, the blood-pressure status gate, the
+The cadence-aware rate is the one rate used on every surface that
+shows a percentage: the coach prompt, the blood-pressure status gate, the
 dashboard pillar, the card, the detail page, and more. They all read the same
 `src/lib/analytics/compliance.ts`, so there is no second implementation to drift.
 
 The dashboard tile runs a schedule-anchored engine of its own rather than the
-ledger read, and until v1.38.15 it counted a deliberate skip as expected and
-missed, so the same day could read two rates. It subtracts the day's skips now,
-capped at the slots that day minted, and one test feeds both engines the same
-fixture and asserts one figure.
+ledger read. It subtracts the day's skips, capped at the slots that day
+minted, so both show the same rate.
 
 :::note[Tracking, not advice]
 HealthLog tracks whether doses were taken on schedule. It does not advise on

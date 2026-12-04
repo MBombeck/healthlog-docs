@@ -1,13 +1,13 @@
 ---
 title: Intraday pulse
-description: The within-day heart-rate curve — 10-minute means with a day navigator, a dense-then-hourly retention model, how a day's pulse is averaged, and a conservative elevated-at-rest note.
+description: "The within-day heart-rate curve: 10-minute means with a day navigator, a dense-then-hourly retention model, how a day's pulse is averaged, and a conservative elevated-at-rest note."
 sidebar:
   order: 4
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Heart rate is drawn across the day, not just as a single daily number — so you
+Heart rate is drawn across the day, not just as a single daily number, so you
 can see it settle overnight and climb during the day. The intraday view sits on
 the **pulse** insight page and reads the raw samples your devices already synced;
 it computes nothing new about your health.
@@ -18,7 +18,7 @@ The day's raw pulse samples are folded into **10-minute means** in your local
 time. Ten minutes is fine enough to show the shape of the day without turning
 noise into a jagged line. A **day navigator** steps back through previous days.
 
-The view is honest about coverage: where a stretch of the day has no readings,
+The view shows its coverage: where a stretch of the day has no readings,
 it does not draw a fake continuous line across the gap, and it shows how many
 readings the curve is based on. A sparse day reads as sparse. A failed load
 shows a retry rather than an empty state.
@@ -26,7 +26,7 @@ shows a retry rather than an empty state.
 ## Dense, then hourly
 
 The fine-grained 10-minute detail is kept for the most recent **90 days**. Older
-days fall back to a coarser **hourly** shape — the per-sample rows are folded to
+days fall back to a coarser **hourly** shape: the per-sample rows are folded to
 one mean per local hour rather than pretending an old day still carries
 10-minute resolution. This applies to heart rate from Apple Health, Health
 Connect, Google Health and Oura. The chart labels which resolution a day was
@@ -66,16 +66,16 @@ fully. A dense hour still counts once, so the workout bias stays removed.
 
 The method is one setting for the whole instance and does not change on its
 own. Every instance keeps counting every hour equally after the update until
-the admin switches it under **Admin, System status, Pulse day mean**: a dry
+the admin switches it under **Admin > System status > Pulse day mean**: a dry
 run first shows how many days would move by more than 1 bpm and by how much,
 and **Apply** then switches the method and recalculates the stored pulse days
 in the background. See
-[Admin overview](/guides/admin-overview/#system-status).
+[Admin overview](/admin/system-status/).
 
 ## The elevated-at-rest note
 
 When heart rate stays lifted while you're at rest and not moving, Today notes it
-plainly as possible tension — carefully, and never as a verdict. This is the
+plainly as possible tension, carefully and never as a verdict. This is the
 one interpretive line on the surface, and it is deliberately conservative.
 
 What makes it careful:
@@ -86,14 +86,14 @@ What makes it careful:
 - **A high bar.** A bucket must sit a clear margin above your resting baseline,
   hold for a sustained stretch, pass a mandatory low-movement gate, and clear a
   per-bucket sample-density floor before anything is reported. Under-flagging is
-  the intended failure mode — silence over speculation.
+  the intended failure mode: the note stays silent rather than speculate.
 - **Suppressed on the hourly tier.** The note requires the dense 10-minute
   resolution, so it never fires on an older, folded day.
 
 Where a device also records intraday heart-rate variability, that is surfaced as
 a confirming flag but is never required.
 
-This is descriptive context, never a clinical stress score — the
+This is descriptive context, never a clinical stress score: the
 [non-diagnostic standard](/explanation/non-diagnostic-standard/) applies to
 every line on the surface.
 

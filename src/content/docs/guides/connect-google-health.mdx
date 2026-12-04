@@ -1,6 +1,6 @@
 ---
 title: Connect Google Health (Fitbit & Pixel)
-description: Read Fitbit and Pixel Watch data through the Google Health API using your own Google Cloud OAuth client — setup, redirect URI, scopes, connection test, and sync behaviour.
+description: Read Fitbit and Pixel Watch data through the Google Health API using your own Google Cloud OAuth client. Covers setup, redirect URI, scopes, connection test, and sync behaviour.
 sidebar:
   order: 3
 ---
@@ -20,7 +20,7 @@ Fitbit app writes to Health Connect.
 HealthLog reads Fitbit and Pixel data through the **Google Health API**
 (`health.googleapis.com`), the successor to the classic Fitbit Web API.
 
-The OAuth app is therefore a **Google Cloud** OAuth client — not a Fitbit
+The OAuth app is therefore a **Google Cloud** OAuth client, not a Fitbit
 developer-console app. Credentials are brought **per user**: Google's
 restricted-scope verification is tied to each OAuth client, so a shared,
 instance-wide app is not workable. Each user pastes their own client ID and
@@ -37,20 +37,20 @@ Google publishes more of the wire format.
 
 1. **Create a Google Cloud OAuth client.** In
    [console.cloud.google.com](https://console.cloud.google.com) pick (or
-   create) a project, enable the **Google Health API** under **APIs & Services
-   → Library** (not the Fitness API, not Health Connect), configure the OAuth
+   create) a project, enable the **Google Health API** under **APIs & Services,
+   Library** (not the Fitness API, not Health Connect), configure the OAuth
    consent screen, then create an **OAuth 2.0 Client ID** of type **Web
    application**.
 
-   On the consent screen, leave the publishing status on **Testing** — the
+   On the consent screen, leave the publishing status on **Testing**. That is the
    deliberate choice for a self-hoster, since a Testing-mode client avoids
    Google verification and the annual CASA security assessment entirely. On
    the **Audience** page, add every account that will connect as a **test
    user** (**+ Add users**); an account not on that list is refused at the
-   consent screen. An unverified client is capped at **100 users** — staying
+   consent screen. An unverified client is capped at **100 users**. Staying
    at or below that ceiling keeps you verification-free.
 
-   - **Authorized redirect URI** — copy it exactly, with your own hostname:
+   - **Authorized redirect URI**: copy it exactly, with your own hostname:
 
      ```
      https://your-instance.example.com/api/google-health/callback
@@ -76,16 +76,16 @@ Google publishes more of the wire format.
 
 3. **Wire the credentials in Settings.** Sign in as the target user, open
    **Settings > Integrations > Google Health**, and paste the client ID and
-   secret. They are stored on your user record, encrypted AES-256-GCM at rest —
+   secret. They are stored on your user record, encrypted AES-256-GCM at rest,
    not in `.env`.
 
-4. **Connect.** Click **Connect with Google Health**. HealthLog exchanges the
+4. **Connect.** Click **Connect with Google**. HealthLog exchanges the
    returned code for tokens, stores them encrypted, and queues a full-history
-   backfill. There is **no webhook** — Google Health syncs on an hourly poll.
+   backfill. There is **no webhook**. Google Health syncs on an hourly poll.
 
 5. **Test the connection.** The card's connection test does a single profile
    read and reports latency. It can also run a **structure probe**: one sample
-   request per data type, reduced to field names and value kinds — never actual
+   request per data type, reduced to field names and value kinds, never actual
    readings, timestamps, or IDs. That redacted shape is safe to paste into a
    support thread when a data type imports nothing.
 
@@ -100,7 +100,7 @@ spot heart rate), per-stage sleep, and exercise workouts.
 Two limits are stated plainly up front: **stress and readiness scores are not
 offered** by the Google Health API, and **skin/wrist temperature** is exposed
 only as a nightly deviation, so neither imports. Google may also ask you to
-reconnect from time to time — the connection shows a clear prompt when it does.
+reconnect from time to time. The connection shows a clear prompt when it does.
 
 Daily totals are stored at noon of their day in your own time zone, so they
 land on the right day wherever you live (see
@@ -128,11 +128,7 @@ connect is running, **Sync now** says that a sync is already in progress and
 shows its progress instead of starting a second one. The card says "Older
 history is loading in the background" until the backfill is done.
 
-The first sync also reads the whole sleep history. Before v1.46.3 a few years
-of sleep could stall it: the clean-up of re-scored nights handed each night
-the segment ids of the entire fetch, which made more than a thousand oversized
-database queries that each failed and kept the server busy for many minutes.
-Each night now looks only at its own segments.
+The first sync also reads the whole sleep history.
 
 ### The backfill runs in slices
 
@@ -251,7 +247,7 @@ spent waiting for Google's rate limit. Before you do anything:
    `stopReason: "rate_limited"` on several slices in a row is normal for a
    large account.
 2. Check that recent data still arrives. The hourly sync runs between slices,
-   so the card should stay on **Working** with new readings.
+   so the connection should stay **Active** with new readings.
 3. If you see `google_health.backfill.stuck`, read the job's failure message:
    it names the data type that did not move and why. The job is retried a few
    times on its own. After that, restart the container to offer the backfill
@@ -268,8 +264,8 @@ slices it only competes with the backfill for the same rate limit.
 ## Redirect URI is validated strictly
 
 The resolved `redirect_uri` is asserted at connect time to be absolute, `https`
-(or `http` on localhost), to target exactly `/api/google-health/callback`, and
-— when `GOOGLE_HEALTH_REDIRECT_URI` is set alongside `NEXT_PUBLIC_APP_URL` — to
+(or `http` on localhost), to target exactly `/api/google-health/callback`, and,
+when `GOOGLE_HEALTH_REDIRECT_URI` is set alongside `NEXT_PUBLIC_APP_URL`, to
 share its origin. A misconfigured value fails closed rather than redirecting
 elsewhere. The integration card can warn about a callback origin that differs from the address in the browser; [troubleshooting](/self-hosting/troubleshooting/#oauth-callbacks-land-on-localhost-or-the-wrong-host) says when that check works.
 
@@ -279,7 +275,7 @@ GOOGLE_HEALTH_REDIRECT_URI="https://your-instance.example.com/api/google-health/
 ```
 
 `GOOGLE_HEALTH_REDIRECT_URI` is already on the compose `environment:`
-whitelist — set it in `.env` and restart.
+whitelist. Set it in `.env` and restart.
 
 For everyone else, no environment variable is involved: the redirect URI
 resolves from `NEXT_PUBLIC_APP_URL`, and the client ID and secret live in the
@@ -289,10 +285,10 @@ per-user Settings card.
 
 - Each operator's OAuth client needs Google brand verification plus an annual
   CASA assessment before it can leave Testing mode. In Testing mode the client
-  works for the test users you list in the consent screen — fine for a
-  self-host — but Google **expires the refresh token after 7 days**. When
+  works for the test users you list in the consent screen, which is fine for a
+  self-host, but Google **expires the refresh token after 7 days**. When
   that happens the sync stops with a soft "needs reconnect" state rather
-  than a hard error, and the Google Health card shows **Action needed** with
+  than a hard error, and the Google Health connection shows **Sign-in expired** with
   a **Reconnect** button: click it, complete the Google consent once more,
   and syncing resumes. This is the price of avoiding CASA: expected, not a bug.
   (Publishing the client past verification removes the 7-day expiry but
@@ -303,15 +299,9 @@ per-user Settings card.
 - If Google Health and another source both supply the same vital, the
   per-metric [source priority](/guides/source-priority/) decides which reading
   is canonical.
-- One Google account connects to one HealthLog profile per instance. From
-  v1.44.0 to v1.46.3 every connection stored the same placeholder as its
-  Google account id, so a second profile on the same instance was turned away
-  with "This Google account is already connected to another HealthLog
-  profile", even on a reconnect. Since v1.46.4 the connect stores the
-  account's real id, and the update cleared the placeholder; a profile that
-  was turned away connects with its next attempt. Since v1.46.6 a connection
-  whose id the update cleared reads its real id back after a clean sync, so
-  the one-account-per-profile check covers it again.
+- One Google account connects to one HealthLog profile per instance. A
+  second profile is turned away with "This Google account is already
+  connected to another HealthLog profile".
 
 ## Disconnect
 
@@ -320,7 +310,7 @@ connection. Previously synced measurements stay in the database.
 
 ## Garmin owners
 
-Since v1.47.0 HealthLog reads Garmin Connect directly through Garmin's
+HealthLog reads Garmin Connect directly through Garmin's
 Personal API, with a key you create in your own Garmin account; see
 [Connect Garmin](/guides/connect-garmin/). It brings in more than the phone
 platforms carry, Body Battery, Garmin's all-day stress level and its sleep

@@ -1,19 +1,20 @@
 ---
 title: How AI Insights Work
-description: What happens between opening the Insights page and seeing generated text — the snapshot, the multi-provider fallback chain, the JSON contract a response must satisfy, and the surfaces that render it.
+description: "What happens between opening the Insights page and seeing generated text: the snapshot, the multi-provider fallback chain, the JSON contract a response must satisfy, and the surfaces that render it."
 sidebar:
   order: 1
 ---
 
 This page walks through what actually happens between the moment you open the **Insights** page and the moment you read a generated sentence. It complements the [feature catalogue's AI section](/features/#ai-coach--insights), which lists what's there; this page explains how the pieces fit together.
 
+import { Image } from 'astro:assets';
 import coachPipeline from "../../../assets/diagrams/02-coach-pipeline.svg";
 import insightsOverview from "../../../assets/screenshots/insights-overview.png";
 import insightsDailyBriefing from "../../../assets/screenshots/insights-daily-briefing.png";
 
-<img src={coachPipeline.src} alt="Coach prompt pipeline: question → snapshot → prompt → provider chain → parser → cited reply" />
+<img src={coachPipeline.src} alt="Coach prompt pipeline: question, snapshot, prompt, provider chain, parser, cited reply" />
 
-The diagram above is the bird's-eye view of the flow: your question (or a scheduled generation) goes through a snapshot builder, then a prompt assembler that bolts the system prompt, your locale, and the JSON response contract onto the snapshot, then a per-user provider chain that walks ChatGPT OAuth → BYOK OpenAI → BYOK Anthropic → local → admin-shared. The provider behind every step is a [large language model](https://en.wikipedia.org/wiki/Large_language_model) (LLM), a text-prediction model that is constrained here to emit structured JSON rather than free prose. The response parser validates the payload and sends one corrective retry if it is malformed. The sections below zoom in on each stage.
+The diagram shows the flow: your question (or a scheduled generation) goes through a snapshot builder, then a prompt assembler that bolts the system prompt, your locale, and the JSON response contract onto the snapshot, then a per-user provider chain that walks ChatGPT OAuth, BYOK OpenAI, BYOK Anthropic, local, then admin-shared. The provider behind every step is a [large language model](https://en.wikipedia.org/wiki/Large_language_model) (LLM), a text-prediction model that is constrained here to emit structured JSON rather than free prose. The response parser validates the payload and sends one corrective retry if it is malformed. The sections below cover each stage.
 
 ## What the Insights page shows
 
@@ -37,8 +38,8 @@ The nightly jobs ask the same question before they write anything. The briefing,
 Per-metric status notes are stored encrypted, one per metric and language.
 
 <figure>
-  <img src={insightsOverview.src} alt="Top of the Insights page: a greeting and a briefing paragraph on the left, a health-score card reading 88 out of 100 with seven pillar bars for blood pressure, glycaemia, activity, sleep, adiposity, wellbeing and lipids on the right, and a row of readiness, recovery, sleep and cycle rings below" />
-  <figcaption>The head of the Insights page: the briefing narrative, the score card with its per-pillar bars, and the derived rings underneath. The instance that was captured had no AI provider configured, so the narrative here is seeded text rather than a model response.</figcaption>
+  <Image src={insightsOverview} alt="Top of the Insights page: five score rings for readiness, the sleep score, health, strain and the cycle, then the daily briefing paragraph and the signals of the day" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The head of the Insights page: the scores in one row, then the briefing. The instance that was captured had no AI provider configured, so the narrative here is seeded text rather than a model response.</figcaption>
 </figure>
 
 ## The daily briefing
@@ -54,11 +55,11 @@ up to two of them are going, with figures worked out from your readings, so it
 can check in on them without guessing. The status notes and the line after a
 new reading never think, so they stay quick. The signals of the day compare
 blood glucose with the same hours of earlier days, so a morning fasting reading
-is no longer set against whole-day averages.
+is not set against whole-day averages.
 
 <figure>
-  <img src={insightsDailyBriefing.src} alt="Daily Briefing card with three signals of the day covering blood pressure, sleep and resting heart rate, then four key findings on blood pressure, weight, medication adherence and mood, two of them carrying a delta value on the right" />
-  <figcaption>The rendered briefing: signals of the day above, key findings below, each with its one-line explanation and an optional delta. The text in this capture is seeded, not generated.</figcaption>
+  <Image src={insightsDailyBriefing} alt="Daily briefing: a paragraph on the day, then three signals of the day covering blood pressure, sleep and resting heart rate, each with a line of advice, and four key findings on blood pressure, weight, medication adherence and mood" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The rendered briefing: the paragraph, the signals of the day, and the key findings below. The text in this capture is seeded, not generated.</figcaption>
 </figure>
 
 ## What the response contract actually requires
@@ -86,21 +87,21 @@ Two of those optional fields are still bounded when present:
 
 The per-metric assessment answers "where does this sit?" rather
 than listing numbers back at you. For metrics with an established general
-reference — resting heart rate, SpO₂, respiratory rate, body temperature,
-sleep duration, waist, pulse-wave velocity, BMI, visceral-fat rating — the
+reference (resting heart rate, SpO₂, respiratory rate, body temperature,
+sleep duration, waist, pulse-wave velocity, BMI, visceral-fat rating), the
 assessment states which **guideline band** the current value falls in, each
 band drawn from a **cited primary source**, plus what that band means in plain
 words. The trend is judged by position: a shift near a band boundary leads the
 text; movement deep inside a healthy band is a footnote, not a headline.
 
-Two rules keep this honest:
+Two rules apply:
 
 - **The band position is computed server-side** and handed to the model as
   context. The model states it; it never computes it.
 - **Metrics without an established general band say so** and are interpreted
   against your own baseline instead of a fabricated norm.
 
-And, as everywhere else, a band is a description, not a verdict — the
+And, as everywhere else, a band is a description, not a verdict: the
 [non-diagnostic standard](/explanation/non-diagnostic-standard/) applies to
 every assessment sentence.
 
@@ -108,10 +109,10 @@ every assessment sentence.
 
 Most users configure one provider, which is fine: the chain just has one entry. When you configure two or more under **Settings > AI provider**, the wrapper tries them in order. A provider is considered **hard-failed** if it returns:
 
-- `401` / `403` — auth or scope problem.
-- `429` — rate limit.
-- `5xx` — vendor server error.
-- Transport-level error — network refused, DNS failed, TLS handshake bad.
+- `401` / `403`: auth or scope problem.
+- `429`: rate limit.
+- `5xx`: vendor server error.
+- Transport-level error: network refused, DNS failed, TLS handshake bad.
 
 On hard fail the wrapper cascades to the next provider in your chain.
 
@@ -128,7 +129,7 @@ Feedback lives on the **Coach**: the iPhone app can mark a settled Coach reply h
 Today, feedback affects two things:
 
 1. **Admin observability.** A daily job writes a helpful-rate summary per severity, provider and prompt version. The admin can see under **Admin > Coach** whether one provider is producing output users find useful and another isn't, or whether a new prompt version is regressing.
-2. **Per-user learning** *(not yet enabled)*. The cross-user prompt ratchet — feeding aggregate helpful-rate data back into the system prompt — is intentionally deferred until enough feedback has been collected to be statistically meaningful.
+2. **Per-user learning** *(not yet enabled)*. The cross-user prompt ratchet (feeding aggregate helpful-rate data back into the system prompt) is intentionally deferred until enough feedback has been collected to be statistically meaningful.
 
 Feedback is **not** used as a soft-block filter. Output isn't hidden because previous similar output got down-voted; that would create a feedback loop where the model only ever surfaces what's already popular and never tells you the thing you need to hear.
 
@@ -138,4 +139,4 @@ Your individual thumbs-up / thumbs-down votes are stored against your user id an
 
 The aggregator runs **on the same Postgres** that holds the rest of your data. Cross-user feedback data is never exfiltrated to the cloud, and the daily summary only writes counts (number of up-votes / down-votes per group), not text.
 
-If you delete your account, your feedback rows cascade-delete with the rest of your data via the standard GDPR cascade — there is no orphan row left behind to feed an aggregate after you're gone.
+If you delete your account, your feedback rows cascade-delete with the rest of your data via the standard GDPR cascade. There is no orphan row left behind to feed an aggregate after you're gone.

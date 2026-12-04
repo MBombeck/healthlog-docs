@@ -1,6 +1,6 @@
 ---
 title: Data model
-description: An overview of the main Prisma models — Measurement, Medication and the dose ledger, the rollup tier, sessions and tokens, and the encrypted columns.
+description: "An overview of the main Prisma models: Measurement, Medication and the dose ledger, the rollup tier, sessions and tokens, and the encrypted columns."
 sidebar:
   order: 4
 ---
@@ -54,16 +54,16 @@ main repo's `src/lib/rollups/` for the read-swap pattern.
   `CYCLIC`), an `rrule` string, `intervalWeeks`, cyclic on/off counts, dose
   times and windows.
 - The **dose ledger** is the per-slot intake record. Every expected dose becomes
-  a slot with a resolved status — taken on time, taken late, skipped, missed —
+  a slot with a resolved status (taken on time, taken late, skipped, missed),
   and the [compliance rate](/explanation/medication-compliance/) is computed
   from the same slots, never from a parallel counter.
 
 ## Auth: sessions, refresh tokens, API tokens
 
-- **`Session`** — Postgres-backed browser sessions, sliding 30-day expiry.
-- **Refresh tokens** — per-device, one-time-use rotation with reuse-detection
+- **`Session`**: Postgres-backed browser sessions, sliding 30-day expiry.
+- **Refresh tokens**: per-device, one-time-use rotation with reuse-detection
   that revokes the device's token family.
-- **API tokens** — Bearer tokens stored as HMAC-SHA256 hashes (never plaintext),
+- **API tokens**: Bearer tokens stored as HMAC-SHA256 hashes (never plaintext),
   scoped (e.g. `measurements:write`). Each mint endpoint hardcodes its narrow
   scope.
 

@@ -1,0 +1,109 @@
+---
+title: Server data
+description: "The Server data group of the Admin console: the Backups page, the Encryption page with the recovery kit, and the Danger zone."
+---
+
+import { Image } from 'astro:assets';
+import adminBackups from '../../../assets/screenshots/admin-backups.png';
+
+The Server data group holds three pages: Backups, Encryption and the Danger
+zone. This page says what each control does. The procedures are in
+[Backups and restore](/guides/backups/) and
+[Encryption key rotation](/guides/encryption-key-rotation/).
+
+## Backups
+
+<figure>
+  <Image src={adminBackups} alt="Admin Backups page: a 'Recovery readiness' list with a row each for the database dump, weekly account copies, off-host copies, the restore drill, off-host backup, dumps in the bucket and the recovery kit, each marked done or open, above the list of backups" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>Recovery readiness judges whether this server could be put back after a loss, from every backup it makes. The captured instance had no off-host bucket, so those rows are open.</figcaption>
+</figure>
+
+The page has four parts, top to bottom.
+
+| Part | What it shows |
+| --- | --- |
+| [Recovery readiness](/guides/backups/#recovery-readiness) | Whether this server could be put back after a loss. The card also sits on the admin overview. |
+| **Database dump** | The newest good dump, whether it is kept on this server, off-host or both, the newest failed run, and how long deleted accounts stay in the dumps. |
+| Backup table | Run now, upload, download, a summary, and restore. A backup is a database row, not a file on disk, and the payload reaches the browser only through the download action. |
+| **Off-host copies** | One row per account with the state of its newest object in your bucket (fresh, due, stale, never, or no record yet), the size, and when the nightly run last checked it, stale first. |
+
+### Restore
+
+Restore asks you to type `RESTORE`.
+
+:::caution[A restore replaces, it does not merge]
+Every row the account gained after the snapshot was taken is removed with the
+rest of its class.
+:::
+
+- The restore runs in the background and the page shows its progress, also
+  after a reload. One restore per account runs at a time.
+- A restore never runs beside a backup or another large job (an import, a
+  nightly pass). While it waits, the page says which of the two it waits for
+  and since when; it starts about a minute after that job finishes.
+- **Also restore instance settings** is a checkbox beside the typed confirmation,
+  off by default. Off, the restore touches the snapshot owner's data only and
+  leaves registration, the second-factor requirement, the default language and
+  timezone, module availability, the notification and AI configuration and the
+  document caps as they are. Tick it only when you are rebuilding a host from
+  a snapshot, because those settings apply to every account.
+- The restore carries no credentials: API tokens, trusted devices, step-up
+  elevations, known devices and clinician share links are excluded. A restore
+  on the same server leaves them as they are; onto another server none of them
+  comes along.
+
+### Upload
+
+The upload takes a `.json` or `.json.gz` file of up to 512 MB and compresses a
+plain file in the browser first. A file whose account has been erased can go
+into a new account or an empty existing one, confirmed by typing its username.
+See [Restoring an erased account](/guides/backups/#restoring-an-erased-account).
+
+### Off-host copies
+
+Optional off-site copies use `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`,
+`BACKUP_S3_ACCESS_KEY`, `BACKUP_S3_SECRET_KEY` and `BACKUP_ENCRYPTION_KEY`.
+
+The list reads the worker's ledger, not the bucket, and says when off-host
+backup is not configured. It also reads the bucket's lifecycle rule and says
+when there is none (every nightly copy is then kept forever) or when the
+credential may not read it. Deleted or wiped accounts whose copies are still
+in the bucket are listed, with the bucket's answer when it refused to delete
+them. See
+[Which account has no copy](/guides/backups/#which-account-has-no-copy).
+
+## Encryption
+
+The page opens with the **Recovery kit**: every key a restore of this server
+needs, by id and fingerprint, where the keys are set on your platform, an
+optional **Check my copy** that compares a pasted key and discards it, and
+**I have a copy of every key**. Admins see a dashboard reminder until the kit
+is confirmed, and again when it lists a key the confirmation did not cover.
+See [The recovery kit](/explanation/encryption-at-rest/#the-recovery-kit).
+
+Below it:
+
+- encryption coverage,
+- rotation status with a **Rotate now** trigger,
+- the per-column key-id breakdown,
+- **Keys the backups still need**: per key id, the stored copies that need it
+  with the oldest date, and when the last off-host copy that needs it expires
+  under the bucket's lifecycle rule.
+
+Rotation is behind a step-up gate. A 401 here means you need a fresh second
+factor, or have none enrolled, in which case the rotation script from a source
+checkout is the way.
+
+The keys come from `ENCRYPTION_KEYS` and `ENCRYPTION_ACTIVE_KEY_ID`, or the
+legacy `ENCRYPTION_KEY`. A key is 64 hex characters or 32 bytes of base64;
+anything else stops the container at startup.
+
+## Danger zone
+
+One action: wipe all data on the instance. It requires typing `DELETE ALL`,
+which the server checks as well, and the response reports a count per table
+that held rows. It is not step-up gated, but it asks you to confirm it is you
+unless you signed in within the last five minutes.
+
+The wipe deletes nothing in the off-host bucket. Those copies are the way back
+from a wipe pressed by mistake.

@@ -1,63 +1,54 @@
 ---
 title: Enable the MCP connector
-description: Turn on the off-by-default MCP server, mint a read-only or read+write token, and point Claude.ai, ChatGPT, or Claude Desktop at your own health record.
+description: Turn on the MCP server, which is off by default, mint a read-only or read and write token, and point Claude.ai, ChatGPT, or Claude Desktop at your own health record.
 sidebar:
   order: 20
 ---
 
+import { Image } from 'astro:assets';
 import { Steps } from '@astrojs/starlight/components';
 import settingsMcp from '../../../assets/screenshots/settings-mcp.png';
 
-HealthLog can expose **one user's own health record** to an external client
-(Claude.ai, ChatGPT, Claude Desktop) over the Model Context Protocol (MCP). The
-client reads your figures — vitals, sleep, labs, medications, discovered drivers,
-nutrition and vitamins, the intraday pulse curve, stored ECG recordings, and a
-range of device metrics — and, if you opt in, can log a single self-reported
-reading back. Everything stays on your instance; the client only ever sees what
-it asks for, one record at a time. The mental-health screeners and the
-environmental signals stay off the connector by construction. See the
-[MCP server reference](/reference/mcp/) for the full read catalogue.
-
-The surface is **off by default**. It does nothing until three things are true,
-and the `/mcp` endpoint answers `404` until all three are in place. A
-self-hoster who never opts in gets zero new exposure.
+This page shows how to let an external client (Claude.ai, ChatGPT, Claude
+Desktop) read your own health record over the Model Context Protocol (MCP), and
+optionally log a single self-reported reading back. The surface is off by
+default, and `/mcp` answers `404` until the three prerequisites below hold.
 
 :::caution[Read this before enabling writes]
-A remote, write-capable connector reached over OAuth is a powerful combination.
-Read the [trust model](#trust-model) at the end of this page first, and see
-[How the MCP surface is secured](/explanation/mcp-security/) for the reasoning
-behind every limit.
+A write-capable connector that a remote client reaches over OAuth can add
+readings to your record. Read the [trust model](#trust-model) at the end of
+this page first, and see [How the MCP surface is secured](/explanation/mcp-security/) for the
+reasoning behind every limit.
 :::
 
 ## Prerequisites
 
-Three conditions gate the endpoint. Until every one holds, `/mcp` returns `404`.
-
 | Requirement | Why |
 | --- | --- |
-| **`APP_URL` is set** | The endpoint fails closed without a pinned canonical origin. `APP_URL` (or `NEXT_PUBLIC_APP_URL`) is what every OAuth document and audience check anchors to — the `Host` header is never trusted. Without it the surface stays invisible. |
-| **The global API is on** | The operator's instance-wide API switch must be enabled (it is by default). With it off, every token path — including `/mcp` — returns `404`. |
-| **The `mcp` module is on** | A per-account opt-in. It is one of the few modules that ship dark; you turn it on in Settings. Until then `/mcp` answers `404` for that account. |
+| **`APP_URL` is set** | The endpoint fails closed without a pinned canonical origin. `APP_URL` (or `NEXT_PUBLIC_APP_URL`) is what every OAuth document and audience check anchors to. The `Host` header is never trusted. Without it the surface stays invisible. |
+| **The global API is on** | The operator's instance-wide API switch must be enabled (it is by default). With it off, every token path, including `/mcp`, returns `404`. |
+| **The `mcp` module is on** | A per-account opt-in. It is one of the few modules that ship switched off. You turn it on in Settings. Until then `/mcp` answers `404` for that account. |
 
-`APP_URL` is the same origin you already use for passkeys and invite links — for
+`APP_URL` is the same origin you already use for passkeys and invite links, for
 example `https://health.example`. It must be reachable by the client you are
-connecting: Claude.ai and ChatGPT connect from their own servers, so the origin
-has to be a real public hostname for those; a LAN-only origin works for Claude
+connecting. Claude.ai and ChatGPT connect from their own servers, so the origin
+has to be a real public hostname for those. A LAN-only origin works for Claude
 Desktop over stdio.
 
 ## Enable the module
 
 In the app, open **Settings > MCP connector**. The card has three parts:
 
-- **Enable** — the opt-in switch. Toggle it on; `/mcp` goes live for your
-  account and the card shows your endpoint URL (`<origin>/mcp`).
+- **Remote MCP endpoint**: shows whether the connector is on and links to
+  **Settings > Modules**, where its switch is. Once it is on, `/mcp` goes live
+  for your account. **Connector URL** shows your endpoint (`<origin>/mcp`).
 - **Connected assistants**: cloud clients that completed the OAuth flow appear
-  here; you can revoke any of them.
+  here. You can revoke any of them.
 - **Connector tokens**: manual connector tokens (next section).
 
 <figure>
-  <img src={settingsMcp.src} alt="MCP settings page in dark theme: an enable switch for the MCP endpoint, a read-only connector URL field, an empty 'Connected assistants' panel, and a 'Connector tokens' card explaining that new tokens are read-only, with an allow-logging toggle and a token-name field" />
-  <figcaption>The MCP card with the endpoint still switched off and no assistant connected yet. The connector URL field shows the origin of the instance you are signed in to, so yours reads your own hostname rather than the capture instance's.</figcaption>
+  <Image src={settingsMcp} alt="MCP connector settings: the remote MCP endpoint with an Off chip, a read-only connector URL, an empty 'Connected assistants' panel, and a 'Connector tokens' card with a switch that allows logging and a field to name a new token" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The MCP page with the endpoint still switched off and no assistant connected yet. The connector URL shows the address of the server you are signed in to; the one in the picture is an example.</figcaption>
 </figure>
 
 ## Mint a connector token
@@ -66,13 +57,13 @@ Still under **Settings > MCP connector**, in **Connector tokens**:
 
 <Steps>
 
-1. **Choose the scope** with the **write** toggle:
+1. **Choose the scope** with the **Allow logging (health:write)** switch:
 
-   - **off** → a read-only token (`health:read`). This is the default and the
-     right choice unless you actually want the client to log readings.
-   - **on** → a read **and** write token (`health:read health:write`). The
-     write scope only ever admits the three confirmed, append-only write tools,
-     and it is **bound to `/mcp`** — it can never write over the regular REST
+   - **off**: a read-only token (`health:read`). This is the default and the
+     right choice unless you want the client to log readings.
+   - **on**: a read **and** write token (`health:read health:write`). The
+     write scope admits only the three confirmed, append-only write tools,
+     and it is **bound to `/mcp`**. It can never write over the regular REST
      API.
 
 2. **Name the token and create it.**
@@ -89,19 +80,18 @@ account has one. An account with neither, such as one that only signs in
 through single sign-on, creates tokens in the app without a further step.
 
 The MCP token never carries the `*` wildcard and never the per-medication
-ingest grants the medication API-endpoint toggle mints — it is the
-least-privilege MCP scope and nothing more. The same list shows the
-last-used time and lets you revoke any token.
+ingest grants the medication API-endpoint toggle mints. It holds the MCP scope
+and nothing else. The same list shows the last-used time and lets you revoke
+any token.
 
 Cloud clients that use OAuth (below) mint the `health:read` scope automatically,
 so for Claude.ai and ChatGPT you do not need to mint a token by hand. The manual
-token is for the stdio / power-user path and for clients you wire up with a
-static Bearer.
+token is for the stdio path and for clients you wire up with a static Bearer.
 
 ## Connect a client
 
 The endpoint is `<APP_URL>/mcp` for every remote client. A non-browser client
-(Claude.ai / ChatGPT server-side) sends no `Origin`, so it connects directly; a
+(Claude.ai / ChatGPT server-side) sends no `Origin`, so it connects directly. A
 browser `Origin` that does not match `APP_URL` is refused (`403`) as a
 DNS-rebinding defence.
 
@@ -113,8 +103,8 @@ DNS-rebinding defence.
 
 2. Claude.ai discovers the OAuth flow automatically: the `401` from `/mcp`
    points at `/.well-known/oauth-protected-resource`, which names the
-   authorization server, and the client walks `/authorize` → `/token`. PKCE
-   (S256) is mandatory; the built-in bridge accepts client-id-metadata-document
+   authorization server, and the client walks `/authorize`, then `/token`. PKCE
+   (S256) is mandatory. The built-in bridge accepts client-id-metadata-document
    clients with dynamic registration as a fallback.
 
 3. Approve the consent screen. It names where the access goes: the host the
@@ -127,8 +117,8 @@ DNS-rebinding defence.
 
 </Steps>
 
-There is no token to paste — OAuth mints and rotates a short-lived `health:read`
-access token (60 minutes, with a refresh token) behind the scenes.
+There is no token to paste. OAuth mints and rotates a short-lived `health:read`
+access token (60 minutes, with a refresh token).
 
 ### ChatGPT (remote)
 
@@ -137,11 +127,11 @@ access token (60 minutes, with a refresh token) behind the scenes.
 1. Add `<APP_URL>/mcp` as a connector. The same OAuth discovery applies.
 
 2. In ChatGPT's **default** (non-Developer) mode, the only tools it calls are
-   **`search`** and **`fetch`** — HealthLog's two-tool retrieval façade over the
+   **`search`** and **`fetch`**, HealthLog's two retrieval tools over the
    same server-authoritative reads. You ask in natural language ("what's my
    recent LDL?", "when was my left knee operation?", "what does the discharge
    letter say?") and it searches your record, then fetches the matching item
-   with a citation deep-link back into the app. Search covers measurements,
+   with a citation link back into the app. Search covers measurements,
    medications, lab values, visits and procedures, conditions, documents and
    vaccinations. Developer mode exposes the full tool catalogue.
 
@@ -149,8 +139,8 @@ access token (60 minutes, with a refresh token) behind the scenes.
 
 ### Claude Desktop (stdio)
 
-Claude Desktop runs a local process and speaks the protocol over stdio — no
-OAuth, no public hostname. Mint a token (above), then add an entry to
+Claude Desktop runs a local process and speaks the protocol over stdio, with no
+OAuth and no public hostname. Mint a token (above), then add an entry to
 `claude_desktop_config.json`:
 
 ```json
@@ -171,21 +161,30 @@ OAuth, no public hostname. Mint a token (above), then add an entry to
 }
 ```
 
-The stdio entrypoint reads the token from `HEALTHLOG_MCP_TOKEN` (preferred —
-keeps the secret out of the process argument list) or as the first CLI argument.
-With no token it refuses to start; running it with a minted token **is** the
-opt-in. It needs database access, so it runs from a checkout with the same
-`DATABASE_URL` / `API_TOKEN_HMAC_KEY` / `ENCRYPTION_KEYS` your instance uses.
+The stdio entrypoint reads the token from `HEALTHLOG_MCP_TOKEN` (preferred,
+because it keeps the secret out of the process argument list) or as the first
+CLI argument. With no token it refuses to start. Running it with a minted token
+is the opt-in. It needs database access, so it runs from a checkout with the
+same `DATABASE_URL` / `API_TOKEN_HMAC_KEY` / `ENCRYPTION_KEYS` your instance
+uses.
 
-:::note
-Run `tsx` via `pnpm dlx` — the production standalone image strips `tsx`, so the
-stdio entrypoint is a local-only tool. stdout is the JSON-RPC channel;
+Run `tsx` via `pnpm dlx`. The production standalone image strips `tsx`, so the
+stdio entrypoint is a local-only tool. stdout is the JSON-RPC channel, and
 diagnostics go to stderr.
-:::
 
 ## Trust model
 
-The limits are structural; the reasoning is in
+The connector exposes one user's own health record. The client reads your
+figures: vitals, sleep, labs, medications, discovered drivers, nutrition and
+vitamins, the intraday pulse curve, stored ECG recordings, and a range of
+device metrics. The [MCP server reference](/reference/mcp/) has the full read
+catalogue.
+
+Everything stays on your instance. The client sees only what it asks for, one
+record at a time. The mental-health screeners and the environmental signals are
+never on the connector. A self-hoster who never opts in gets no new exposure.
+
+The limits are built into the server. The reasoning is in
 [How the MCP surface is secured](/explanation/mcp-security/) and the one-line
 rules in the [MCP server reference](/reference/mcp/#security-and-write-model).
 What is left to you:
@@ -196,7 +195,7 @@ What is left to you:
 - Use a read-only token unless you need writes. It is the default, and a
   read-only session never sees the write tools.
 - Confirm every write yourself. A write tool first shows the reading it
-  would store; a client that confirms on its own defeats that step.
+  would store. A client that confirms on its own defeats that step.
 
 A connector reads the record of the account that minted it, never one you open
 through [shared access](/guides/shared-access/).

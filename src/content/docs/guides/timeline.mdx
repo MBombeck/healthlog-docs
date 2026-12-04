@@ -5,14 +5,17 @@ sidebar:
   order: 3
 ---
 
+import { Image } from 'astro:assets';
+import timelineWide from '../../../assets/screenshots/timeline-wide.png';
+
 The timeline puts the years side by side: conditions, allergies, medications,
 vaccinations, doctor visits and procedures, labs and documents on one time
 axis, with up to six of your values, your chosen lab markers and your own symptoms
-running underneath. It arrived in v1.42.0 as a module of its own.
+running underneath.
 
 ## Switch it on
 
-The timeline is **off by default**. Turn it on under **Settings, Modules**,
+The timeline is **off by default**. Turn it on under **Settings > Modules**,
 **Timeline**. An operator can make it unavailable for the whole instance like
 any other module.
 
@@ -33,6 +36,17 @@ off never appears.
 
 On a window 768 px and wider the lanes are drawn on one time axis with a
 year, month or week grid. Zoom between **All**, **12 months** and **3 months**.
+The axis ends at today: three months and twelve months are the last three and
+twelve months up to now, with no empty future on the right.
+
+On a large screen the timeline uses the room. From a window 1600 px wide the
+page grows with it, up to 2200 px, so a year of entries is spread out and not
+squeezed into a column. Every other page keeps its usual width.
+
+<figure>
+  <Image src={timelineWide} alt="The timeline on a wide screen over three months: lanes for life events, illness, medications, vaccinations, visits, lab results and the cycle, above lines for blood pressure, weight and resting heart rate, with today marked at the right edge" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>Three months on a 1920 px window. The axis ends at today.</figcaption>
+</figure>
 
 The timeline opens on a window that fits your record, unless
 the address already names a zoom. Normally that is the last three months. A
@@ -47,7 +61,9 @@ line marks today.
 Below the lanes, a menu lets you add up to six value lines. Each line is a
 series of means, and the zoom decides over what: quarters on **All** when it
 spans more than two years, months on **12 months** and on a shorter **All**,
-weeks on **3 months**. A period without a reading has no point. A short gap,
+weeks on **3 months**. A period without a reading has no point, and a value
+with no reading at all in the chosen window is one short row with its name and
+a dash. A short gap,
 up to one quarter, two months or four weeks, is bridged with a dashed line
 between the two real points; a longer gap leaves the line open. A mean from
 fewer than three readings is drawn as a hollow point, so a thin period is easy
@@ -69,7 +85,7 @@ such.
 
 ### Lab values
 
-Since v1.46.3 the values menu has a **Lab values** section with the lab
+The values menu has a lab section with the lab
 markers your record holds readings for, ferritin or HbA1c for example, in the
 same groups as the [labs](/guides/labs/) list. A marker you hid is not
 offered; one you had already chosen keeps its line until you untick it. Up to
@@ -90,7 +106,7 @@ readings.
 
 ### Your own symptoms
 
-Since v1.47.1 the values menu also has a **Symptoms** section with every
+The values menu also has a **Symptoms** section with every
 [symptom of your own](/guides/illness/#your-own-symptoms) you have logged at
 least once. A symptom you hid is offered too, marked as hidden, because hiding
 keeps its history. Up to 24 symptoms can be shown at once.

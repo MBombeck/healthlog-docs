@@ -14,8 +14,8 @@ below on which credentials reach them in practice.
 
 FHIR (Fast Healthcare Interoperability Resources) is HL7's healthcare-data
 interoperability standard. Release 4 (**R4**) is the principal production and
-regulatory reference version. It models health data as modular **resources** —
-`Patient`, `Observation`, `MedicationStatement`, and so on — each addressable
+regulatory reference version. It models health data as modular **resources**
+(`Patient`, `Observation`, `MedicationStatement`, and so on), each addressable
 over a RESTful HTTP endpoint, exchanged as JSON. The pull-based, resource-oriented
 design is what lets a third-party EHR request exactly the slice it needs. For
 background, see the [FHIR R4 specification](https://hl7.org/fhir/R4/).
@@ -32,7 +32,7 @@ is deleted; turning the module back on finds the history complete.
 ## Endpoints
 
 The routes check the `fhir:read` scope, but no user-facing mint produces a
-token scoped to it — every mint grants a wildcard or an unrelated narrow scope.
+token scoped to it: every mint grants a wildcard or an unrelated narrow scope.
 In practice the endpoints are reached with a cookie session or a wildcard
 Bearer token; the capabilities endpoint reports this as `scopeMintable: false`.
 

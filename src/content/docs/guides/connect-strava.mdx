@@ -1,12 +1,12 @@
 ---
 title: Connect Strava
-description: OAuth2 setup for Strava — bring-your-own API application, the activity:read_all scope, what syncs (workouts only), duplicate collapsing, and troubleshooting.
+description: OAuth2 setup for Strava. Covers the bring-your-own API application, the activity:read_all scope, what syncs (workouts only), duplicate collapsing, and troubleshooting.
 sidebar:
   order: 7
 ---
 
 HealthLog reads your Strava activities and folds them into the same workout
-history as every other source. Strava is a **workout source only** — its API is
+history as every other source. Strava is a **workout source only**. Its API is
 activity-centric and exposes no sleep, recovery, body-composition or glucose
 data, so connecting it adds runs, rides, swims and the rest to your workout
 surface and nothing else.
@@ -15,16 +15,16 @@ The OAuth app is brought **per user**: each self-hoster registers their own
 Strava API application and pastes the client id/secret into Settings, where
 they are stored AES-256-GCM-encrypted at rest. Strava caps every newly-created
 app at "single-player mode" (an athlete capacity of 1) until you request a
-capacity increase — perfectly fine for a personal self-host, and the reason a
+capacity increase. That is fine for a personal self-host, and it is the reason a
 single shared app cannot serve many operators.
 
-## What you get — and what you don't
+## What you get and what you don't
 
 **Covered** (one workout row per activity): sport type, start and end time,
 moving duration, distance, elevation gain, average and maximum heart rate (when
 the activity recorded it), and calories. Power, cadence, the "trainer" /
 "commute" flags and the activity name are kept on the row's metadata for
-provenance but are **not** surfaced as training analytics — HealthLog treats
+provenance but are **not** surfaced as training analytics. HealthLog treats
 Strava as another workout source, not a training-load platform.
 
 **Not covered**: Strava exposes no daily metrics (steps, sleep, resting heart
@@ -35,7 +35,7 @@ rate, weight, …). Those come from your wearable's own integration or from
 ## Duplicate activities are collapsed automatically
 
 If you record a run on an Apple Watch **and** it also lands in Strava, the same
-run arrives twice — once via Apple Health, once via Strava. HealthLog keeps one
+run arrives twice, once via Apple Health, once via Strava. HealthLog keeps one
 canonical row per logical workout using your
 [source-priority ladder](/guides/source-priority/): by default the
 device-native capture (Apple Health and Withings) wins over the Strava copy,

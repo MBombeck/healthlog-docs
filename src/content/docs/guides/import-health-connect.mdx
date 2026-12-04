@@ -1,18 +1,24 @@
 ---
 title: Import Health Connect
-description: Export your data from Health Connect on Android, take the ZIP through a cloud storage app and upload it to HealthLog. What is imported, what is left out, and why a second import changes nothing.
+description: Bring Health Connect data from an Android phone into HealthLog, by uploading its export or with the HealthLog Sync app. What is imported, what is left out, and why a second import changes nothing.
 sidebar:
   order: 5
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-HealthLog reads the export file of Health Connect, the health
-data store built into Android. There is no Android app and no live sync: you
-export on the phone, then either upload the file or let HealthLog
+HealthLog reads the export file of Health Connect, the health data store built
+into Android. You export on the phone, then either upload the file or let
+HealthLog
 [fetch the scheduled export from a WebDAV or Nextcloud folder](#fetch-it-from-a-webdav-or-nextcloud-folder),
 and a background job imports it. Values from this path show **Health Connect**
 as their source.
+
+If you would rather not export at all, the
+[HealthLog Sync app](#healthlog-sync-for-android-early-preview) sends new
+readings from the phone as they are recorded. It is an early preview. Both
+ways write the same records, so you can use one, the other, or both without
+anything landing twice.
 
 ## What you need
 
@@ -178,6 +184,65 @@ The fetch reports an outcome (not found, password refused, server error) for any
 path on an allowed server. It returns no content, but it does tell an account
 whether a path exists on a server the operator listed, which is worth knowing
 before you list a shared server.
+
+## HealthLog Sync for Android (early preview)
+
+HealthLog Sync is a small open-source Android app that reads Health Connect in
+the background and sends what changed to your own HealthLog server. The app is
+still in testing; a server on 1.50 or newer is ready for it.
+
+### Pair the phone
+
+<Steps>
+
+1. In HealthLog, open **Settings > Integrations** and choose **Connect Android
+   device**. A QR code appears.
+
+2. Scan it with the HealthLog Sync app. The code is valid for ten minutes and
+   pairs one phone once. **New code** makes another.
+
+3. The phone now appears in the list of sources. **Disconnect** removes it and
+   its access at once.
+
+</Steps>
+
+The app gets a token that can do two things: ask what the server takes, and
+send data. It cannot read your record back. The token lasts a year and every
+sync moves that date out, so a phone in use never expires and a lost one stops
+within a year.
+
+### What it sends
+
+- Weight, body fat, lean mass, blood pressure, resting heart rate, HRV, SpO₂,
+  respiratory rate, glucose, body temperature and VO₂ max as single readings.
+- Heart rate, sleep with its stages, and workouts.
+- Steps, active energy and distance as day totals that Health Connect computes
+  itself, so its app priority has already removed doubles.
+- Meals, each with its name, meal type and nutrients. HealthLog adds up the
+  day's nutrient totals from them. See [Meals](/guides/nutrients/#meals).
+- **Hydration** as the day's water total.
+- **Periods**: menstruation flow and period records become cycle days.
+- Deletions. A reading you delete in Health Connect is removed in HealthLog.
+
+Meals and hydration need the **Nutrients** module, and periods need
+[cycle tracking](/guides/cycle-tracking/). While one is off, its records are
+skipped and nothing is stored for it.
+
+### How periods are filed
+
+A flow record marks the day it falls on. A period record marks every day it
+covers, up to 15, as light flow unless a flow record says otherwise for that
+day. A day you already logged in HealthLog stays as you logged it, and a day
+you deleted in HealthLog stays deleted when the phone sends it again. Removing
+a record in Health Connect takes its days back out. Cervical mucus, ovulation
+tests, spotting and sexual activity are not read, the same as in the export
+import.
+
+### When the phone goes quiet
+
+A phone that stops syncing is treated like a quiet iPhone: HealthLog tells you
+once, and the notice leads to the phone's row under **Settings >
+Integrations**. Opening the app on the phone is usually enough.
 
 ## Source priority
 
