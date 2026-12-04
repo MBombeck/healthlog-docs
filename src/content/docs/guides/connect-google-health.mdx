@@ -75,11 +75,11 @@ Google publishes more of the wire format.
    `access_type=offline` + `prompt=consent` so Google issues a refresh token.
 
 3. **Wire the credentials in Settings.** Sign in as the target user, open
-   **Settings, Integrations, Google Health**, and paste the client ID and
+   **Settings > Integrations > Google Health**, and paste the client ID and
    secret. They are stored on your user record, encrypted AES-256-GCM at rest,
    not in `.env`.
 
-4. **Connect.** Click **Connect with Google Health**. HealthLog exchanges the
+4. **Connect.** Click **Connect with Google**. HealthLog exchanges the
    returned code for tokens, stores them encrypted, and queues a full-history
    backfill. There is **no webhook**. Google Health syncs on an hourly poll.
 
@@ -128,11 +128,7 @@ connect is running, **Sync now** says that a sync is already in progress and
 shows its progress instead of starting a second one. The card says "Older
 history is loading in the background" until the backfill is done.
 
-The first sync also reads the whole sleep history. Before v1.46.3 a few years
-of sleep could stall it: the clean-up of re-scored nights handed each night
-the segment ids of the entire fetch, which made more than a thousand oversized
-database queries that each failed and kept the server busy for many minutes.
-Each night now looks only at its own segments.
+The first sync also reads the whole sleep history.
 
 ### The backfill runs in slices
 
@@ -251,7 +247,7 @@ spent waiting for Google's rate limit. Before you do anything:
    `stopReason: "rate_limited"` on several slices in a row is normal for a
    large account.
 2. Check that recent data still arrives. The hourly sync runs between slices,
-   so the card should stay on **Working** with new readings.
+   so the connection should stay **Active** with new readings.
 3. If you see `google_health.backfill.stuck`, read the job's failure message:
    it names the data type that did not move and why. The job is retried a few
    times on its own. After that, restart the container to offer the backfill
@@ -292,7 +288,7 @@ per-user Settings card.
   works for the test users you list in the consent screen, which is fine for a
   self-host, but Google **expires the refresh token after 7 days**. When
   that happens the sync stops with a soft "needs reconnect" state rather
-  than a hard error, and the Google Health card shows **Action needed** with
+  than a hard error, and the Google Health connection shows **Sign-in expired** with
   a **Reconnect** button: click it, complete the Google consent once more,
   and syncing resumes. This is the price of avoiding CASA: expected, not a bug.
   (Publishing the client past verification removes the 7-day expiry but
@@ -303,15 +299,9 @@ per-user Settings card.
 - If Google Health and another source both supply the same vital, the
   per-metric [source priority](/guides/source-priority/) decides which reading
   is canonical.
-- One Google account connects to one HealthLog profile per instance. From
-  v1.44.0 to v1.46.3 every connection stored the same placeholder as its
-  Google account id, so a second profile on the same instance was turned away
-  with "This Google account is already connected to another HealthLog
-  profile", even on a reconnect. Since v1.46.4 the connect stores the
-  account's real id, and the update cleared the placeholder; a profile that
-  was turned away connects with its next attempt. Since v1.46.6 a connection
-  whose id the update cleared reads its real id back after a clean sync, so
-  the one-account-per-profile check covers it again.
+- One Google account connects to one HealthLog profile per instance. A
+  second profile is turned away with "This Google account is already
+  connected to another HealthLog profile".
 
 ## Disconnect
 
@@ -320,7 +310,7 @@ connection. Previously synced measurements stay in the database.
 
 ## Garmin owners
 
-Since v1.47.0 HealthLog reads Garmin Connect directly through Garmin's
+HealthLog reads Garmin Connect directly through Garmin's
 Personal API, with a key you create in your own Garmin account; see
 [Connect Garmin](/guides/connect-garmin/). It brings in more than the phone
 platforms carry, Body Battery, Garmin's all-day stress level and its sleep

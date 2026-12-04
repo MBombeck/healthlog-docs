@@ -37,26 +37,27 @@ Desktop over stdio.
 
 ## Enable the module
 
-In the app, open **Settings, MCP connector**. The card has three parts:
+In the app, open **Settings > MCP connector**. The card has three parts:
 
-- **Enable**: the opt-in switch. Toggle it on. `/mcp` goes live for your
-  account and the card shows your endpoint URL (`<origin>/mcp`).
+- **Remote MCP endpoint**: shows whether the connector is on and links to
+  **Settings > Modules**, where its switch is. Once it is on, `/mcp` goes live
+  for your account. **Connector URL** shows your endpoint (`<origin>/mcp`).
 - **Connected assistants**: cloud clients that completed the OAuth flow appear
   here. You can revoke any of them.
 - **Connector tokens**: manual connector tokens (next section).
 
 <figure>
-  <Image src={settingsMcp} alt="MCP connector settings: the remote MCP endpoint with an Off chip, a read-only connector URL, an empty 'Connected assistants' panel, and a 'Connector tokens' card explaining that new tokens can only read" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <Image src={settingsMcp} alt="MCP connector settings: the remote MCP endpoint with an Off chip, a read-only connector URL, an empty 'Connected assistants' panel, and a 'Connector tokens' card with a switch that allows logging and a field to name a new token" widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The MCP page with the endpoint still switched off and no assistant connected yet. The connector URL shows the address of the server you are signed in to; the one in the picture is an example.</figcaption>
 </figure>
 
 ## Mint a connector token
 
-Still under **Settings, MCP connector**, in **Connector tokens**:
+Still under **Settings > MCP connector**, in **Connector tokens**:
 
 <Steps>
 
-1. **Choose the scope** with the **write** toggle:
+1. **Choose the scope** with the **Allow logging (health:write)** switch:
 
    - **off**: a read-only token (`health:read`). This is the default and the
      right choice unless you want the client to log readings.
@@ -111,7 +112,7 @@ DNS-rebinding defence.
    application running on this device" for a local address. A client that
    registered itself on the spot also gets a warning to allow only if you
    started the connection from that host yourself, because the name it shows
-   is its own claim. The connection then appears under **Settings, MCP
+   is its own claim. The connection then appears under **Settings > MCP
    connector**, in Connected assistants, where you can revoke it.
 
 </Steps>
@@ -190,7 +191,7 @@ What is left to you:
 
 - Connect only clients you trust. Anything holding a valid token or a live
   OAuth connection reads your health record. Revoke connections and tokens you
-  no longer use under **Settings, MCP connector**.
+  no longer use under **Settings > MCP connector**.
 - Use a read-only token unless you need writes. It is the default, and a
   read-only session never sees the write tools.
 - Confirm every write yourself. A write tool first shows the reading it

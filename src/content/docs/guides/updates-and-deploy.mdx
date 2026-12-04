@@ -146,7 +146,7 @@ and columns. Seven touch data you already have:
 - `0551` stores the state of the server setup. On an instance that already has
   accounts it marks the setup as finished, so an upgrade never offers it to a
   server that has been running. A fresh install offers it to its first admin.
-  It stays reachable from Admin, System status either way.
+  It stays reachable from Admin > System status either way.
 - `0557` finds the older deletions that the phone itself reported and marks
   them as deleted in Apple Health. It only does so where the audit log proves
   it; everything else stays as `0546` left it, the safe side for a deletion

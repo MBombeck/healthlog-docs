@@ -14,7 +14,7 @@ a QR code a first responder can scan. It holds what you have entered and nothing
 The card is put together from what you already keep in HealthLog:
 
 - blood type, implants and devices, emergency contacts, the advance directive,
-  the organ donor declaration and the note, from **Settings, Health profile,
+  the organ donor declaration and the note, from **Settings > Health profile >
   Emergency information**;
 - your active allergies, severe ones first, with the reaction where recorded;
 - ongoing chronic conditions and the conditions you wrote in your health
@@ -25,10 +25,9 @@ The card is put together from what you already keep in HealthLog:
 - your date of birth.
 
 Open **Emergency card** from the account menu: the avatar menu at the foot of
-the sidebar, or the avatar in the top bar on a phone. It no longer has a place
-of its own in the sidebar or the **More** sheet. You also reach it from the
-button on **Emergency information** in **Settings, Medical history**, the card
-in **Settings, Health record**, or by searching for "emergency card". The
+the sidebar, or the avatar in the top bar on a phone. You also reach it from the
+button on **Emergency information** in **Settings > Medical history**, the card
+in **Settings > Doctor report**, or by searching for "emergency card". The
 address is `/emergency-card`.
 
 It is the card of the record on screen. In your own record that is yours. The
@@ -39,7 +38,7 @@ record never sees or manages that person's card, at any access level.
 ## On your phone, without a connection
 
 HealthLog does not work offline on purpose: a signed-in page is never stored on
-the device, so a lost phone does not hand out your record. **Save offline copy**
+the device, so a lost phone does not hand out your record. **Offline copy**
 downloads the card as one HTML file instead. It has no script and makes no
 network request, so it opens from the Files app or a home-screen bookmark with no
 connection. It shows what the card held on the day you saved it, and says so.
@@ -47,7 +46,7 @@ Save it again after a change.
 
 ## In your wallet
 
-**Wallet card (PDF)** prints both sides of a credit-card-sized card on one A4
+**Card as PDF** prints both sides of a credit-card-sized card on one A4
 page: print at 100 percent, cut along the outline, fold at the dashed line. The
 front holds blood type, allergies, conditions, medications and a pregnancy; the
 back holds contacts, implants and the declarations. Text that does not fit is
@@ -66,7 +65,7 @@ The QR link lets someone read the card without signing in. You decide:
   then on.
 
 The link and its code are shown once, when you make the link, so the page offers
-**Wallet card with QR code (PDF)** right then. Making a link asks you to confirm
+**PDF with QR code** right then. Making a link asks you to confirm
 it is you. The page tells you how often the link was opened and when last, and
 every opening is written to your audit log. Only one link is live at a time; to
 change what it shows, revoke it, make a new one, and print the card again.
@@ -78,7 +77,7 @@ change what it shows, revoke it, make a new one, and print the card again.
 - **A restore.** The link is not part of a backup. After a restore, make a new
   link and print the card again.
 - **The API switch.** If the operator turns off **API** ("Allow API endpoints
-  and API tokens.") under **Admin, Push and channels**, the link stops
+  and API tokens.") under **Admin > Push and channels**, the link stops
   working, and so do the [cycle](/guides/cycle-calendar-feed/) and
   [care](/guides/care-calendar-feed/) calendar feed links. An operator who
   wants the emergency links to keep working leaves that switch on.

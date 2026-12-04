@@ -69,7 +69,7 @@ See [Configure AI providers](/guides/ai-providers/).
 Four more layers can stop a model call before anything is sent, and each one can
 only take away:
 
-- **The operator's switches.** Under Admin, Coach, a master switch and four
+- **The operator's switches.** Under Admin > Coach, a master switch and four
   switches (Coach, daily briefing, status notes, reading documents) stop the AI
   work they cover. That means nothing covered is sent to a model,
   including background work queued before the switch was flipped, not just that
@@ -142,13 +142,13 @@ destination the operator chooses:
   deleting an account, deleting a managed profile or **Delete all
   data** also deletes that account's copies from the bucket. See
   [Backups](/guides/backups/).
-- **Error reporting.** With GlitchTip configured under Admin, Monitoring,
+- **Error reporting.** With GlitchTip configured under Admin > Monitoring,
   server errors are sent to that GlitchTip, with secrets and sensitive fields
   redacted first (see [Redaction at the boundary](#redaction-at-the-boundary)).
   Errors in the browser go through the server's relay, which accepts them only
   from a signed-in caller, 20 a minute per account, so an error on a page
   before sign-in is not reported.
-- **Page analytics.** With Umami configured under Admin, Monitoring, page
+- **Page analytics.** With Umami configured under Admin > Monitoring, page
   views are sent to that Umami through the server. Off by default.
 - **Log shipping.** With `LOKI_ENDPOINT` set, the server's structured logs go to
   that Loki.
@@ -273,7 +273,7 @@ holding manage grants on it. The reasoning is in
 | Document picker | Only to your own archive, while you search or import | `DOCUMENT_SOURCE_ORIGINS`, your stored token |
 | Weather | Rounded coordinates, once a home location is set | Home location; `OPENMETEO_BASE_URL` |
 | Off-host backups | Encrypted on the server, to the operator's bucket | The `BACKUP_*` variables |
-| Error reporting, page analytics, log shipping | Only to services the operator set up | Admin, Monitoring; `LOKI_ENDPOINT` |
+| Error reporting, page analytics, log shipping | Only to services the operator set up | Admin > Monitoring; `LOKI_ENDPOINT` |
 | Usage telemetry | No | None exists |
 | Breach check, update check, sign-in location | Yes, small and without health data | `PASSWORD_BREACH_CHECK_DISABLED`, `UPDATE_CHECK_DISABLED`, `IP_GEO_LOOKUP_DISABLED` |
 | Clinician share | Only via a link you create and revoke | Scoped, time-limited |

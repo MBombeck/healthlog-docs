@@ -84,10 +84,8 @@ dashboard pillar, the card, the detail page, and more. They all read the same
 `src/lib/analytics/compliance.ts`, so there is no second implementation to drift.
 
 The dashboard tile runs a schedule-anchored engine of its own rather than the
-ledger read, and until v1.38.15 it counted a deliberate skip as expected and
-missed, so the same day could read two rates. It subtracts the day's skips now,
-capped at the slots that day minted, and one test feeds both engines the same
-fixture and asserts one figure.
+ledger read. It subtracts the day's skips, capped at the slots that day
+minted, so both show the same rate.
 
 :::note[Tracking, not advice]
 HealthLog tracks whether doses were taken on schedule. It does not advise on

@@ -32,7 +32,7 @@ each other. Sparse logging is never read as a deficiency.
 ## Enabling it
 
 The module is **off by default for every account**, fresh install included.
-Enable it under **Settings, Modules** ("Nutrients"), or with the one-tap
+Enable it under **Settings > Modules** ("Nutrients"), or with the one-tap
 prompt on the Nutrients page. The external-AI options and the daily note stay
 off until you turn them on.
 
@@ -72,9 +72,9 @@ the day's micronutrients. Give the medication its composition per tablet or
 capsule, typed in or read from a label photo; see
 [What a supplement contains](/guides/track-medications/#what-a-supplement-contains).
 
-The Nutrients page then shows where each amount comes from: **Synced** (from
-Apple Health), **Health Connect**, **External** (a food tracker or script with
-a token), **Entered** (by hand) and **Supplements**. The parts shown add up to
+The Nutrients page then shows where each amount comes from: Apple Health, Health Connect, an external
+source (a food tracker or script with a token), what you entered by hand, and
+**Supplements**. The parts shown add up to
 the day's total.
 
 ## How a day's total is counted
@@ -89,7 +89,7 @@ the parts that counted.
 
 ## Your own targets
 
-On the energy and macronutrients card, **Set target** stores a daily amount
+On the energy and macronutrients card you can set a daily target
 for the nutrient you are looking at: either an amount to reach (protein, for
 instance) or a limit to stay under (sugar). The chart then draws your number
 instead of the reference value. Clear it with **Remove target**. Targets are
@@ -159,7 +159,7 @@ Where you see them:
 - **The day view** lists each meal at its time, with its name and its energy
   and protein on one line. A tracker that sent no name shows the meal type
   (breakfast, lunch, dinner or snack), or just "Meal".
-- **Insights, Nutrients** lists the last week's meals per day, under the
+- **Insights > Nutrients** lists the last week's meals per day, under the
   totals.
 
 <figure>
@@ -199,13 +199,13 @@ a script or bridge can post meals with the same token it uses for day totals
 Under **Insights**, **Nutrients**, the **Energy balance** card sets what you
 ate against what your body used, day by day:
 
-- **Eaten** is the day's energy total from the nutrient data: whatever your
+- Eaten is the day's energy total from the nutrient data: whatever your
   phone or a bridge sends (Apple Health, Health Connect, or a script on
   `POST /api/nutrients/batch`). HealthLog has no meal form; the meals it
   shows are imported, see [Meals](#meals).
-- **Used** is resting energy plus active energy, the day sums your watch or
+- Used is resting energy plus active energy, the day sums your watch or
   tracker sends (`BASAL_ENERGY_BURNED` and `ACTIVE_ENERGY_BURNED`).
-- **Balance** is eaten minus used. A negative number is a deficit, a positive
+- The balance is eaten minus used. A negative number is a deficit, a positive
   one a surplus. The card shows the number and leaves the judgement to you.
 
 The headline is the average balance of the last seven days, once four of them

@@ -60,12 +60,12 @@ The gear opens these:
 - **What I can see.** The data areas the Coach may read, each a switch, and how
   far back it may look (see below). A change is saved at once.
 - **Memory.** A link, **Memory** with the number of things the Coach keeps,
-  opens the list under Settings, Coach. See
+  opens the list under Settings > Coach. See
   [What the Coach remembers](#what-the-coach-remembers).
 - **All AI settings.** Keys, sign-ins and the fallback order stay in
-  **Settings, AI provider**.
+  **Settings > AI provider**.
 
-**Settings, Coach** sums this up in one line, for example "The Coach sees 8 of
+**Settings > Coach** sums this up in one line, for example "The Coach sees 8 of
 10 data areas and looks back 90 days", with a link, **Open Coach settings**,
 that opens the Coach page with these settings open (`/coach?settings=data`).
 
@@ -104,7 +104,7 @@ with their own time windows; the lookback is a Coach setting.
 ## Thinking depth
 
 With a model that can reason, the Coach thinks before it answers. **Thinking
-depth**, in the quick settings and under Settings, Coach, sets how much:
+depth**, in the quick settings and under Settings > Coach, sets how much:
 **Off**, **Low**, **Medium** or **High**. **Medium** is the default. Deeper
 thinking gives more careful answers, takes a little longer and uses more
 tokens.
@@ -290,7 +290,7 @@ my last answer, unchanged." The others start a normal Coach turn.
 
 Suggestions sit under the latest answer only, disappear while the Coach is
 answering, and do not appear beside a clarifying question. To turn them off,
-switch off **Suggest follow-up questions** under **Settings, Coach** in
+switch off **Suggest follow-up questions** under **Settings > Coach** in
 **Coach settings**, then **Save**. That also turns off **Keep looking**.
 
 ## Keep looking
@@ -363,7 +363,7 @@ only if you say yes; unanswered, it lapses after 14 days.
 
 ### The memory list
 
-**What the Coach remembers** under Settings, Coach lists everything, by
+**What the Coach remembers** under Settings > Coach lists everything, by
 category, each with where it came from: **from you** for what you asked it to
 keep or confirmed, **from the Coach** for what it kept or worked out itself.
 **Edit** changes the wording (3 to 160 characters); an edited health entry
@@ -401,10 +401,10 @@ A table's values are health data, so they are handled as such:
   short description of the tables earlier answers read (source, window, row
   count), never their values. To use one again, it asks the server to show the
   stored table.
-- **Excluded metrics never reach the model.** A metric you excluded under
-  **Exclude metrics** in Coach settings, or whose module is switched off, is
-  not read on any turn. An earlier table of that metric is no longer named to
-  the model and cannot be shown again.
+- **Excluded metrics never reach the model.** A metric you switched off under
+  **What the Coach sees** in the Coach settings, or whose module is switched
+  off, is not read on any turn. An earlier table of that metric is not named
+  to the model and cannot be shown again.
 - **Switched-off modules hide their tables.** If you later switch off the
   module a stored table belongs to, the table is not shown ("This table is
   hidden because its module is switched off") and is not even decrypted.

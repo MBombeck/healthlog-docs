@@ -23,7 +23,7 @@ Run it three times, one value each for `POSTGRES_PASSWORD`, `ENCRYPTION_KEY`,
 and `API_TOKEN_HMAC_KEY`. Back up `ENCRYPTION_KEY` somewhere outside the box.
 It encrypts your health data at rest; if it is lost, the encrypted columns
 cannot be recovered. The admin is asked to confirm that copy under
-Admin, Encryption, and a server started with a key that does not open its data
+Admin > Encryption, and a server started with a key that does not open its data
 refuses to serve and says why; see
 [The recovery kit](/explanation/encryption-at-rest/#the-recovery-kit).
 
@@ -49,7 +49,7 @@ normal, and all three come back the day a TLS proxy fronts the app.
 HealthLog ships a Portainer app template that deploys the app and its
 PostgreSQL database as one stack from the project's `docker-compose.yml`.
 
-1. In Portainer open **Settings, App Templates** and set the URL to
+1. In Portainer open **Settings > App Templates** and set the URL to
 
    ```
    https://raw.githubusercontent.com/MBombeck/HealthLog/main/docs/self-hosting/portainer/templates.json
@@ -101,7 +101,7 @@ is required for either.
 ### Compose Manager (recommended)
 
 1. Install **Compose Manager** from Community Applications.
-2. Under **Settings, Docker, Compose Manager** add a new stack named
+2. Under **Settings > Docker > Compose Manager** add a new stack named
    `healthlog`.
 3. Paste the project's
    [`docker-compose.yml`](https://github.com/MBombeck/HealthLog/blob/main/docker-compose.yml)

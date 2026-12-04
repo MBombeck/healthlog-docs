@@ -40,11 +40,11 @@ each user's grant scoped to credentials they control.
      `read:*` scopes are read-only.
 
 2. **Wire the credentials in Settings.** Sign in as the target user, open
-   **Settings, Integrations, WHOOP**, and paste the client ID and secret. They
+   **Settings > Integrations > WHOOP**, and paste the client ID and secret. They
    are AES-256-GCM-encrypted at rest. There is no `WHOOP_CLIENT_ID/SECRET` env
    var.
 
-3. **Connect.** Click **Connect WHOOP**. The flow redirects to WHOOP, exchanges
+3. **Connect.** Click **Connect with WHOOP**. The flow redirects to WHOOP, exchanges
    the code for an access + refresh token, and queues a full-history backfill.
    The webhook is **not** registered by this flow. You register the webhook
    URL once, at the app level, in the WHOOP developer console (see the env-var
@@ -109,7 +109,7 @@ connection already has.
 
 ### Which sleep debt you see
 
-Open **Settings, Sources** and find **Sleep debt**. The list has your devices
+Open **Settings > Source priority** and find **Sleep debt**. The list has your devices
 and **Computed**, HealthLog's own balance from your nights. The first entry
 that has a figure right now is the one you see. The device comes first by
 default. Move **Computed** to the top if you would rather read HealthLog's

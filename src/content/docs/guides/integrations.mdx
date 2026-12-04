@@ -1,37 +1,40 @@
 ---
 title: Integration status and problems
-description: How every connection reports its state in Settings, what the four states mean, how to copy the details for a bug report, and how the watchdog tells the instance admin when a source goes quiet or keeps failing.
+description: How every connection reports its state in Settings, what its states mean, how to copy the details for a bug report, and how the watchdog tells the instance admin when a source goes quiet or keeps failing.
 sidebar:
   order: 0
 ---
 
-Every connection under **Settings, Integrations** uses the same card:
-Withings, WHOOP, Oura, Polar, [Garmin](/guides/connect-garmin/), Strava, Google
-Health, Nightscout, Apple Health and
-[Dawarich](/guides/connect-dawarich/). This page explains how to read the card,
-what its four states mean, and how to report a connection that is not working.
+**Settings > Integrations** lists what you have set up in two cards: **Data
+sources** (Withings, WHOOP, Oura, Polar, [Garmin](/guides/connect-garmin/),
+Strava, Google Health, Nightscout, Apple Health,
+[Dawarich](/guides/connect-dawarich/) and the document archives) and
+**Delivery channels**. This page explains how to read a row, what its states
+mean, and how to report a connection that is not working.
 
-## The card
+## The list and the sheet
 
-From top to bottom:
+Each row shows the name, one line and a status chip. The line says when the
+connection last worked, or why it does not. Select a row to open its sheet.
 
-1. **Header.** The provider's name and, on the right, a badge with one word
-   for the state.
-2. **One sentence** saying what the state means, and below it the time of
-   the newest data, for example "Last data: today, 07:12".
+**Add** in the page header lists everything this server offers that you have
+not set up yet. Pick one to open its sheet. Where you bring your own developer
+credentials, the sheet starts with the credentials form.
+
+The sheet shows, from top to bottom:
+
+1. The facts as rows: **Status**, **Reason**, **Last sync** (or **Last
+   delivery** for a channel) and what the connection brings in.
+2. The setup form, when the connection needs one.
 3. **Details for a bug report**, collapsed. See
    [Details for a bug report](#details-for-a-bug-report).
-4. **Action row.** On the left the three-dot menu, on the right at most one
-   button, shown only when the state asks you to do something.
+4. The actions: **Sync now**, and **Reconnect** or **Resume** when the state
+   asks for it.
 
-A connection you have not set up shows "Not connected." with a **Connect**
-button and a link to its setup guide. Where you bring your own developer
-credentials, the credentials form comes first.
+The server decides the status and the reason; the web app and the iOS app only
+show them, so both always agree.
 
-The server decides the state and the sentence; the web app and the iOS app
-only show it, so both always agree.
-
-The same card appears inside a [managed profile](/guides/managed-profiles/),
+The same sheet appears inside a [managed profile](/guides/managed-profiles/),
 where a guardian can connect and disconnect services for the profile (see
 [Connected services](/guides/managed-profiles/#connected-services)).
 
@@ -39,25 +42,26 @@ Which source a chart uses on a given day, when several deliver the same
 metric, is shown on **Where values come from**; see
 [Source priority](/guides/source-priority/#where-values-come-from).
 
-## The four states
+## The states
 
-| Badge | What it means | Button |
+The chip has three words. The reason beside it says the rest.
+
+| Chip | Reason | What it means |
 | --- | --- | --- |
-| **Working** | Data is arriving. While an older history still loads, the sentence says so. | none |
-| **Limited** | Data is arriving, but some types are missing: your Withings API plan does not include them, or the permission for them was not granted (Withings activity and sleep; Oura SpO2, heart health, resilience, workouts and heart rate). The sentence names up to three, the details list them all. | **Reconnect** when a permission is missing, otherwise none |
-| **Delayed** | Something is late or failing, and HealthLog keeps trying. The provider is not answering reliably, the server has not synced for a while, no new data has come in, or a source that normally delivers every day has gone quiet. | none |
-| **Action needed** | Data will not arrive until you act: the connection has expired or was revoked, or it was paused after failing repeatedly. | exactly one: **Reconnect** or **Resume** |
+| **Active** | **Data is arriving**, **First sync pending** | Nothing to do. While an older history still loads, the sheet says so. |
+| **Active** | **Plan withholds some data**, **Some permissions missing** | Data is arriving, but some types are missing: your Withings API plan does not include them, or the permission for them was not granted (Withings activity and sleep; Oura SpO2, heart health, resilience, workouts and heart rate). **Reconnect** grants a missing permission. |
+| **Error** | **Provider not responding reliably**, **Sync has stalled**, **No new data**, **No data for a while** | Something is late or failing, and HealthLog keeps trying. Nothing is needed from you. |
+| **Error** | **Sign-in expired**, **Paused after errors** | Data will not arrive until you act: **Reconnect** or **Resume**. |
+| **Off** | **Not connected**, **Paused**, **Switched off** | Set up, but not running. |
 
-**Delayed** never needs anything from you. If it is the provider that is
-failing, HealthLog retries on its own; if no new data has arrived from Apple
-Health, the sentence asks you to open HealthLog on the iPhone once, because
-iOS only delivers in the background when it chooses to.
+If no new data has arrived from Apple Health, open HealthLog on the iPhone
+once, because iOS only delivers in the background when it chooses to.
 
 ### Fitbit
 
 Google switched the classic Fitbit Web API off on 30 October 2026, and
-HealthLog no longer has a Fitbit card. If you had Fitbit connected, a short
-notice under **Settings, Integrations** explains the change until you dismiss
+HealthLog has no Fitbit connection. If you had Fitbit connected, a short
+notice under **Settings > Integrations** explains the change until you dismiss
 it, in the web app or in the iPhone app; dismissing it in one hides it in the
 other too. Readings and
 workouts already imported from Fitbit stay, with Fitbit still shown as their
@@ -65,12 +69,11 @@ source. To keep Fitbit and Pixel Watch data coming, connect
 [Google Health](/guides/connect-google-health/), or on Android
 [import a Health Connect export](/guides/import-health-connect/).
 
-## The three-dot menu
+## The menu
 
-Everything that is rarely needed is in the menu. What it offers depends on
-the provider:
+Everything that is rarely needed is in the three-dot menu beside the sheet's
+title. What it offers depends on the provider:
 
-- **Sync now**
 - **Sync all data**, the full history, with a confirmation
 - **Test connection**
 - a link to the data, for example **View your measurements**
@@ -81,12 +84,12 @@ the provider:
 
 For Apple Health the menu holds **Open one-shot import**, for an `export.zip`
 from the Health app (see [Import Apple Health](/guides/import-apple-health/)).
-The Apple Health card's details also carry the delivery diagnostics and the
+The Apple Health sheet's details also carry the delivery diagnostics and the
 **By data type** list described in [the iOS app](/ios/ios-app/).
 
 ## Details for a bug report
 
-The collapsed section at the bottom of the card shows a short monospace
+The collapsed section in the sheet shows a short monospace
 block, and **Copy** puts exactly that text on the clipboard. It looks like
 this:
 
@@ -121,8 +124,8 @@ into a public issue as it is.
 
 ## Reporting an integration problem
 
-1. Open **Settings, Integrations** and expand **Details for a bug report** on
-   the affected card.
+1. Open **Settings > Integrations**, select the affected connection and
+   expand **Details for a bug report**.
 2. Press **Copy**.
 3. Open an issue on
    [GitHub](https://github.com/MBombeck/HealthLog/issues/new/choose), paste
@@ -150,8 +153,8 @@ It watches for three things:
   them. Scales, blood-pressure cuffs and Strava never count as silent: not
   measuring for a week is not a fault. Withings and Strava are watched for
   errors only.
-- **Action needed.** A connection that has expired, was revoked or was
-  paused, and has stayed that way for a day.
+- **A connection that waits for you.** One that has expired, was revoked or
+  was paused, and has stayed that way for a day.
 - **Provider errors.** A provider that has not answered reliably for a day.
 
 A source whose owner has stopped using it (an iPhone app that has not
@@ -178,5 +181,5 @@ The watchdog's first run records every incident that is already standing
 without sending anything, so it does not page once for every connection that
 has been broken for months. From then on only new incidents are sent.
 
-The users themselves see the same state on their card. They get no message
+The users themselves see the same state on the connection's row. They get no message
 from the watchdog.

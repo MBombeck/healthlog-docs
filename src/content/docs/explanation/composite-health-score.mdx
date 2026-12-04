@@ -33,7 +33,7 @@ glucose and cholesterol together are three pillars but one area of health.
 
 Two pillars, activity and wellbeing, do not rest on a physiological
 measurement. That fact travels with the score as a label. It does not change
-how the score is computed and it no longer decides whether a score exists.
+how the score is computed, and it does not decide whether a score exists.
 
 Daily mood does not feed the wellbeing pillar; only the validated screeners
 do. A PHQ-9 whose ninth item is answered above zero is left unscored for that
@@ -100,8 +100,20 @@ sends it with every score as a `scoreBasis` block (`domains`, `recommended`,
 `tier`, `physiological`). A client counting pillars would get it wrong
 whenever two cardiometabolic pillars are both in play.
 
-The pillar selection under Settings follows the same rule: a selection with at
-least one pillar saves, and the page still recommends three.
+## Choose which pillars count
+
+**Settings > Health score** has one switch per pillar under **What counts
+toward your score**. A pillar you switch off there is still recorded and still
+shown everywhere else in HealthLog; it only stops moving the number. **All
+pillars** switches every pillar back on, and **Save** stores the selection.
+
+Three areas of health is the recommendation, not a requirement: a selection
+with at least one pillar saves. A narrower score is worked out the same way
+and says how many areas it rests on.
+
+After you change the selection, days before the change were worked out from
+the old set, so the two are not compared. The weekly change stays paused until
+the comparison window is clear of the change.
 
 ## What the card shows
 

@@ -8,6 +8,7 @@ sidebar:
 import { Image } from 'astro:assets';
 import { Steps } from '@astrojs/starlight/components';
 import medicationHistory from '../../../assets/screenshots/medication-history.png';
+import medicationsList from '../../../assets/screenshots/medications-list.png';
 
 HealthLog's medication tracking is built on a single recurrence engine and a
 **dose ledger**: every expected dose becomes a slot with an explicit state
@@ -36,7 +37,7 @@ written by a version before 1.39.4 carries none, so its medications restore as
 
 The wizard's last step has a free-text **Note**, up to 500 characters, for
 directions such as "30 to 60 minutes before food" or "with plenty of water".
-It shows on the medication's page, on its card above **Taken** and **Skip**,
+It shows on the medication's page, on its card above **Take** and **Skip**,
 and when you log a dose. The note is stored encrypted, travels with backups
 and the data export, and stays out of the doctor report. Empty the field to
 remove it.
@@ -62,7 +63,7 @@ an **Other** field for anything else: type 1.5, 1,5, 1 1/2 or
 1½, and the field shows what will be saved. Any value above 0 and up to 100
 with up to four decimal places works, so a measured dose such as 0.8 mL is
 fine too. The same applies to the units at a single dose time and to the
-packaging settings on the supply tab. Stock and the runway count with the
+packaging settings under **Supply** on the **Settings** tab. Stock and the runway count with the
 exact value, and cards show a common fraction as a glyph (1½). The iPhone app
 shows a value it has no button for, such as 1½, as 1 in its edit screen, but
 saving there does not change the stored value unless you pick a different one.
@@ -76,7 +77,7 @@ load on demand.
   <figcaption>The History tab of one medication: the adherence figure over the chosen window, and the days it is read from.</figcaption>
 </figure>
 
-The history switches between **Last 90 days** and **Full history**, and a
+The history switches between **90 days** and **All**, and a
 recent dose shows in both straight away. A dose logged with an injection site
 carries a chip with the site next to its status, in the table and on the
 mobile cards, so the rotation can be read back from the history. A dose
@@ -161,8 +162,8 @@ day; End is the way to stop part-way through today.
 
 Not every medication needs a daily check-in. If you want HealthLog to hold what
 you take, since when, at which dose and on which schedule, without logging each
-dose, switch off **Track intake**. The switch sits at the top of the
-**Schedule** tab and on the summary page of the medication wizard. It is on
+dose, switch off **Track intake**. The switch sits on the medication's
+**Settings** tab and on the summary page of the medication wizard. It is on
 for every medication until you change it.
 
 With tracking off:
@@ -195,7 +196,7 @@ has the details.
 Each dose time can carry either a point time or an explicit range, for example
 `07:00–09:00`. The default is ±1 hour. The window defines the **on-time band**:
 an intake that lands inside it counts as on time rather than late. Edit the
-window on the **Schedule** tab or in the wizard.
+window under **Dose times** on the **Settings** tab or in the wizard.
 
 This matters because the ledger grades each slot against its window. A take a
 few minutes outside the band reads as late, not missed; a weekly dose taken
@@ -204,7 +205,19 @@ inside its multi-day catch-up window reads as late, not missed.
 ## Log an intake
 
 Mark a dose taken, skipped, or snoozed from the card, from the medication's
-**Overview** tab, or from a reminder's action buttons. To record a dose with
+**Overview** tab, or from a reminder's action buttons.
+
+A card ends in two buttons. The right one is **Take**. The left one is
+**Skip**, or **Later** while the dose's reminder can still be pushed back.
+**Later** opens a menu with **Remind me later** and **Skip**. When no dose is
+due, the right button reads **Take an extra dose**.
+
+<figure>
+  <Image src={medicationsList} alt="The Medications page with three cards. Magnesium has a dose due this evening and ends in Skip and Take. Ramipril and Vitamin D3 were taken this morning and end in Skip and Take an extra dose. Each card shows the next and last intake and the adherence over 7 and 30 days." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <figcaption>The two buttons on every card. Magnesium has a dose coming up; the other two are done for today.</figcaption>
+</figure>
+
+To record a dose with
 its details, or one you took earlier, use **Log intake**. It is the same form
 on the medications page, in the medication's **History** tab and in the quick
 capture menu: the medication, **Taken** or **Skipped**, the **Time**, and the
@@ -234,7 +247,7 @@ evening slot.
 Marking taken or skipped recomputes the history and rate immediately. A skip
 is a pause and not a miss: it leaves the denominator on every surface that
 shows a rate, the dashboard tile included, so deciding against a dose does not
-read as forgetting one. **Taken** on a past dose in the **History** tab records
+read as forgetting one. **Mark as taken** on a past dose in the **History** tab records
 the moment you press it, not the slot time; to record an earlier time, use
 **Log intake**.
 
@@ -249,10 +262,10 @@ amount. An undone take reopens its slot, so the dose is open again.
 ### Remind me later
 
 **Remind me later** pushes the dose's reminder back by the length you choose
-under **Settings, Notifications, Remind me later**: 10, 15, 30, 45,
-60, 90 or 120 minutes, 30 by default. The same length is used on the
-medication card, by the Telegram reminder's snooze button and by the iPhone
-app. While a dose is snoozed, its card says "Reminder snoozed until 10:30".
+under **Settings > Notifications > Remind me later**: 10, 15, 30, 45,
+60, 90 or 120 minutes, 30 by default. On the medication card it is in the
+**Later** menu. The same length is used by the Telegram reminder's snooze
+button and by the iPhone app. While a dose is snoozed, its card says "Reminder snoozed until 10:30".
 
 A snooze holds the one dose it answers. The medication's other doses that day
 are still reminded at their own times.
@@ -274,9 +287,9 @@ signal both look like that, but turning your "taken" into a "skipped" is refused
 at every level.
 :::
 
-### When Taken and Skip appear
+### When Take and Skip appear
 
-A medication offers **Taken** and **Skip**, on its card, in the table and in
+A medication offers **Take** and **Skip**, on its card, in the table and in
 the button that takes every due dose at once, only while all three hold: it is
 active, its intake is tracked, and its course includes today. The course is
 counted in calendar days on your clock, and both ends count: a course that
@@ -289,7 +302,7 @@ dashboard offers the same medications, and when none can be taken today it
 says nothing is due.
 
 For API clients, the medication list and detail reads carry `courseStatus`
-(`UPCOMING`, `CURRENT` or `ENDED`) and `intakeActionable`. Show Taken and Skip
+(`UPCOMING`, `CURRENT` or `ENDED`) and `intakeActionable`. Show Take and Skip
 when `intakeActionable` is true rather than working it out from `active` and
 the dates.
 
@@ -339,7 +352,7 @@ server, and they all follow the same rules:
   that dose, and shows the neutral text or nothing. It names no medication.
 
 The quiet confirmation is **Confirm doses taken on other devices** under
-**Settings, Notifications**. It is on by default when your phone keeps its
+**Settings > Notifications**. It is on by default when your phone keeps its
 own medication reminders, and needs push to reach the app: a server with its
 own Apple push key, or the [push relay](/guides/push-relay/) for the App Store
 app. Without push the app learns about the dose on its next sync.
@@ -350,7 +363,8 @@ edit you make to a dose in the Health app moves the dose in HealthLog too.
 ### Pill boxes, scripts and integrations
 
 A connected pill box, a dispenser or a home automation script records a dose
-through the medication's ingest link (the **API** tab of the medication):
+through the medication's ingest link (**API access** on the medication's
+**Settings** tab):
 `POST /api/ingest/medication` with a token scoped to that medication.
 
 - The body names the medication by `medicationName`, matched regardless of
@@ -363,7 +377,7 @@ through the medication's ingest link (the **API** tab of the medication):
   a day answers `200` with the recorded row. The same key used again a day
   later is refused with `409` and `ingest.idempotencyKey.reused`, because a
   fixed key would otherwise answer every later dose as a replay of the first.
-  The examples on the **API** tab derive the key from the time of the run.
+  The examples under **API access** derive the key from the time of the run.
 - The answer carries `alreadyTaken`. `false` means the take was recorded
   (`201`, or `200` for a retry). `true` means the dose already held a take, so
   nothing was written and the answer is the dose as recorded, with its
@@ -390,17 +404,17 @@ fact.
 
 Some things you take every day without fail, like supplements in the
 evening. Such a medication can record its doses by itself.
-Switch on **Record doses automatically** on the reminder card in the
-**Schedule** tab, or in the last step of the wizard when you add the
+Switch on **Record doses automatically** on the medication's **Settings**
+tab, or in the last step of the wizard when you add the
 medication.
 
 From then on a background job, every 15 minutes, records each scheduled dose
 as taken at its scheduled time once that time has passed. It follows the same
 schedule as everything else, weekdays, intervals, calendar rules, cyclic
 plans, courses and pauses included, and the dose counts toward compliance,
-supply and the history exactly as if you had tapped **Taken**. The history
-marks these doses **Recorded automatically**, and the card carries the same
-hint.
+supply and the history exactly as if you had tapped **Take**. The history
+marks these doses **Recorded automatically**, and the card shows an
+**Automatic** chip.
 
 What it never does:
 
@@ -451,7 +465,7 @@ Tapping a medication reminder on any channel opens **Medications**; see
 
 ## Supply and side effects
 
-The **Supply** tab tracks a supply count and surfaces a runway ("≈ N days
+**Supply** on the **Settings** tab tracks a supply count and surfaces a runway ("≈ N days
 left"). The runway follows the whole plan: an injection every third month with
 two doses left lasts about 180 days, the pause of an on/off plan stretches it,
 and an as-needed schedule shows no runway because it does not consume on a
@@ -459,7 +473,7 @@ cadence. Months count as 30 days, so the figure is an estimate.
 For injections, a site-rotation picker and structured side-effect tracking live
 under the advanced sections.
 
-A container in that tab can also carry the **manufacturer** and the **strength
+A container there can also carry the **manufacturer** and the **strength
 printed on the carton**. Both are optional; they matter for pens, where the
 iPhone app's pen list uses them as headline and subhead.
 
@@ -520,8 +534,8 @@ The **efficacy chart** plots how a metric moved since a medication started, for
 example how blood pressure tracks against when you began taking a BP medication.
 It draws:
 
-- **A data-range axis.** The axis scales to the data, so a real trend no longer
-  looks flat.
+- **A data-range axis.** The axis scales to the data, so a real trend does not
+  look flat.
 - **A "% since start" view.** Read the change as a percentage relative to where
   the metric sat when the medication began.
 - **The full intake history.** The history tab reaches your complete intake

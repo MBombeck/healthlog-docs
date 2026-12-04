@@ -50,7 +50,7 @@ There are two ways to provide a key:
 - **BYOK (bring your own key)**: each user pastes a personal API key into
   `/settings/ai`. It is AES-256-GCM-encrypted at rest and only decrypted
   in-process. Cost falls to the user.
-- **Admin-shared**: the operator sets one server key under **Admin, Coach**.
+- **Admin-shared**: the operator sets one server key under **Admin > Coach**.
   It drives OpenAI by default (`gpt-4o`), or Anthropic when its base URL is
   Anthropic's (`claude-sonnet-4-6`). Users without their own key fall back to
   it. It is the last entry in the chain, so it is the fallback and not the
@@ -80,13 +80,12 @@ lands where you expect it.
 The OpenAI-compatible gateway is the one exception. It is not part of the
 default order, so a gateway you picked keeps answering when the order comes up
 empty, unless you switched it off there. The connection test then reports
-"No AI provider configured". (Since 1.47.3. Before that, several features fell
-back to the ChatGPT sign-in or the server key on their own.)
+"No AI provider configured".
 
 ## Chains per task
 
 The fallback chain is one order for every AI task. When one task should use
-something else, give it its own chain under **Settings, AI, Chains per
+something else, give it its own chain under **Settings > AI provider > Chains per
 task**. A chain is a named, ordered list of the providers you already set up.
 Each entry is that provider with the key and model you saved for it.
 
@@ -166,7 +165,7 @@ the container, `localhost` is the container, not the host.
 
    With `host.docker.internal`, list `http://host.docker.internal:11434`
    instead. That name resolves to a private address too.
-4. Under **Settings, AI provider**, choose **Local**, set the base URL to
+4. Under **Settings > AI provider**, choose **Local**, set the base URL to
    `http://192.168.1.20:11434/v1` (or `http://host.docker.internal:11434/v1`),
    the model name exactly as `ollama list` shows it, and leave the key empty.
 5. For a thinking model, set **Reasoning** to **Off** so the answer budget goes
@@ -180,7 +179,7 @@ Rough model sizing: 7-8B for an 8 GB GPU / Apple Silicon base, 14-24B for
 
 ### Response timeout
 
-**Settings, AI provider, Response timeout** sets how long each AI call waits
+**Settings > AI provider > Response timeout** sets how long each AI call waits
 for an answer, 10 to 600 seconds. Left empty, a call waits 60 seconds. The
 daily briefing and the Coach wait 180.
 
@@ -259,7 +258,7 @@ The endpoint accepts chat, `max_tokens` and `temperature`, JSON mode
 entry), tool calls for the Coach, and lab photos as images. It refuses the
 `seed` field that the briefing, status and summary calls send. HealthLog asks
 once more without it and remembers that for the endpoint until the container
-restarts (since v1.49.0).
+restarts.
 
 **Data use.** Under the
 [Gemini API terms](https://ai.google.dev/gemini-api/terms), prompts and replies
@@ -281,7 +280,7 @@ data snapshot of 14,000 characters in the prompt, and 165,000 tokens, 16 tool
 rounds and 200 seconds for one answer. A small local model cannot read a
 snapshot that large. A 64k-context model on its own GPU can read far more.
 
-**Settings, AI, Coach budget for self-hosted models** sets each of the
+**Settings > AI provider > Coach budget for self-hosted models** sets each of the
 four values separately for the Local provider and for the OpenAI-compatible
 gateway. An empty field keeps the built-in value.
 
@@ -320,7 +319,7 @@ comfortably. A 64k context can take 40,000 to 60,000.
 ## ChatGPT OAuth (Codex)
 
 In `/settings/ai`, set provider to **ChatGPT OAuth**, click
-**Connect ChatGPT**, and complete the device-code flow (open the shown URL,
+**Connect with ChatGPT**, and complete the device-code flow (open the shown URL,
 enter the short code). Tokens are stored AES-256-GCM-encrypted and refresh
 automatically.
 
@@ -330,12 +329,11 @@ with no API key and no per-token billing on top of the ChatGPT subscription.
 The wire protocol is documented in the repo's `docs/codex-protocol-spec.md`.
 
 The ChatGPT backend accepts only some model names, and OpenAI retires them
-without notice. Since v1.46.3 each ChatGPT sign-in asks the backend which
+without notice. Each ChatGPT sign-in asks the backend which
 models its account is offered, the way the Codex CLI does, and picks from that
 list in HealthLog's order of preference: `gpt-5.6-terra` and the gpt-6 models
 first when the account has them, then the account's other models. The read
-carries no health data. A retirement therefore no longer takes Codex down
-until a HealthLog update ships a new list. Whether a model may read images
+carries no health data, and a retirement does not take Codex down. Whether a model may read images
 comes from the same list.
 
 The model that answers is remembered per sign-in for an hour. Your own
@@ -358,7 +356,7 @@ Besides the shared API key, the operator can connect a single
 subscription-based AI account for the whole instance and let users opt into
 it:
 
-- **Admin side.** Under **Admin, Coach** the operator runs the same device-code
+- **Admin side.** Under **Admin > Coach** the operator runs the same device-code
   OAuth flow as the per-user ChatGPT connection. The tokens are stored
   AES-256-GCM-encrypted in the instance settings and are never returned by
   any endpoint. The admin routes sit behind the cookie-only admin boundary.
@@ -414,8 +412,7 @@ a 400 that names one of the reasoning parameters, the request is sent again
 without it and the answer arrives as usual. The server remembers that for a
 day, per provider, endpoint and model, so the next request goes out without
 the parameter straight away, and after the day it tries again in case the
-endpoint learned it. Until v1.46.3 it was an hour, which on a gateway running
-the briefings unattended cost a few refused requests a day.
+endpoint learned it.
 
 Only such a 400 is remembered. An authentication error, a rate limit or a
 server error never is, and neither is an error about the reasoning handed back
@@ -440,7 +437,7 @@ for an hour. One AI call makes at most two requests.
 
 ### What the operator controls
 
-Under Admin, Coach, on the Assistant card, **Allow deeper thinking**
+Under Admin > Coach, on the Assistant card, **Allow deeper thinking**
 switches reasoning off for the whole server and **Highest thinking depth** caps
 it. When the operator pays for the model (the shared key or the shared ChatGPT
 connection), the Coach thinks at **Medium** at most and the background jobs at
@@ -468,7 +465,7 @@ own time zone. Tokens spent on replies without an answer count toward it.
 ## AI usage levels
 
 Every account runs at one of three AI usage levels, chosen
-under **Settings, AI provider, AI usage**. A level decides how much model work
+under **Settings > AI provider > AI usage**. A level decides how much model work
 runs in the background for you. It never decides what is stored or shown, and
 the Coach is the same at every level.
 
@@ -498,7 +495,7 @@ days of AI use.
 
 The instance admin sets the highest level an account may choose and the level
 an account without a choice runs at, both **standard** on a new or updated
-instance, under **Admin, Coach, AI usage levels**. A choice above the ceiling
+instance, under **Admin > Coach > AI usage levels**. A choice above the ceiling
 is refused, not lowered without notice. If the admin lowers the ceiling later,
 an account above it runs at the ceiling and keeps its choice, so raising the
 ceiling again restores it.
@@ -517,7 +514,7 @@ read, described and indexed through your provider without asking per document.
 It is its own consent, covering document reading, lab report scans and
 medication text, and a local model on your own server needs none. The operator
 can stop it for the server with the **Reading documents** switch under
-Admin, Coach. How the readers are chosen and what is sent is in
+Admin > Coach. How the readers are chosen and what is sent is in
 [Reading documents with AI](/guides/document-vault/#reading-documents-with-ai).
 
 ## Withdrawing AI consent
@@ -534,7 +531,7 @@ workout notes.
 Your Coach conversations, what the Coach remembers, and the summaries of your
 documents are your records and stay. You can read and delete them yourself.
 Nothing you recorded is deleted by a withdrawal. That is the erase path under
-**Settings, Advanced**. A withdrawn consent stays withdrawn until you give it
+**Settings > Advanced**. A withdrawn consent stays withdrawn until you give it
 again.
 
 ## Connection test
@@ -554,14 +551,14 @@ tells the app why when it cannot. The possible reasons, from the
 outside in:
 
 1. The operator switched it off for the server, with the master switch or the
-   feature's own switch under Admin, Coach.
+   feature's own switch under Admin > Coach.
 2. Someone gave you access to their record, and the access does not allow
    AI work on it.
 3. The feature's module is off: the Coach module for the Coach, **AI
    analysis** for the briefing and notes, Documents for document reading, Labs
    for lab scans.
 4. You opted out: you hid the Coach, or switched **AI analysis** off under
-   Settings, Modules.
+   Settings > Modules.
 5. No provider is set up that can do the job.
 6. Your consent for it is missing.
 
@@ -583,7 +580,7 @@ notes follow **AI analysis**.
 
 Whatever the reason the Coach is unavailable, what it kept stays yours: its
 conversations, remembered facts, plans and reminders can be read and deleted
-under Settings, Coach, or under Settings, AI provider when the Coach page is out of
+under Settings > Coach, or under Settings > AI provider when the Coach page is out of
 reach. Reminders are held until the Coach is available again.
 
 Someone you gave access to your record sees the briefing, notes and summaries
@@ -603,7 +600,7 @@ you would see, but opening your record never starts AI work on it.
   refresh tokens lapse after extended idle periods. Reconnect via **Connect
   ChatGPT**. The device-code flow runs again and the new tokens are stored in
   the same encrypted columns.
-- **A shared provider is failing for everyone.** **Admin, Coach** has a
+- **A shared provider is failing for everyone.** **Admin > Coach** has a
   provider-health card: one row per provider type with how many users' chains
   recorded an outcome for it, how many are failing, the longest failure run,
   the last success and failure, and whether it is paused and until when. It
@@ -620,6 +617,6 @@ error) is skipped for five minutes. From five failures in a row it is paused
 for half an hour, and the pause doubles with each further failure, up to a
 day. A rejected key or sign-in is skipped for six hours. Background work
 (status cards, the briefing, document indexing) leaves a skipped provider
-alone. The Coach and **Re-run analysis** still try it last and show its error.
+alone. The Coach and **Re-run assessment** still try it last and show its error.
 One success clears the count. Saving your AI settings, the admin AI settings
 or a fresh ChatGPT sign-in ends the pause at once.

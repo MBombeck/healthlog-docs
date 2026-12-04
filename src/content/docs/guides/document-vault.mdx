@@ -135,7 +135,7 @@ should travel. See [which backup covers what](/guides/backups/#which-backup-cove
 The archive shows each month as a grid of preview tiles, two across on a phone
 and three or four on a wider screen. The wrench beside Upload is a short menu:
 the [scheduled doctor report](/guides/scheduled-doctor-report/) and the display
-settings. The display settings open **Settings, Arrangement, Documents**,
+settings. The display settings open **Settings > Arrangement > Documents**,
 where you choose preview cards or a compact list, and months stacked as blocks
 or flowing across the full width.
 The choice is saved per account and travels in the account-settings backup.
@@ -242,13 +242,13 @@ to your AI settings instead.
 - **Suggest details** proposes a title, a type and the printed date. The title
   lands in the editable field and still needs a save; type and date apply only
   when you tap **Apply** on their row.
-- **Summarise** and **Show extracted text** show a short description or the raw
+- **Summarize** and **Show extracted text** show a short description or the raw
   text once, for that view only. Neither is saved anywhere.
 - **Generate summary** writes the stored summary, kept with the document and
   encrypted at rest. The summary block says when one is being prepared, was
   held back by the safety check, or could not be made, and offers to try again.
 
-With **Read scans on this device** turned on (Settings, Modules, Labs), an
+With **Read scans on this device** turned on (Settings > Modules > Lab results), an
 image can be read in your browser and only the text goes to the server. PDFs
 cannot be read that way.
 
@@ -310,7 +310,7 @@ Limits:
   documents whose AI reading was held back.
 
 The encrypted index text and its blind tokens both follow your active
-encryption key. A key rotation (**Admin, Encryption, Rotate now**, or
+encryption key. A key rotation (**Admin > Encryption > Rotate now**, or
 `scripts/rotate-encryption-key.ts` from a source checkout) re-encrypts the text
 and re-derives the tokens in the same pass, so content search keeps matching.
 Keep the old key in `ENCRYPTION_KEYS` until the rotation reports zero
@@ -324,8 +324,8 @@ can also carry a hand-picked set of your stored documents, so a clinician can
 open your MRI report or discharge letter on the spot.
 
 :::note[Two settings pages, two different things]
-**Settings, Health record, Sharing** is this section's subject: a public link for somebody with no
-account on your instance. **Settings, Shared access** is
+**Settings > Doctor report > Sharing** is this section's subject: a public link for somebody with no
+account on your instance. **Settings > Shared access** is
 [a grant to another account](/guides/shared-access/) on the same instance. A
 delegate whose grant covers the vault can read it along with the rest of the
 record: the list, a document and its file, the preview tiles and the filter bar
@@ -341,7 +341,7 @@ why that choice deserves care: a document can contain anything at all.
 
 ### How to share
 
-1. Open **Settings, Health record, Sharing** and start a new link. Give it a label (e.g. the
+1. Open **Settings > Doctor report > Sharing** and start a new link. Give it a label (e.g. the
    clinic's name), a reporting window, and an expiry (up to 90 days, no link
    lives forever).
 2. Under **Attach documents**, choose the files to include. Search your vault
@@ -363,7 +363,7 @@ share them by hand.
 ### Expiry and revocation
 
 Every link expires on the date you set and can be revoked at any time from the
-active list in **Settings, Health record, Sharing**. Revoking or letting a link expire cuts
+active list in **Settings > Doctor report > Sharing**. Revoking or letting a link expire cuts
 off access immediately, including to the attached documents. A recipient who
 already opened the record cannot pull any file afterward; each document fetch
 re-checks the link's live state before anything is read.

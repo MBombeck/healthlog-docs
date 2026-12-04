@@ -9,11 +9,11 @@ This page covers how you and the people on your instance sign in: passwords,
 passkeys, second factors, the admin's enrolment policy, single sign-on through
 an OpenID Connect provider, the native app, and password reset. The account
 controls, including the session, trusted-device and activity cards, are all
-under **Settings, Security**.
+under **Settings > Security**.
 
 ## Passwords
 
-To change your password, open Settings, Security and use the password card.
+To change your password, open Settings > Security and use the password card.
 It asks for the current password, and for a fresh second factor if you have
 one enrolled. Each attempt counts toward the same limit as every other
 confirmation (five in fifteen minutes per account, see
@@ -32,7 +32,7 @@ corpus (by hashed prefix, so the password itself is never sent; the operator
 can switch that check off with `PASSWORD_BREACH_CHECK_DISABLED`). Passwords are
 stored as Argon2id hashes.
 
-Registration is open by default. The admin can close it under Admin, General;
+Registration is open by default. The admin can close it under Admin > General;
 a closed instance still accepts a valid invite link, and a fresh instance with
 no accounts always allows the first signup, which becomes the admin.
 
@@ -46,9 +46,8 @@ until the fifteen minutes are over, whichever networks the attempts came from.
 A passkey and single sign-on still work while it is paused, and entering the
 right password does not use up an attempt.
 
-Since 1.49.0 an email address and a username are also unique regardless of
-case, so `Name@example.com` and `name@example.com` can no longer belong to two
-accounts. Registration, claiming a profile, single sign-on and the admin's
+An email address and a username are unique regardless of case, so
+`Name@example.com` and `name@example.com` cannot belong to two accounts. Registration, claiming a profile, single sign-on and the admin's
 account editor store an email address trimmed and in lower case. A username
 keeps the spelling its owner chose, and a name that differs from a taken one
 only in case is refused as taken.
@@ -69,7 +68,7 @@ own network. See
 
 ## Passkeys
 
-Add a passkey under Settings, Security. A passkey is a primary sign-in
+Add a passkey under Settings > Security. A passkey is a primary sign-in
 method: it replaces the
 password at sign-in and counts as a satisfied second factor for the session it
 creates.
@@ -94,7 +93,7 @@ there is no passkey-only signup.
 
 ## Second factors
 
-Two kinds of second factor exist, both managed under Settings, Security:
+Two kinds of second factor exist, both managed under Settings > Security:
 
 - **Authenticator app (TOTP).** Scan the QR code and confirm one code. On
   confirmation you receive ten recovery codes in the form `XXXXX-XXXXX`. Each
@@ -192,7 +191,7 @@ sign-on is configured on the server.
 
 Every one of these confirmations, and the native app's step-up, shares one
 limit per account: five attempts in fifteen minutes. Each wrong attempt is
-recorded and shows in **Security activity** under Settings, Security.
+recorded and shows in **Security activity** under Settings > Security.
 
 Changing the email address needs your current password unless you signed in,
 completed a second factor or confirmed within the last five minutes. The
@@ -205,8 +204,8 @@ The admin actions that move or replace data ask the same of the admin: see
 
 ### Forced enrolment
 
-The admin can require a second factor for the whole instance (Admin, General)
-or for one account (Admin, Users). The effective requirement is either one.
+The admin can require a second factor for the whole instance (Admin > General)
+or for one account (Admin > Users). The effective requirement is either one.
 An account under the policy that signs in on the web without a factor is sent
 to `/enroll-mfa`, a page that shows the same security cards plus a sign-out
 link, and cannot reach the rest of the app until it enrols. A primary passkey
@@ -332,7 +331,7 @@ the app works from then on. Device setup is in [Connect the iOS app](/getting-st
 ## Sessions, devices and activity
 
 Web sessions last 30 days and slide: after a day of use the expiry is
-extended back to a full 30 days. Under Settings, Security you can see
+extended back to a full 30 days. Under Settings > Security you can see
 every session with device label, masked IP, location and last activity, sign
 one out, or use **Sign out everywhere else**. That ends every way
 into your account except the device you press it on:
@@ -359,7 +358,7 @@ There is no self-service "forgot password" flow. Recovery paths are:
 
 - **Recovery codes** for a lost authenticator (see
   [Second factors](#second-factors)).
-- **An admin reset.** Under Admin, Users, the reset action sets a new password
+- **An admin reset.** Under Admin > Users, the reset action sets a new password
   (subject to the same strength and breach checks), asks the admin to confirm
   it is them first, and in one transaction destroys the user's sessions, API
   tokens, refresh tokens, trusted devices, connected assistants and share

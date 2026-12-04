@@ -41,7 +41,7 @@ does not fall back to the active key. It throws an error.
    Restart. New writes encrypt under `v2`; existing `v1`-keyed and legacy rows
    still decrypt.
 
-3. **Re-encrypt the stored data under the new key.** Open **Admin,
+3. **Re-encrypt the stored data under the new key.** Open **Admin >
    Encryption** and press **Rotate now**. The button needs an admin account
    with a second factor, confirmed within the last five minutes. It queues one
    background run on the app's own worker, so it works on the published image
@@ -71,7 +71,7 @@ does not fall back to the active key. It throws an error.
    field. Treat `errors > 0` as a hard failure and re-run after fixing the
    cause.
 
-4. **Drop the old key (optional, recommended)** once **Admin, Encryption**
+4. **Drop the old key (optional, recommended)** once **Admin > Encryption**
    reports zero rows outside the active key (or a full script run reports
    `rotated=0`, `errors=0` and every column walked) **and no backup you may
    still restore needs it**.
@@ -82,7 +82,7 @@ does not fall back to the active key. It throws an error.
    same goes for every copy in the off-host bucket and every backup file you
    downloaded.
 
-   **Admin, Encryption, Keys the backups still need** lists, per key id, the
+   **Admin > Encryption > Keys the backups still need** lists, per key id, the
    stored copies that need it with the oldest date, and when the last off-host
    copy that needs it expires under your bucket's lifecycle rule. The weekly
    copy replaces itself within a week. Delete old uploaded copies you no longer

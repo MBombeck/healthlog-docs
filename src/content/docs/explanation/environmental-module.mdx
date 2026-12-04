@@ -57,9 +57,7 @@ than 120 days are paired) and then compares what is left. The confidence takes
 into account that neighbouring days resemble each other, so a pattern needs
 more evidence than a simple day count would suggest. A weather or air channel
 is compared as the mean of the day before and the day itself against the same
-day's outcome, which pairs a warm night with the sleep it shaped. Some patterns
-you saw before the update may no longer appear, because they mostly reflected
-the season.
+day's outcome, which pairs a warm night with the sleep it shaped.
 
 ## How the data is sourced
 
@@ -102,13 +100,13 @@ or very poor air. It shows the newest stored day.
 
 ## Switches
 
-- **Per account:** Settings, Location & weather, **Air quality and pollen**.
+- **Per account:** Settings > Location & weather, **Air quality and pollen**.
   On by default. Off stops the air-quality requests for that account and keeps
   the air values out of every surface; days already stored keep theirs.
 - **For the whole instance:** an operator sets
   `ENVIRONMENT_AIR_QUALITY_DISABLED=1`. The weather keeps working, and the
   settings page says the operator turned air quality off.
-- The module as a whole is a normal switch under Settings, Modules.
+- The module as a whole is a normal switch under Settings > Modules.
 
 An operator who wants no outside requests at all can run Open-Meteo themselves
 and point `OPENMETEO_BASE_URL`, `OPENMETEO_AIR_QUALITY_URL` and

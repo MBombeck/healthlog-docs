@@ -7,7 +7,7 @@ sidebar:
 
 You have a vaccination pass and want the doses in HealthLog, with the series
 position worked out for you and a booster reminder you control. The
-vaccinations module is on by default; switch it off under Settings, Modules
+vaccinations module is on by default; switch it off under Settings > Modules
 if you do not want the surface. Switching it off hides the page and the
 navigation entry, but a booster reminder you already confirmed keeps firing,
 because it is an ordinary preventive-care reminder.
@@ -23,11 +23,12 @@ Open `/vaccinations` and add a dose. One row is one dose. Fields:
 - **Vaccine.** Pick an antigen or combination from the catalog, or type the
   name printed in your pass (a trade name is fine). One of the two is
   required.
-- **Dose number** (1 to 20) and, optionally, the **series length** if your
-  schedule differs from the catalog's typical count.
+- Under **Add series details**: **Dose no.** (1 to 20) and, optionally,
+  **Doses in series** if your schedule differs from the catalog's typical
+  count.
 - **Lot number**, kept as plain text so it can be searched.
-- **Site**: left or right arm, left or right thigh, oral, nasal, other.
-- **Practitioner** and **visit**, both optional links to your own records
+- **Injection site**: left or right arm, left or right thigh, oral, nasal, other.
+- **Practice or doctor** and the visit, both optional links to your own records
   (see [Care, visits and practitioners](/guides/checkups-and-practitioners/)).
 - **Note**, the one free-text field, encrypted at rest. Reactions belong here.
 

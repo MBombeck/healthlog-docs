@@ -1,15 +1,15 @@
 ---
 title: Reminders
-description: "The medication reminder thresholds and the manual reminder check under Admin, Reminders."
+description: "The medication reminder thresholds and the manual reminder check under Admin > Reminders."
 ---
 
-Admin, Reminders holds the reminder rules for the instance.
+Admin > Reminders holds the reminder rules for the instance.
 
 | Control | What it does |
 | --- | --- |
 | **Late** | Minutes after which a dose counts as late. Default 120. |
 | **Missed** | Minutes after which a dose counts as missed. Default 240. |
-| **Reminder check** | Sweeps the whole instance and dispatches into every account with an overdue dose and a configured channel. Use it when the worker has been down. |
+| **Run reminder check** | Sweeps the whole instance and dispatches into every account with an overdue dose and a configured channel. Use it when the worker has been down. |
 
 To debug one account, send `userId` on
 `POST /api/admin/notifications/reminder-check`. The sweep narrows to that
