@@ -1,0 +1,53 @@
+---
+title: Clean up and leave out data
+description: Delete every reading a filter matches, delete synced workouts, and keep a metric or a date range of it out of an integration's sync.
+sidebar:
+  order: 6
+---
+
+A bad import, a night the watch lay on the nightstand, a metric you never
+wanted: HealthLog lets you remove what is wrong and keep it from coming back.
+Everything on this page is available from 1.51.0.
+
+## Delete every reading a filter matches
+
+1. Open **Measurements** and set a filter: a type, a source, a date range, or
+   any mix of them.
+2. Open the list's menu (⋯) and choose **Delete all matching**.
+3. The confirmation names how many readings match, of which types, from which
+   sources and between which dates. Confirm to delete them.
+
+The server deletes them by the filter itself, however many thousands there
+are. If a sync adds or changes a matching reading between the question and
+your confirmation, nothing is deleted and the dialog shows the new count.
+
+## Deleted stays deleted
+
+A reading you delete in HealthLog, one at a time, as a selection or with
+**Delete all matching**, stays deleted. When the integration it came from
+sends it again, whether the same value or a corrected one, HealthLog leaves it
+out. Readings deleted before 1.51.0 carry no such memory.
+
+The same holds for workouts: a workout from any source can be deleted on its
+page, and the next sync does not bring it back. A workout you delete in Apple
+Health or Health Connect itself is removed from HealthLog too, but is not
+remembered, so if you restore it there, it returns.
+
+## Leave a metric or a date range out of a sync
+
+Open **Settings**, then **Integrations**, pick the integration and open **Synced
+metrics**. The list shows every metric that integration has stored.
+
+- **Switch a metric off** to stop syncing it, for example VO2 max. What is
+  already stored stays; delete it with **Delete all matching** if you want it
+  gone.
+- **Ignore a date range** of a metric, for example the sleep of the nights you
+  did not wear the watch. Readings already stored for those dates are deleted
+  for good, and nothing the integration sends for them later is stored, not
+  even a corrected value.
+
+Removing a rule lets new readings through again; what a date range deleted
+stays deleted. Backups carry the rules.
+
+The phone apps get the same answer: a reading kept out is answered
+`skipped` with reason `excluded`, and the app stops sending it.
