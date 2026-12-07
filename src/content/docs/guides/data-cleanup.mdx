@@ -1,0 +1,105 @@
+---
+title: Clean up synced data
+description: Delete every measurement a filter matches, delete a synced workout, keep a metric or a date range out of an integration's sync, and why a deletion stays deleted.
+sidebar:
+  order: 20
+---
+
+import { Image } from 'astro:assets';
+import { Steps } from '@astrojs/starlight/components';
+import deleteMatching from '../../../assets/screenshots/delete-matching-dialog.png';
+import syncExclusion from '../../../assets/screenshots/sync-exclusion-metric.png';
+
+A watch worn by someone else, a scale that weighed the dog, a year of readings
+from an app you no longer trust. This page shows how to remove them and keep
+them out. Everything here is available since v1.51.0.
+
+## Delete all matching measurements
+
+<Steps>
+
+1. Open **Measurements** and set a filter: a type, a source, a date range, or
+   any mix of them.
+
+2. Open the menu beside the count and choose **Delete all matching**. The
+   menu item appears only while a filter is set.
+
+3. The dialog names how many measurements match, of which types, from which
+   sources and between which dates. Choose **Delete**.
+
+</Steps>
+
+<Image src={deleteMatching} alt="The measurement list filtered to weight from 11/01 to 11/30 with a dialog on top: 'Delete 30 measurements?', the line 'Deleted measurements stay deleted, and no sync brings them back', then Type Weight, Source Withings, Period 11/01/2026 to 11/30/2026, and the buttons Cancel and Delete" widths={[390, 780]} sizes="(min-width: 50rem) 390px, 100vw" />
+
+The server deletes every match, not only the page you see, however many
+thousands there are. If a sync adds or removes matches between the dialog and
+your confirmation, nothing is deleted and the dialog shows the new count.
+Computed scores are never part of a match. Deleting one half of a blood
+pressure reading deletes the whole reading.
+
+To find what you want to delete, the list's pager jumps to the first and last
+page, and to any page you type into the field beside the page count.
+
+## Delete a workout
+
+Open the workout and choose the bin icon at the top of its page, then
+**Delete**. This works for every source: Apple Health, Health Connect,
+Garmin, Google Health, Oura, Polar, Strava, WHOOP, a bridge token or a file
+import. Its personal records go with it.
+
+## Leave a metric or dates out of a sync
+
+Each integration can skip a metric entirely, or skip it for chosen dates. Use
+it for sleep from nights the watch was on someone else, or for a VO₂ max you
+do not want at all.
+
+<Steps>
+
+1. Open **Settings > Integrations** and choose the integration.
+
+2. Choose **Synced metrics**. It lists every metric the integration has
+   stored.
+
+3. Choose a metric. Switch **Sync** off to skip it from now on, or enter
+   **From** and **To** and choose **Ignore these dates**.
+
+</Steps>
+
+<Image src={syncExclusion} alt="The Apple Health sheet in the integration settings, opened on Active energy: a Sync switch that is on, From and To date fields, the line 'Readings already stored for these dates are deleted for good', and the button Ignore these dates" widths={[390, 780]} sizes="(min-width: 50rem) 390px, 100vw" />
+
+What each choice does with readings already stored:
+
+- **Sync off** keeps what is stored and drops new readings of that metric.
+- **Ignore these dates** deletes the readings already stored for those dates,
+  for good, and drops any that arrive later.
+- **Stop ignoring this date range** lets new readings through again. The
+  readings the range removed stay deleted.
+
+The rules apply to every sync, from a connected service and from the iPhone
+and Android apps, and they travel with your backups.
+
+## Deleted stays deleted
+
+A measurement or workout you delete stays deleted. Services such as Garmin,
+Withings or Oura read recent days again on every sync, and the iPhone and
+Android apps send their history again after a new pairing. None of that brings
+a deleted record back, for as long as the account exists.
+
+Two cases do bring records back:
+
+- **A file you import on purpose.** An Apple Health or Health Connect export,
+  or a FIT file, writes the records it holds again, including ones you
+  deleted. Importing a file is a deliberate choice, so it wins over the
+  earlier deletion.
+- **A deletion made at the source.** A workout you delete in Apple Health or
+  Health Connect is removed in HealthLog as well. If you restore it there, it
+  comes back.
+
+Readings deleted before v1.51.0 carry no such mark and can come back with a
+sync, as before. Delete them again to keep them out.
+
+## Related
+
+- [Integrations overview](/guides/integrations/)
+- [Source priority](/guides/source-priority/)
+- [Backups](/guides/backups/)
