@@ -151,6 +151,7 @@ export default defineConfig({
 						{ slug: 'guides/illness' },
 						{ slug: 'guides/seizure-diary' },
 						{ slug: 'guides/emergency-card' },
+						{ slug: 'guides/apple-health-card' },
 						{ slug: 'guides/cycle-tracking' },
 						{ slug: 'guides/pregnancy' },
 						{ slug: 'guides/cycle-calendar-feed' },
