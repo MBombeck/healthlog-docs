@@ -121,6 +121,8 @@ Paperless-ngx's own search.
 
 ### What the picker does and does not do
 
+- From Paperless-ngx it imports the archived PDF/A, and the original upload
+  when Paperless has no archived version, the same default as the script.
 - It contacts your archive only while you search, filter, test or import.
   Nothing polls, and nothing is copied that you did not tick. A search waits
   up to 10 seconds for the archive, a file up to 60.
@@ -308,6 +310,7 @@ For Papra, pass `-e PAPRA_TOKEN` instead of `-e PAPERLESS_TOKEN`.
 | `--since YYYY-MM-DD`      | Only documents dated on or after this day.                                                                                                                                               |
 | `--kind <KIND>`           | File everything as this type (the values listed under the workflow above).                                                                                                               |
 | `--kind-map "A=KIND,B=KIND"` | Choose the type by Paperless document type or by Papra tag name, for example `--kind-map "Befund=DOCTOR_REPORT,Labor=LAB_RESULT"`. Anything unmatched gets `--kind`, or **Other**. |
+| `--paperless-version archived\|original` | Which Paperless-ngx file to copy. `archived` (the default) takes the archived PDF/A with the text layer Paperless's OCR wrote; `original` takes the file exactly as it was uploaded. |
 | `--dry-run`               | List what would be copied, with sizes and a total. Sends nothing.                                                                                                                        |
 | `--ai-read`               | Let HealthLog read the documents with AI as they arrive. Off by default.                                                                                                                 |
 | `--help`                  | Print the options.                                                                                                                                                                       |
@@ -327,11 +330,16 @@ also lists documents HealthLog already has; the real run skips those.
 
 ### What gets copied
 
-For each document the script sends the original file (for Paperless the
-original upload, not the archived PDF), the title, the document date, the
-type if you chose one, and the source id. It works on one document at a time
-and holds one file in memory.
+For each document the script sends the file, the title, the document date,
+the type if you chose one, and the source id. It works on one document at a
+time and holds one file in memory.
 
+- **File.** From Papra, the stored file. From Paperless-ngx, the archived
+  PDF/A by default: it carries the text layer Paperless's OCR already wrote,
+  so HealthLog can read values from a scan without AI. Paperless may have no
+  archived version of a document, for example a file type it was told not to
+  convert. Then the script takes the original and prints a line saying so.
+  `--paperless-version original` takes the original upload every time.
 - **Title.** The source's title, else its file name without the extension,
   else "Paperless 123" or "Papra abc". Cut to 200 characters.
 - **Date.** The date the source holds for the document. When it has none, the
@@ -344,17 +352,19 @@ and holds one file in memory.
 
 ### The output
 
-Each document gets one line:
+Each document gets a line:
 
 ```text
 Importing documents from Paperless-ngx tagged "HealthLog".
   imported  Paperless-ngx 412 "Blood test March"
   present   Paperless-ngx 413 "Discharge letter"
+  original  Paperless-ngx 414 "Prescription": Paperless-ngx has no archived PDF/A of it, so the original is taken
+  imported  Paperless-ngx 414 "Prescription"
   deleted   Paperless-ngx 415 "Old referral" (you deleted it in HealthLog; left alone)
   skipped   Paperless-ngx 418 "Scan": HealthLog does not accept this file type
   … HealthLog asked to slow down, waiting 1740 s
 
-Imported: 1
+Imported: 2
 Already in HealthLog: 1
 Deleted in HealthLog, left alone: 1
 Skipped: 1
@@ -362,8 +372,9 @@ Skipped: 1
 ```
 
 `present` means HealthLog already has the document, `deleted` that you
-deleted it there. A `skipped` document was not copied and the reason follows;
-the run carries on. When it has to stop, the script still prints the summary
+deleted it there. An `original` line comes before a Paperless-ngx document
+that has no archived version and is copied as its original upload. A
+`skipped` document was not copied and the reason follows; the run carries on. When it has to stop, the script still prints the summary
 and then a line starting with `Stopped:` on standard error.
 
 | Exit code | Meaning                                                                                                                             |
