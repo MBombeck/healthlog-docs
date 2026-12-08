@@ -29,6 +29,11 @@ summaries are rebuilt. The folded rows leave the same empty index pages
 behind, so run the rebuild below once the backlog is through. See
 [Large accounts](/self-hosting/scaling/#large-accounts).
 
+The fold deletes the raw samples; it is not a view over them. The day summaries
+were computed from the raw samples first and keep their figures, and the last 90
+days keep every sample. `DENSE_INTRADAY_RETENTION_ENABLED=false` stops future
+folds, but it does not restore hours that are already folded.
+
 ## Rebuild the table afterwards
 
 The cleanup leaves the indexes full of empty pages, and only a rebuild gives
