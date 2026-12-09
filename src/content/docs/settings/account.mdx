@@ -1,14 +1,17 @@
 ---
 title: Account settings
-description: "Settings > Account: profile, the identity block for the doctor report, time zone and formats, units, theme, counts in the navigation and the setup card."
+description: "Settings > Account: profile, the identity block for the doctor report, time zone and formats, the first day of the week, units, theme, counts in the navigation and the setup card."
 ---
+
+import { Image } from 'astro:assets';
+import weekStart from '../../../assets/screenshots/settings-week-start.png';
 
 Settings > Account holds who you are and how the app shows things to you.
 
 | Card | What it holds |
 | --- | --- |
 | **Profile** | Avatar, username, display name, email, gender, height and date of birth. Below them the full name, insurer and insurance number that appear on the [doctor report](/settings/health-record/). |
-| **Display** | Language, metric or imperial units, the glucose unit, time and date format, the counts in the navigation, the time zone and the theme. Each is saved as soon as you change it. See [the time zone model](/explanation/timezone-model/). |
+| **Display** | Language, metric or imperial units, the glucose unit, time and date format, the first day of the week, the counts in the navigation, the time zone and the theme. Each is saved as soon as you change it. See [the time zone model](/explanation/timezone-model/). |
 | **Setup** | What is still open from your first run. You can answer its questions again. See [First steps](/getting-started/first-steps/#what-is-still-open). |
 
 ## Display
@@ -19,3 +22,22 @@ a new account starts with.
 **Counts in the navigation** shows the number of doses and checkups due beside
 **Medications** and **Care** in the sidebar and the **More** menu. Switch it
 off to keep the navigation free of numbers.
+
+## First day of the week
+
+**Week starts on** sets the day your weeks begin: **Automatic (region)**,
+Monday, Saturday or Sunday. Available since v1.51.0.
+
+<Image src={weekStart} alt="The Display card of the account settings: Language English, Units Metric, Blood glucose mg/dL, Hour format and Date format set to Automatic, Week starts on Sunday, the switch Counts in the navigation, the time zone and the theme" widths={[390, 780]} sizes="(min-width: 50rem) 390px, 100vw" />
+
+- **Automatic** keeps the behaviour from before: calendars, heatmaps and date
+  pickers follow the region of your browser's language, and weekly figures
+  run Monday to Sunday.
+- **A chosen day** applies wherever a week appears. That covers calendars,
+  heatmaps, date pickers and weekday buttons, the weeks a chart folds into
+  and weekly averages. It also covers the activity calendar, the timeline,
+  the weekly figures in insights, and what the Coach means by "this week".
+
+Medications that repeat every few weeks keep their own weeks, so no dose
+moves. Someone you share your record with sees its weeks cut on your day.
+The setting travels with your backups.
