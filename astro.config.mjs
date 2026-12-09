@@ -144,6 +144,7 @@ export default defineConfig({
 						{ slug: 'guides/ingest-token' },
 						{ slug: 'guides/import-documents' },
 						{ slug: 'guides/source-priority' },
+						{ slug: 'guides/data-cleanup' },
 						{ slug: 'guides/track-medications' },
 						{ slug: 'guides/medication-leaflets' },
 						{ slug: 'guides/labs' },
