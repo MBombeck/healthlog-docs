@@ -81,6 +81,11 @@ per entry: `inserted`, `updated`, `duplicate`, `skipped` (with a reason) or
   is **overwritten** by a re-post: value, unit, `measuredAt`,
   `externalSourceVersion`, `deviceType` and `sleepStage` are replaced, and the
   entry answers `updated`.
+- A row that another measurement token wrote stays that token's while it still
+  writes (not revoked, not expired, used in the last 7 days): a re-post through a
+  different token answers `duplicate`. A `stats:` day total is taken over only
+  by a new token under the same name, which is how a reinstalled bridge gets its
+  day totals back.
 - Every other `externalId` is first-write-wins: a re-post answers `duplicate`,
   because a sample is a recorded fact.
 - A batch refused as a whole names the reason in `meta.errorCode`
