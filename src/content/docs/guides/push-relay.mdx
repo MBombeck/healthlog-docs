@@ -21,22 +21,34 @@ stay the ones to rely on. Organisations (a practice, a care service, an
 association) use their own Apple push key, run their own relay, or write to
 `relay@healthlog.dev`.
 
-1. After the update every admin sees a one-time notice on the admin start page
-   that the relay exists, what it does and what it sees. **Got it** dismisses
-   it for good.
-2. In **Admin > Push and channels**, switch on **Offer the HealthLog push
-   relay to this server's users**. The dialog has three boxes to tick: that you
-   accept the relay terms, that you have read its privacy notice, and that you
-   run this server privately for yourself or your household.
-   There is no sign-up and no code. The hosted relay accepts every server
-   whose admin says yes here. Leave **Invite code (optional)** empty.
+1. An admin is asked once for the whole server: **Use the HealthLog push
+   relay?** The question appears where an admin lands: on the dashboard after
+   signing in, on the admin start page, and in the notifications step of the
+   server setup. It goes away only with an answer. **No** keeps the relay off,
+   and nobody on this server is asked again. **Yes** opens the dialog of step 2.
+2. The dialog has three boxes to tick. You accept the relay terms, you have
+   read its privacy notice, and you run this server privately for yourself or
+   your household. There is no sign-up and no code. The hosted
+   relay accepts every server whose admin says yes here. The same dialog opens
+   from the switch **Offer to this server's users** on the **HealthLog push
+   relay** card in **Admin > Push and channels**. That is also where you
+   change your answer later. The card lists what the relay sees under **The
+   relay sees**, with links to the privacy notice and the terms.
 3. Your server creates its instance key, stores it encrypted, and registers
-   with the relay. The card then shows the relay's state (Connected,
-   Disrupted, Not reachable or Off) and how many devices are bound.
+   with the relay. The answer counts as yes only once that registration
+   succeeded. A refused one leaves the question open with the reason. The card
+   then shows the relay's state (Connected, Disrupted, Not reachable, Off, Own
+   APNs key or Unavailable) and how many devices are bound. What your server
+   handed the relay lately and the relay's last status check are under
+   **Delivery details**.
+
+The question is not asked where it would change nothing: with
+`PUSH_RELAY_MODE=off`, without pinned relay keys, or on a server with its own
+Apple push key.
 
 When the relay's text changes in an update, as it did in 1.49.0 when
 medication reminders began to go over the relay, the card asks every admin to
-read the new text and confirm it once (**Read and confirm**). The relay keeps
+read the new text and confirm it once (**Review and confirm**). The relay keeps
 running until then, and confirming changes nothing at the relay. The app gets
 the new version of its own consent text at the same time, so it can show its
 card again. Your server never unbinds a device over an older version.
@@ -58,20 +70,20 @@ first time needs a one-time invite code:
   one.
 - **What it looks like.** 24 characters (letters, digits, `-` and `_`), valid for
   7 days, for exactly one server.
-- **Where to enter it.** In the dialog that turns the relay on, in **Invite code
-  (optional)**. If you already turned the switch on without a code, the card
-  shows **Enter invite code**. Use it and the server registers again.
+- **Where to enter it.** In the dialog that turns the relay on: **I have an
+  invite code** opens the field, and after an invite refusal it is open
+  already. If you already turned the switch on without a code, the card shows
+  **Enter invite code**. Use it and the server registers again.
 
 The code is sent with that one registration and never stored or logged on your
 server. The relay spends it only when the registration succeeds, so a refused
 attempt keeps it. If the relay refuses, the card says why:
 
-- **This relay accepts new servers by invitation only. Enter an invite code.**
-  No code was entered.
-- **The relay did not accept this invite code.** The code is unknown, expired or
-  already used. Ask for a new one.
-- **The relay is not taking new servers right now.** Registration is paused at
-  the relay. Your server asks again on its own later.
+- **This relay is invite-only: enter an invite code.** No code was entered.
+- **The relay refused this invite code; it may be used up or expired.** Ask
+  for a new one.
+- **The relay is not taking new servers right now; this server asks again on
+  its own.** Registration is paused at the relay.
 
 After an invite refusal your server does not keep asking the relay. It waits
 until you enter a code. A server that is already registered never needs a code
@@ -153,10 +165,18 @@ and day.
 There is one Activity per dose. The server starts one at most once for a dose,
 and not for a dose the app already shows in an Activity of its own. When the
 app starts its own Activity for a dose the server already started one for, the
-server ends its own, so the lock screen never shows the same dose twice. The
-server also runs at most one Activity of its own per device: before it starts
-one for the next dose, it ends the one still running. It sends updates only to
-the Activities it started. An Activity the app started gets only the end.
+server ends its own, so the lock screen never shows the same dose twice. It
+sends updates only to the Activities it started. An Activity the app started
+gets only the end.
+
+The server starts an Activity only for a medication whose own Live Activity
+switch is on. It starts one only for a dose entering its window, from two hours
+before the scheduled time until the dose turns overdue. A dose already overdue,
+missed, taken or skipped never gets a start. When several doses qualify, the
+earliest starts first. Each start carries a random id that the app reports
+back. So two doses due close together get one Activity each, up to four on a
+phone, and ending one leaves the others running. An app version that does not
+report the id keeps one server-started Activity at a time.
 
 A server with its own Apple push key is not affected by the variable.
 
@@ -166,7 +186,7 @@ All four variables are optional and on the compose whitelist.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `PUSH_RELAY_MODE` | `allowed` | `off` hides the relay entirely, the admin notice included |
+| `PUSH_RELAY_MODE` | `allowed` | `off` hides the relay and its admin question; a server still registered with a relay keeps the card, saying so, until it has left that relay |
 | `PUSH_RELAY_URL` | `https://push.healthlog.dev` | The relay origin; `https` only |
 | `PUSH_RELAY_KEYS` | the hosted relay's keys | The relay's identity public keys, Ed25519, unpadded base64url, comma separated |
 | `PUSH_RELAY_LIVE_ACTIVITY` | off | `on` lets Live Activity start and update go over the relay to devices whose owner gave the separate consent; see [Live Activity over the relay](#live-activity-over-the-relay) |
@@ -188,7 +208,17 @@ Your server keeps each push with a deadline (an alert 15 minutes, a silent push
 1 hour, a Live Activity end 4 hours, a Live Activity start or update 15 minutes)
 and retries with backoff. A push past its deadline is dropped, never delivered
 late. After three failed connections in a row the server stops trying item by
-item and checks the relay's status every minute, later every five.
+item and checks the relay's status every minute, later every five. Apart from
+pushes, your server asks the relay once an hour how its instance stands, with a
+signed status request. The relay sees that your server is there and when it
+asked. It sees nothing about a person or a device.
+
+Security alerts follow the same rule. Over the relay one lives 15 minutes, so
+a phone that is offline for longer does not get it later. A security alert
+goes to every channel the person has set up: e-mail when the server has SMTP,
+Telegram, ntfy, a webhook, Web Push. **Settings > Security** lists recent
+security activity either way. Anyone who relies on these alerts should set up
+one channel besides the app.
 
 A relay outage never counts against a device and never switches a
 notification channel off. Only Apple's "unregistered" answer for a token
@@ -234,8 +264,12 @@ Only what your own server sends to your own devices. The operator of the hosted 
   server (the devices are listed after this list);
 - the quiet confirmation that a dose was recorded on another device, so the
   iPhone withdraws a reminder it already scheduled (see
-  [Doses recorded somewhere else](/guides/track-medications/#doses-recorded-somewhere-else));
-- the silent sync that tells another device to refresh;
+  [Doses recorded somewhere else](/guides/track-medications/#doses-recorded-somewhere-else)),
+  and the notice that a dose answered there is open again. That covers doses
+  of the last 36 hours that were undone, edited back to open, moved or deleted.
+- the silent sync that tells another device to refresh. It goes out on every
+  dose change. It also goes out once right after a device binds. The relay
+  keeps a new binding only once Apple has accepted a push for it.
 - the end of a medication Live Activity, sent with a statement the device
   signed when the Activity started, so the relay never learns when an Activity
   starts;
@@ -249,7 +283,18 @@ Only what your own server sends to your own devices. The operator of the hosted 
   without opening the app. It names only the kind of data that changed
   (measurements, sleep, workouts, nutrition), never a value;
 - a silent wake asking the app to run its Apple Health upload when the server
-  has heard nothing from it for six hours while the app is still in use.
+  has heard nothing from it for six hours while the app is still in use;
+- the visible notice that Apple Health has sent nothing for a day. It goes to a
+  phone whose app was swiped away and so takes no silent wake. It comes once
+  per quiet spell and only in the daytime.
+
+The relay also carries the emergency card's
+[Apple Wallet pass](/guides/emergency-card/#in-apple-wallet), which is not a
+push of the app. To have the pass signed, your server sends only the list of
+its files with a hash of each. When the pass changes, your server asks the
+relay to send an empty update push to Wallet. The relay never sees the pass's text,
+its link or its serial number. A server that signs with its own Pass Type ID
+uses neither.
 
 The wakes are rationed, because Apple stops waking an app that gets too many of
 them. The data wake goes out at most once every five minutes and three times an
@@ -375,8 +420,16 @@ in [What the relay sees, and what it does not](#what-the-relay-sees-and-what-it-
 - **What is not guaranteed.** Anyone with full control of the host could read
   the relay's keys and the metadata passing through it at that moment, though
   not the content of notifications. Nobody can prove which code runs on a server
-  they do not control. The relay reports its version and image digest at
-  `https://push.healthlog.dev/version`, and the release images are signed.
+  they do not control. The relay reports its version, image digest and the
+  hash of its running binary at `https://push.healthlog.dev/version`. The
+  release images are signed. `scripts/verify-release.sh` in the repository
+  checks all of it against the tagged source.
+- **Figures for everyone.** `https://push.healthlog.dev/stats` publishes day
+  totals for the last 7 and 30 days. They show how many pushes went to Apple,
+  the shares accepted, failed or throttled, and how long Apple took to answer. Nothing is
+  shown while fewer than three servers use the relay. The repository's
+  transparency report lists authority requests, key rotations
+  and every relay release.
 
 ### Hosting and certifications
 
