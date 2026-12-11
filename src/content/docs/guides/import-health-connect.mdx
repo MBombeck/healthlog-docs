@@ -191,6 +191,20 @@ HealthLog Sync is a small open-source Android app that reads Health Connect in
 the background and sends what changed to your own HealthLog server. The app is
 still in testing; a server on 1.50 or newer is ready for it.
 
+### Install the app
+
+- **Android 9 or newer.** From Android 14 on, Health Connect is part of the
+  system. On Android 9 to 13 it is a separate app from the Play Store, so the
+  phone needs Google Play; the sync app opens the Play Store page when Health
+  Connect is missing or too old.
+- **The app** is on the
+  [releases page](https://github.com/MBombeck/healthlog-android-sync/releases/latest)
+  as a signed APK with its checksum. Obtainium can follow the repository and
+  install updates, and the repository explains how to build it yourself. A
+  Play Store version follows later; it is signed differently, so it cannot
+  update a GitHub install or the other way round.
+- **A server reachable over HTTPS.** The app refuses plain HTTP.
+
 ### Pair the phone
 
 <Steps>
@@ -198,13 +212,25 @@ still in testing; a server on 1.50 or newer is ready for it.
 1. In HealthLog, open **Settings > Integrations** and choose **Connect Android
    device**. A QR code appears.
 
-2. Scan it with the HealthLog Sync app. The code is valid for ten minutes and
-   pairs one phone once. **New code** makes another.
+2. Scan it with the phone's camera, which opens the HealthLog Sync app with
+   the address and the code filled in, or type both into the app. The code is
+   valid for ten minutes and pairs one phone once. **New code** makes another.
 
-3. The phone now appears in the list of sources. **Disconnect** removes it and
+3. Health Connect opens. Choose the data types to share, and allow the two
+   extra permissions the app explains: reading in the background, so it syncs
+   without being opened, and reading the history, so the first run brings more
+   than the last 30 days.
+
+4. The phone now appears in the list of sources. **Disconnect** removes it and
    its access at once.
 
 </Steps>
+
+The first run reads your whole history, newest week first for every type, so
+recent days are complete long before the oldest data arrives. An interrupted
+run picks up where it stopped. After that the app sends only what changed,
+about once an hour when the phone has a network and the battery is not low,
+and at once when you open it.
 
 The app gets a token that can do two things: ask what the server takes, and
 send data. It cannot read your record back. The token lasts a year and every
@@ -213,16 +239,23 @@ within a year.
 
 ### What it sends
 
-- Weight, body fat, lean mass, blood pressure, resting heart rate, HRV, SpO₂,
-  respiratory rate, glucose, body temperature and VO₂ max as single readings.
-- Heart rate, sleep with its stages, and workouts.
-- Steps, active energy and distance as day totals that Health Connect computes
-  itself, so its app priority has already removed doubles.
+- Weight, body fat, lean mass, body water mass, bone mass, blood pressure,
+  resting heart rate, HRV, SpO₂, respiratory rate, glucose, body temperature
+  and VO₂ max as single readings.
+- Heart rate, sleep with its stages, workouts and mindfulness sessions.
+- Steps, active energy, distance and floors climbed as day totals that Health
+  Connect computes itself, so its app priority has already removed doubles.
 - Meals, each with its name, meal type and nutrients. HealthLog adds up the
   day's nutrient totals from them. See [Meals](/guides/nutrients/#meals).
 - **Hydration** as the day's water total.
 - **Periods**: menstruation flow and period records become cycle days.
 - Deletions. A reading you delete in Health Connect is removed in HealthLog.
+
+Every reading, night and workout names where it came from: under the source
+**Health Connect**, the app that wrote it and, when Health Connect knows it,
+the watch or scale, for example Samsung Health and a Galaxy Watch. Day totals
+and heart rate older than 90 days have no single origin, because they combine
+several apps.
 
 Meals and hydration need the **Nutrients** module, and periods need
 [cycle tracking](/guides/cycle-tracking/). While one is off, its records are
@@ -243,6 +276,31 @@ import.
 A phone that stops syncing is treated like a quiet iPhone: HealthLog tells you
 once, and the notice leads to the phone's row under **Settings >
 Integrations**. Opening the app on the phone is usually enough.
+
+If it keeps happening, the phone's battery settings are holding the app back.
+On a Samsung phone, open Settings, Battery, Background usage limits and make
+sure HealthLog Sync is not among the sleeping or deep sleeping apps (adding it
+to the never sleeping apps is safest), then set the app's own battery setting
+to Unrestricted. On a Xiaomi phone, allow it to autostart. For other makers,
+[dontkillmyapp.com](https://dontkillmyapp.com) has the steps. The app shows
+whether it is exempt and links to the right page.
+
+### When something is missing
+
+- **A type stays empty.** Check that it is allowed for HealthLog Sync in Health
+  Connect, and that an app writes it there (Health Connect, Data and access,
+  the type, See all entries). Meals and water need the Nutrients module, and
+  periods cycle tracking; once switched on, the next sync reads their history.
+- **Readings were skipped.** The app's History screen lists, per type, what the
+  server stored and what it skipped and why. "Not usable" means a value outside
+  HealthLog's plausible range, such as a respiratory rate below 3 or above 60
+  breaths per minute.
+- **Older rows show no app or watch.** Disconnect and pair the phone again
+  once. The first import runs again, nothing is stored twice, and existing rows
+  learn their origin.
+
+The app's [README](https://github.com/MBombeck/healthlog-android-sync#troubleshooting)
+has more.
 
 ## Source priority
 
