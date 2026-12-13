@@ -266,10 +266,20 @@ one above. If that address ever opens in a browser without the app, it shows a
 short "Back to the app" page.
 
 An SSO session never satisfies a step-up gate, because the app did not see
-whatever the provider checked. Accounts with their own second factor keep it:
-after the provider round-trip they land in the same second-factor step
-password sign-in uses. Enforce MFA at the provider for SSO-provisioned
-accounts; the app's own factor remains available on top.
+whatever the provider checked.
+
+An account with its own authenticator app or security key is asked for it
+after every SSO sign-in, because HealthLog cannot see what your identity
+provider checked. The first time that happens, HealthLog asks once whether
+your provider already asks for a second step; answering yes, right after you
+confirmed your factor, stops the extra prompt at SSO sign-in, and you can turn
+it back on under Settings > Security. Your factor stays enrolled either way:
+password sign-ins and sensitive actions such as exports, deleting the account
+or managing profiles still ask for it, and the choice is not offered while an
+admin requires a second factor for the account.
+
+Enforce MFA at the provider for SSO-provisioned accounts; the app's own factor
+remains available on top.
 
 ### `OIDC_ONLY`
 
