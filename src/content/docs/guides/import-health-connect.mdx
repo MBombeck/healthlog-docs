@@ -254,12 +254,11 @@ within a year.
 From HealthLog 1.51 on, the sync also sends:
 
 - **Workout detail**: energy, distance, steps, elevation gained, heart rate
-  (lowest, mean, highest), pause time and the heart-rate curve, which fill the
+  (lowest, mean, highest), pause time and the heart-rate curve. They fill the
   workout page as they do for an Apple Health workout. The GPS track comes
-  along when **Workout routes** is switched on in HealthLog and you allow
-  HealthLog Sync to read exercise routes in Health Connect's settings (App
-  permissions, HealthLog Sync, Exercise routes). The app does not ask for it
-  itself. Workouts synced before get their detail too, because the app reads
+  along when **Workout routes** is switched on in HealthLog. Allow HealthLog
+  Sync to read exercise routes in Health Connect's settings (App permissions,
+  HealthLog Sync, Exercise routes); the app does not ask for it itself. Workouts synced before get their detail too, because the app reads
   the workout history once more when it first meets a 1.51 server.
 - **Cycle details**: spotting, basal body temperature, ovulation tests,
   cervical mucus and sexual activity, each on the cycle day it falls on.
@@ -291,7 +290,7 @@ day. A day you already logged in HealthLog stays as you logged it, and a day
 you deleted in HealthLog stays deleted when the phone sends it again. Removing
 a record in Health Connect takes its days back out. From 1.51 on, spotting,
 basal body temperature, ovulation tests, cervical mucus and sexual activity
-fill their own field of the cycle day under the same rules, and removing the
+fill their own field of the cycle day under the same rules. Removing the
 record takes back that field alone. Sexual activity is stored with the
 encryption of the cycle module's sensitive categories. The export import does
 not read these five yet.
