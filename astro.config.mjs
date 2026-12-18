@@ -143,6 +143,7 @@ export default defineConfig({
 						{ slug: 'guides/import-fhir-bundle' },
 						{ slug: 'guides/ingest-token' },
 						{ slug: 'guides/import-documents' },
+						{ slug: 'guides/document-folders' },
 						{ slug: 'guides/source-priority' },
 						{ slug: 'guides/track-medications' },
 						{ slug: 'guides/medication-leaflets' },

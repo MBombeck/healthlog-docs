@@ -1,0 +1,134 @@
+---
+title: Document folders from Google Drive or the server
+description: Let HealthLog read a Google Drive folder shared with a service account, or a folder on the server, every six hours. Covers the setup, what is read and when, duplicates and deletions, and what is stored.
+sidebar:
+  order: 23
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+HealthLog can read a folder on a schedule and put what lands in it into the
+[document vault](/guides/document-vault/). There are two kinds of folder:
+
+- **A Google Drive folder**, shared with a Google service account. The account
+  sees that one folder and nothing else in your Drive. There is no consent
+  screen and no sign-in that runs out after a week.
+- **A folder on the server**, for anything that already syncs files onto it,
+  such as rclone, Syncthing or a Nextcloud client.
+
+Both are read only. HealthLog never writes to, renames or deletes anything in
+the folder. Both are set up under **Settings > Integrations > Document
+archives**, and both need the **Documents** module turned on under **Settings >
+Modules**.
+
+Available from HealthLog 1.51.0.
+
+## Google Drive
+
+You need a Google Cloud project with the Google Drive API turned on, a service
+account in it, and a JSON key for that account.
+
+<Steps>
+
+1. In the Google Cloud console, open or create a project. Under **APIs &
+   Services > Library**, enable the **Google Drive API**.
+
+2. Under **IAM & Admin > Service Accounts**, create a service account. It needs
+   no role.
+
+3. On the service account, open **Keys > Add key > Create new key > JSON**. The
+   browser downloads the key file.
+
+4. In Google Drive, share the folder with the service account's address
+   (`name@project.iam.gserviceaccount.com`) as **Viewer**.
+
+5. In HealthLog, open **Settings > Integrations > Document archives**. Paste
+   the folder's link (or its id), choose the key file, and save.
+
+</Steps>
+
+HealthLog checks the folder with the key before it stores anything. If
+something is wrong, it says what: the key was refused, the Drive API is off in
+the key's project, or the folder is not shared with the service account.
+
+### What happens to the key
+
+- The key is stored encrypted and never shown again. The card shows only the
+  service account's address.
+- Only the account's address, the key id and the private key are kept.
+- The access token asks for read-only Drive access. The token address is fixed
+  (`https://oauth2.googleapis.com/token`), whatever the key file says.
+- Removing the folder in Settings deletes the key. Delete it in the Google
+  Cloud console as well if you no longer need it.
+- A backup carries the folder and the service account's address, not the key.
+  Restored onto the same server for the same folder, the stored key stays.
+  Restored elsewhere, the card asks for the key again.
+
+Requests go only to `oauth2.googleapis.com` and `www.googleapis.com`. HealthLog
+follows no redirect, puts a timeout on every call and caps the size of every
+answer. When Google answers 429 or 5xx, the request is retried with a growing
+wait, honouring `Retry-After`. A folder that keeps failing waits thirty
+minutes, then longer, up to a day.
+
+## A folder on the server
+
+The operator names one directory inside the container. An administrator then
+picks a folder at or below it for their own account.
+
+Set the variable in `.env`:
+
+```env
+DOCUMENT_FOLDER_ROOT=/srv/healthlog-inbox
+```
+
+Mount the host folder there, read-only, in `docker-compose.yml`:
+
+```yaml
+volumes:
+  - /srv/healthlog-inbox:/srv/healthlog-inbox:ro
+```
+
+The variable is on the compose whitelist, so setting it in `.env` is enough.
+Restart the app container afterwards. When the variable is unset or not an
+absolute path, the server folder card stays hidden.
+
+<Aside type="note">
+Only an administrator can set a server folder, because the folder is part of
+the server's own file system.
+</Aside>
+
+Paths are resolved to their real location. The chosen folder must be the root
+or lie inside it. Every file is resolved again before it is read, and a symlink
+that leads out of the root is skipped, never followed.
+
+## What is read, and when
+
+- Every six hours. Also at once after you save a new folder or key, or select
+  **Read now**.
+- Only the files directly in the folder. Subfolders are not read.
+- PDFs and images: `.pdf`, `.jpg`, `.jpeg`, `.png`, `.webp`, `.heic`, `.heif`,
+  `.tif`, `.tiff`. The file name only decides whether a file is downloaded.
+  The vault then checks the content, as it does for an upload, and holds each
+  file to the per-file limit and the storage quota.
+- A Health Connect export (`Health Connect.zip`, the file Health Connect's
+  scheduled export writes) goes to the
+  [Health Connect import](/guides/import-health-connect/) instead, up to 1 GB.
+  It is read again only when it changed.
+- At most 25 new documents per read, and 100 per hour per account across both
+  folders. A folder with more is read again an hour later until it is done.
+- Imported documents are not read by AI when they arrive. Their text is indexed
+  on the server for search. Reading a document with AI, or reading its lab
+  values, is something you choose on the document.
+
+## Duplicates and deletions
+
+- A document is known by where it sits and what it holds: the Drive file id and
+  Drive's checksum, or the file's path and its SHA-256 on the server. A file
+  already imported is not downloaded again.
+- A file with the same content as a document already in the vault, such as a
+  copy or a renamed file, is not stored a second time.
+- A file whose content changes is imported again as a new document. The
+  earlier one stays.
+- Deleting an imported document in HealthLog sticks. The next read skips the
+  file, also after the document has left **Recently deleted**.
+- Deleting or moving a file in the folder changes nothing in HealthLog.
