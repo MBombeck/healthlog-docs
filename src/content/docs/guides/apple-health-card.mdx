@@ -1,0 +1,65 @@
+---
+title: Lab results and vaccinations in Apple Health
+description: Put lab results and vaccinations into Apple Health as a SMART Health Card that your own server signs.
+sidebar:
+  order: 35
+---
+
+Apple Health does not let apps write lab results or vaccinations. It does read a
+**SMART Health Card**: a signed record you scan with the camera or open as a file.
+HealthLog makes one from the results and doses you pick, and your own server
+signs it. Nothing leaves your server on the way: the card goes from the page
+to your phone.
+
+## Make a card
+
+1. Open **Vaccinations** or **Labs**. At the foot of the page, open
+   **Health card for Apple Health**.
+2. Open **Vaccinations** or **Lab results** on the card and tick what goes on it,
+   up to 30 items.
+3. Press **Create card**.
+
+The card is not stored. It exists on the page until you leave it, and making
+it is recorded in your activity log. **New card** starts over.
+
+## Import it on the iPhone
+
+- **QR code:** point the iPhone camera at the code on the screen and follow the
+  prompt to open it in Health.
+- **File:** open the page in Safari on the iPhone, press **Download**, and open
+  `healthlog.smart-health-card` from the prompt or from the Files app.
+
+A card with many items can need two QR codes. Few readers handle split codes,
+so use the file for a large card, or make two smaller cards.
+
+## Why Apple Health calls it unverified
+
+A card names its issuer: your HealthLog server, at the address in `APP_URL`.
+Apple Health checks the signature against the public key your server publishes
+at `/.well-known/jwks.json`, so it can tell the card was not changed. It does
+not know who runs your server, though. Apple trusts issuers from a list of
+health systems and governments, and a self-hosted server is not on it. Health
+therefore shows the card as from an unverified or unknown issuer, and Apple
+Wallet does not take it. The data is still yours, exactly as you entered it.
+
+## What the server needs
+
+- A public **https** address in `APP_URL`. A server reached over plain http,
+  such as one only on your home network or VPN, cannot issue cards: a phone
+  could never check the signature. The page then says the address is missing.
+- Your name on your profile (full name or display name), since the card names
+  the person it belongs to. The date of birth goes on the card when you have
+  entered one.
+- `/.well-known/jwks.json` reachable from the internet. It is the one address
+  HealthLog serves to other websites (with `Access-Control-Allow-Origin: *`),
+  and it holds public keys only.
+
+Only you can make a card for your own record. Someone you share your record
+with, the guardian of a managed profile, and a share link cannot.
+
+## The signing key
+
+The server creates its signing key (ES256) the first time a card is made and
+stores it encrypted, like your other secrets. After a year the next card gets a
+new key. The old public key stays at `/.well-known/jwks.json`, so cards made
+earlier keep their valid signature.
