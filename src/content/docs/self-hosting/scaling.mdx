@@ -176,8 +176,8 @@ seconds, from [`DATABASE_STATEMENT_TIMEOUT_MS`](/reference/environment-variables
   does not read every reading. The reads that fall back to the raw readings
   while the tier is incomplete are fast again once it has finished.
 - Heart rate older than 90 days is folded into one mean per hour, for Apple
-  Health, Health Connect, Google Health, Oura and Garmin alike (Garmin's SpO2
-  and overnight HRV readings too). How long raw samples stay is a setting, see
+  Health, Health Connect, Google Health, Oura and Garmin alike. Garmin's SpO2
+  and overnight HRV readings are folded too. How long raw samples stay is a setting, see
   [Keeping every sample](#keeping-every-sample). The day summaries keep
   the figures taken from the raw samples, and a later backfill or full sync
   does not write the folded samples back. On an account with a dense history
@@ -192,11 +192,11 @@ seconds, from [`DATABASE_STATEMENT_TIMEOUT_MS`](/reference/environment-variables
 
 ### Keeping every sample
 
-**Admin > System status** has a card for the fold: a switch that turns it on
-or off, and how long raw heart rate, SpO2 and HRV samples stay before they
-become hourly means (90 days, 180 days or a year). Below them, one line per
-year counts the rows of each type and estimates what they take on disk, so
-you can see what keeping a year costs on your host.
+**Admin > System status** has a card for the fold. It holds a switch for the
+fold and the time raw heart rate, SpO2 and HRV samples stay before they become
+hourly means: 90 days, 180 days or a year. Below them, one line per year
+counts the rows of each type and estimates what they take on disk. That shows
+what keeping a year costs on your host.
 
 - A new install asks once, during the server setup; "Keep every sample"
   switches the fold off.
