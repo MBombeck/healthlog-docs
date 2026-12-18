@@ -5,6 +5,9 @@ sidebar:
   order: 31
 ---
 
+import { Image } from 'astro:assets';
+import eyeTest from '../../../assets/screenshots/labs-eye-test-templates.png';
+
 You have a lab report and want the values in HealthLog, compared against a
 reference window and charted over time. The Labs module does that, and this
 page walks through adding results, what the range bar shows, how a scanned
@@ -329,6 +332,27 @@ when you add an entry; you accept or override its unit and range. The
 catalog is managed under **Settings > Modules > Lab results**, together with **Read
 scans on this device**. View mode and sort order are under **Settings >
 Arrangement > Lab results**.
+
+### Eye test
+
+The **Eye test** group of the catalog covers a whole spectacle prescription:
+visual acuity, sphere and cylinder for each eye and, since v1.51.0:
+
+| Template | Unit | Accepted values |
+| --- | --- | --- |
+| Axis, right eye / left eye | ° | 0 to 180 |
+| Near addition (ADD), right eye / left eye | dpt | +0.25 to +4.00 |
+| Pupillary distance (PD), both eyes | mm | 40 to 80 |
+| Pupillary distance (PD), right eye / left eye | mm | 20 to 40 |
+
+Pick the template under **Add value** and enter the number from the
+prescription. A prescription is stored as lab values, so each one keeps a
+history and a trend like any other marker. A value outside the accepted range
+is refused when you save it, because no prescription holds it; check it
+against the prescription. Some prescriptions give the PD as one figure, others
+as one per eye, so both forms are there.
+
+<Image src={eyeTest} alt="The marker picker of the lab form, open at the Eye test group: Visual acuity, Sphere and Cylinder for the right and left eye, then Axis, Near addition (ADD) and Pupillary distance (PD) for the right and left eye, and Pupillary distance (PD) for both eyes" widths={[390, 780]} sizes="(min-width: 50rem) 390px, 100vw" />
 
 ## Group by category
 

@@ -1,0 +1,66 @@
+---
+title: Screen time from Android
+description: What the HealthLog Sync app sends about phone use, the switch for app names, how they are stored, and how to delete them.
+sidebar:
+  order: 20
+---
+
+Since v1.51.0 the [HealthLog Sync app](/guides/import-health-connect/#healthlog-sync-for-android-early-preview)
+can send your screen time along with your Health Connect data. HealthLog
+shows it under **Insights > Screen time**, and you can set it against your
+sleep, mood and steps.
+
+## Turn it on
+
+1. In the HealthLog Sync app, open the **Screen time** card and allow usage
+   access. The button takes you to the right place in Android's settings
+   (Settings > Apps > Special app access > Usage access).
+2. The next sync sends the last week. Everything else keeps syncing without
+   this access.
+
+## What is recorded
+
+For each day the app sends:
+
+- **Screen time**: the minutes apps were on screen. The home screen, the
+  system UI and the Sync app itself are left out.
+- **Screen time after 21:00**: the part of it from 21:00 to midnight.
+- **Unlocks**: how often the phone was unlocked.
+- **Categories**: the minutes per app category, as Android files each app:
+  social, video, games, audio, news, productivity, maps, photos,
+  accessibility and other.
+
+Today is sent again on every sync and overwritten, so it reads "so far" until
+the day is over. Android keeps its raw usage data for only a few days, so the
+first sync brings about a week, not more. The figures can differ a little from
+Digital Wellbeing, which counts some things by its own rules.
+
+Screen time and screen time after 21:00 also show in the measurement list,
+in correlations and in the Coach. So "more screen time in the evening,
+shorter sleep the night after" can show up as an association.
+
+## App names
+
+The names of single apps are sent only when **Include app names** on the
+Screen time card is on. It is off by default. With it on, the week view also
+lists the minutes per app.
+
+App names are stored encrypted at rest, kept out of the server's logs, and
+shown only to you. Someone you share your record with sees the daily figures
+and the categories, never the app names.
+
+## Delete app names
+
+- **Switch Include app names off.** The next sync deletes every app name the
+  server holds for your account, on every day.
+- **Disconnect the phone** under **Settings > Integrations**. That deletes
+  them at once, without the phone.
+
+The daily figures and categories stay. To remove the daily figures, filter
+the measurement list to a screen-time type and use
+[Delete all matching](/guides/data-cleanup/#delete-all-matching-measurements).
+
+## Related
+
+- [Import from Health Connect](/guides/import-health-connect/)
+- [Clean up synced data](/guides/data-cleanup/)
