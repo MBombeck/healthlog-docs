@@ -1,0 +1,107 @@
+---
+title: Several homes and switching from an automation
+description: Save more than one home for the weather and air data, switch the active one in Settings or from an automation such as Home Assistant, with a token that can do nothing else.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+If you live in more than one place, HealthLog can keep several homes and
+attach the weather, air quality and pollen of whichever one is active. Since
+v1.51.0 the homes live in **Settings > Location & weather > Homes**.
+
+## How a switch counts
+
+- The first home you save becomes active at once. Any later one waits until
+  you press **Make active** on its row, or an automation switches to it.
+- A switch counts for the whole day (the UTC day). If you switch several times
+  on one day, the last switch decides that day.
+- Earlier days keep the home they had, also when their weather is fetched
+  again. Switching homes never rewrites the past.
+- A [location period](/explanation/environmental-module/) still wins over any
+  home for its dates. To correct a past day, add a location period for it.
+- A home that is not active can be removed. The days it counted for keep
+  their place.
+
+## Switch from an automation
+
+An automation can switch the active home when you arrive somewhere. It uses a
+token that can switch the active home and nothing else: it cannot read your
+homes, their places, or any other part of your record.
+
+<Steps>
+
+1. In **Settings > API & tokens**, choose **New token**, pick **Home switch**
+   as the access and give it a name, for example "Home Assistant". Copy the
+   token; it is shown once.
+
+2. In **Settings > Location & weather > Homes**, copy the ID of each home with
+   the copy button on its row.
+
+3. Call the switch with the home's ID:
+
+   ```sh
+   curl -X PUT https://healthlog.example.com/api/environment/homes/active \
+     -H "Authorization: Bearer hlk_…" \
+     -H "Content-Type: application/json" \
+     -d '{"homeId":"<home id>"}'
+   ```
+
+   The answer names the active home and when it became active:
+
+   ```json
+   { "data": { "activeHomeId": "<home id>", "activatedAt": "2027-01-02T08:15:00.000Z" }, "error": null }
+   ```
+
+</Steps>
+
+Calling it again for the home that is already active changes nothing and
+answers the same time, so an automation that fires twice does no harm. An ID
+that does not exist, or belongs to another account, answers 404. Thirty
+switches an hour are allowed per account; more answer 429. Each switch is
+written to the account's audit log.
+
+## Home Assistant example
+
+A REST command holds the call, and an automation runs it when your phone
+enters a zone. Keep the token in `secrets.yaml`.
+
+```yaml
+# configuration.yaml
+rest_command:
+  healthlog_switch_home:
+    url: "https://healthlog.example.com/api/environment/homes/active"
+    method: put
+    headers:
+      Authorization: !secret healthlog_home_switch_token
+      Content-Type: application/json
+    payload: '{"homeId":"{{ home_id }}"}'
+```
+
+```yaml
+# secrets.yaml
+healthlog_home_switch_token: "Bearer hlk_…"
+```
+
+```yaml
+# automations.yaml
+- alias: "HealthLog: arrived at the flat in Berlin"
+  triggers:
+    - trigger: zone
+      entity_id: person.me
+      zone: zone.berlin
+      event: enter
+  actions:
+    - action: rest_command.healthlog_switch_home
+      data:
+        home_id: "<id of the Berlin home>"
+```
+
+One automation per home, each with its zone and its home ID, is all it takes.
+
+## Revoking the token
+
+The token appears in **Settings > API & tokens** like every other one and is
+revoked there. The full request and answer shapes are in the
+[API reference](/reference/api-endpoints/), under `PUT /api/environment/homes/active`.
