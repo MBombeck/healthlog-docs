@@ -3,15 +3,16 @@
  * The one-minute intro film, the same as on healthlog.dev and played from
  * there, so the film exists once. Poster and captions live here: the poster
  * is this page's first paint, and a caption track from another origin would
- * need CORS. Nothing but the poster loads before the click. It never plays
- * on its own, which also covers reduced motion. The native controls stay on
- * for pause, volume, captions and full screen, and without JavaScript.
+ * need CORS. Nothing but the poster loads before the click. The film is
+ * silent and never plays on its own, which also covers reduced motion. The
+ * native controls stay on for pause, captions and full screen, and without
+ * JavaScript.
  */
 const FILM = 'https://healthlog.dev/video/intro.';
-const WEBM = `${FILM}6593df2d.webm`;
-const MP4 = `${FILM}979451af.mp4`;
+const WEBM = `${FILM}11ecd0c0.webm`;
+const MP4 = `${FILM}3a757367.mp4`;
 const POSTER = '/video/intro-poster.c3a4e8a4.webp';
-const CAPTIONS = '/video/intro.62ff6b96.en.vtt';
+const CAPTIONS = '/video/intro.5b5c2402.en.vtt';
 ---
 
 <figure class="intro-film not-content">
@@ -19,13 +20,14 @@ const CAPTIONS = '/video/intro.62ff6b96.en.vtt';
 		<video
 			controls
 			preload="none"
+			muted
 			playsinline
 			poster={POSTER}
 			width="1920"
 			height="1080"
-			aria-label="HealthLog in one minute: why your health data ends up in five apps, how HealthLog brings it onto your own server, and what a year with it looks like. With music."
+			aria-label="HealthLog in one minute: why your health data ends up in five apps, how HealthLog brings it onto your own server, and what a year with it looks like."
 		>
-			<source src={WEBM} type='video/webm; codecs="av01.0.09M.10, opus"' />
+			<source src={WEBM} type='video/webm; codecs="av01.0.09M.10"' />
 			<source src={MP4} type="video/mp4" />
 			<track kind="captions" src={CAPTIONS} srclang="en" label="English" />
 		</video>
@@ -34,7 +36,7 @@ const CAPTIONS = '/video/intro.62ff6b96.en.vtt';
 			<span>Watch the 1-minute intro</span>
 		</button>
 	</div>
-	<figcaption>One minute, with music. Captions in the player.</figcaption>
+	<figcaption>One minute. Captions in the player.</figcaption>
 </figure>
 
 <script>
