@@ -319,7 +319,7 @@ to it lives only in the audit trail. See
 | `COACH_MESSAGE_RETENTION_DAYS` | `365` | How long Coach conversations survive, in days. Floor 30. Like the audit window, this number is stated back to the user under Settings > Data & privacy. |
 | `ACCOUNT_DELETION_GRACE_DAYS` | `14` | How long deleting an account, a managed profile or all data stays undoable, in days. At most 30; `0` erases immediately. The account is locked at once. Stated back to the user in the deletion dialogs and on the Data & Privacy page. See [The grace window](/account/data-deletion/#the-grace-window). |
 | `HOST_METRIC_RETENTION_DAYS` | `7` | How long the host CPU / memory samples behind the admin monitoring charts are kept, in days. |
-| `DENSE_INTRADAY_RETENTION_ENABLED` | on | Thinning of dense intraday samples (heart rate, glucose) once they age out of the detail window. `false` keeps every raw sample forever, at the cost of unbounded table growth. |
+| `DENSE_INTRADAY_RETENTION_ENABLED` | on | `false` keeps every raw heart rate, SpO2 and HRV sample, whatever **Admin > System status** says; the fold card there then shows its switch locked. Unset, the admin setting decides: on and 90 days unless changed (180 days, a year, or off). See [Keeping every sample](/self-hosting/scaling/#keeping-every-sample). |
 
 ## Deploy webhook & TLS pin (optional)
 
