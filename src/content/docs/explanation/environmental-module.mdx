@@ -142,6 +142,59 @@ These locations are also stored encrypted with the instance's key, and key
 rotation covers them. What you see
 in settings does not change: the server opens the location to show it to you.
 
+## Notable days
+
+A day can carry three notes. They are few and set high on purpose, so a note
+says something. They describe the modelled outdoor air at a coarse location,
+not your exposure, and claim no effect on you.
+
+| Note | When it shows |
+|---|---|
+| High pollen | One kind at or above its high mark that day: 100 grains/m³ for alder, birch and olive, 50 for grass, mugwort and ragweed. |
+| Very poor air | The European air-quality index reaches 80 at some hour of the day, the start of its "very poor" band. |
+| Warm night | The night's minimum is 20 °C or more and warm for the place, see below. |
+
+High pollen and very poor air need air quality switched on and the day's air
+values fetched.
+
+### Warm night
+
+A night counts as warm when both hold:
+
+1. Its minimum is 20 °C or more, the meteorological tropical night.
+2. Its minimum lies above the 90th percentile of the comparison nights stored
+   for the same place. A night equal to it does not count.
+
+The comparison nights are the first of these that holds at least 14 nights:
+
+- the same season of the two years before: the same date ±15 days, one and
+  two years back;
+- otherwise the nights below 20 °C stored at that place in the past year.
+
+With neither, no night is flagged. A new place shows a warm night only once 14
+cooler nights are stored there, so a trip of under two weeks never does.
+
+Comparing with earlier seasons keeps a heat wave from raising its own bar:
+every night of a long wave still counts. Where every night is 20 °C or more,
+nothing is flagged until a year is stored.
+
+The dashboard note, the day view and the Coach and MCP count of warm nights
+(`hotNights` in the `get_environment` summary) use this one rule.
+
+## Weather in the day view
+
+Since v1.51.0 the day view shows the weather stored for that day, in your
+units:
+
+- overnight low and daytime high,
+- precipitation,
+- pressure swing in hPa,
+- the day's notes from above.
+
+A value the day has no data for is left out, never shown as zero. When no
+weather is stored for the day, the view shows no weather and says nothing about
+it. That holds for days before a home location was set and for the newest days.
+
 ## What the Coach and MCP clients can see
 
 The Coach and a connected [MCP client](/reference/mcp/) can read
