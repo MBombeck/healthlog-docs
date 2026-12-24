@@ -38,6 +38,7 @@ guides/connect-strava/
 guides/connect-whoop/
 guides/connect-withings/
 guides/document-vault/
+guides/document-folders/
 guides/encryption-key-rotation/
 guides/import-csv/
 guides/integrations/
