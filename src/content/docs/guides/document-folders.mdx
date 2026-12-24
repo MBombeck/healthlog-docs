@@ -42,8 +42,9 @@ account in it, and a JSON key for that account.
 4. In Google Drive, share the folder with the service account's address
    (`name@project.iam.gserviceaccount.com`) as **Viewer**.
 
-5. In HealthLog, open **Settings > Integrations > Document archives**. Paste
-   the folder's link (or its id), choose the key file, and save.
+5. In HealthLog, open **Settings > Integrations > Document archives**. On the
+   **Google Drive folder** card, paste the folder's link (or its id) under
+   **Folder**, pick the file with **Choose key file**, and save.
 
 </Steps>
 
@@ -90,7 +91,7 @@ volumes:
 
 The variable is on the compose whitelist, so setting it in `.env` is enough.
 Restart the app container afterwards. When the variable is unset or not an
-absolute path, the server folder card stays hidden.
+absolute path, the **Folder on this server** card stays hidden.
 
 <Aside type="note">
 Only an administrator can set a server folder, because the folder is part of
