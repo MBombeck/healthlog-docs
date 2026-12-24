@@ -37,6 +37,10 @@ your confirmation, nothing is deleted and the dialog shows the new count.
 Computed scores are never part of a match. Deleting one half of a blood
 pressure reading deletes the whole reading.
 
+Only the owner of the record can do this, and the guardian of a managed
+profile. Someone you share your record with deletes a selection on one page,
+as before.
+
 To find what you want to delete, the list's pager jumps to the first and last
 page, and to any page you type into the field beside the page count.
 
@@ -49,7 +53,8 @@ import. Its personal records go with it.
 
 ## Leave a metric or dates out of a sync
 
-Each integration can skip a metric entirely, or skip it for chosen dates. Use
+Each integration that brings in measurements can skip a metric entirely, or
+skip it for chosen dates. Use
 it for sleep from nights the watch was on someone else, or for a VO₂ max you
 do not want at all.
 
@@ -76,9 +81,10 @@ What each choice does with readings already stored:
   readings the range removed stay deleted.
 
 The rules apply to every sync, from a connected service and from the iPhone
-and Android apps, and they travel with your backups.
-The apps get a reading kept out answered `skipped` with reason `excluded`,
-and stop sending it.
+and Android apps, and to an Apple Health export you import. A reading you
+enter by hand is always stored. An account keeps up to 200 rules, and they
+travel with your backups. A client that sends a reading a rule keeps out gets
+the answer `skipped` with reason `excluded`.
 
 ## Deleted stays deleted
 

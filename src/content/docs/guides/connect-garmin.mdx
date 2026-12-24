@@ -77,7 +77,7 @@ Since v1.51.0 HealthLog also reads Garmin's single readings, not only the daily 
 - **SpO₂ readings** go into Oxygen saturation. On many days Garmin sends no single readings, only hourly averages; HealthLog then stores those, each on its hour.
 - **HRV readings of the night** go into HRV. A night that starts before midnight puts its evening readings on the evening's day.
 
-The SpO₂ and HRV pages show a day's readings the same way as the pulse page. The day chart shows one source a day, the one ranked first in **Settings > Sources**, where Garmin is listed under Pulse, SpO₂ and HRV. The summaries stay as they were: resting heart rate, the night's SpO₂ and HRV averages, and the workout curves.
+The SpO₂ and HRV pages show a day's readings the same way as the pulse page. The day chart shows one source a day, the one ranked first in **Settings > Source priority**, where Garmin is listed under Pulse, SpO₂ and HRV. The summaries stay as they were: resting heart rate, the night's SpO₂ and HRV averages, and the workout curves.
 
 The hourly sync keeps yesterday and today current. Your history is read once in the background, as far back as Garmin keeps raw readings, which is about four months. That also happens for a connection made before v1.51.0. Reading the same days again adds nothing twice. Readings older than 90 days are folded into one value per hour, as Apple Health and Health Connect samples are.
 
