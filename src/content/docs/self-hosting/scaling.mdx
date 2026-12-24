@@ -192,14 +192,17 @@ seconds, from [`DATABASE_STATEMENT_TIMEOUT_MS`](/reference/environment-variables
 
 ### Keeping every sample
 
-**Admin > System status** has a card for the fold. It holds a switch for the
-fold and the time raw heart rate, SpO2 and HRV samples stay before they become
-hourly means: 90 days, 180 days or a year. Below them, one line per year
-counts the rows of each type and estimates what they take on disk. That shows
-what keeping a year costs on your host.
+**Admin > System status** has the card **Intraday samples**, since 1.51.0.
+**Fold into hourly means** switches the fold on or off. **Keep every sample
+for** sets how long raw heart rate, SpO2 and HRV samples stay before it: 90
+days, 180 days or 1 year. Under it, each year is listed with its rows per type
+and roughly what they take on disk, so you see what keeping a year costs on
+your host.
 
-- A new install asks once, during the server setup; "Keep every sample"
-  switches the fold off.
+- A new install asks once, during the server setup. **Keep every sample**
+  there switches the fold off.
+- Switching the fold on, or choosing a shorter time, asks first: the samples
+  it folds cannot be brought back.
 - An install that existed before 1.51 keeps what it did: the fold on, after
   90 days.
 - Switching the fold off or choosing a longer window stops further folds. It
