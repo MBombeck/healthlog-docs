@@ -14,15 +14,16 @@ v1.51.0 the homes live in **Settings > Location & weather > Homes**.
 ## How a switch counts
 
 - The first home you save becomes active at once. Any later one waits until
-  you press **Make active** on its row, or an automation switches to it.
+  you choose **Make active** in the menu on its row, or an automation
+  switches to it. An account keeps up to 20 homes.
 - A switch counts for the whole day (the UTC day). If you switch several times
   on one day, the last switch decides that day.
 - Earlier days keep the home they had, also when their weather is fetched
   again. Switching homes never rewrites the past.
 - A [location period](/explanation/environmental-module/) still wins over any
   home for its dates. To correct a past day, add a location period for it.
-- A home that is not active can be removed. The days it counted for keep
-  their place.
+- A home that is not active can be removed with **Remove home** in the same
+  menu. The days it counted for keep their weather.
 
 ## Switch from an automation
 
@@ -36,8 +37,8 @@ homes, their places, or any other part of your record.
    as the access and give it a name, for example "Home Assistant". Copy the
    token; it is shown once.
 
-2. In **Settings > Location & weather > Homes**, copy the ID of each home with
-   the copy button on its row.
+2. In **Settings > Location & weather > Homes**, open the menu on each home's
+   row and choose **Copy ID for automations**.
 
 3. Call the switch with the home's ID:
 
