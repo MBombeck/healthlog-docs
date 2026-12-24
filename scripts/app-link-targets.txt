@@ -37,8 +37,8 @@ guides/connect-polar/
 guides/connect-strava/
 guides/connect-whoop/
 guides/connect-withings/
-guides/document-folders/
 guides/document-vault/
+guides/document-folders/
 guides/encryption-key-rotation/
 guides/import-csv/
 guides/integrations/
