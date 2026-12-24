@@ -14,6 +14,9 @@ row per reading, and it tells you line by line what it did. Lab results and a
 medication list have a card of their own that lets you map your columns; see
 [Lab results and medications](#lab-results-and-medications).
 
+Two apps have an import of their own, with nothing to rearrange:
+[Daylio](/guides/import-daylio/) and [openScale](/guides/import-openscale/).
+
 ## Where it lives
 
 <Steps>
@@ -156,7 +159,7 @@ These are the reasons a row can be skipped, in the wording the card shows:
 | --- | --- |
 | unknown measurement type | The `type` cell is not a `MeasurementType` value. Check the spelling and the upper case. |
 | value is not a number | The `value` cell is empty or not numeric. A decimal comma is a frequent cause. |
-| value outside the plausible range | The number converted to its canonical unit falls outside the range for the type. |
+| Weight: expected 1 to 500 kg | The number converted to its canonical unit falls outside the range for the type. The line names the metric, the range and its unit. |
 | unit not recognised for this type | The `unit` cell is neither the canonical unit nor an accepted alternative. |
 | timestamp has no timezone offset | `measuredAt` ends without `Z` or an offset. |
 | timestamp could not be read | `measuredAt` is empty or not a date. |
@@ -246,7 +249,7 @@ WEIGHT,810,kg,2026-05-03T08:00:00Z
 ```
 
 The first row imports. Line 3 is skipped with `timestamp has no timezone
-offset` and line 4 with `value outside the plausible range`, and the card
+offset` and line 4 with `Weight: expected 1 to 500 kg`, and the card
 reports `Imported 1 new and updated 0, 2 skipped.`
 
 ## Lab results and medications
@@ -324,7 +327,8 @@ against a schedule rather than a reading.
 
 A full backup is restored from the JSON or encrypted `.hlx` export, not from a
 CSV. The JSON import card next to this one also carries mood entries, which the
-CSV importer does not accept. See [Backups and restore](/guides/backups/).
+CSV importer does not accept. See [Backups and restore](/guides/backups/). Mood
+entries from Daylio have [their own import](/guides/import-daylio/).
 
 For a device or a script that should push readings as they happen instead of in
 one file, mint a token and post them.
