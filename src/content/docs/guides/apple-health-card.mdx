@@ -29,8 +29,8 @@ it is recorded in your activity log. **New card** starts over.
 - **File:** open the page in Safari on the iPhone, press **Download**, and open
   `healthlog.smart-health-card` from the prompt or from the Files app.
 
-A card with many items can need two or more QR codes. Few readers handle split codes,
-so use the file for a large card, or make two smaller cards.
+A card with many items can need two or more QR codes. Few readers handle split
+codes, so use the file for a large card, or make two smaller cards.
 
 ## Why Apple Health calls it unverified
 
@@ -44,10 +44,9 @@ Wallet does not take it. The data is still yours, exactly as you entered it.
 
 ## What the server needs
 
-- A public **https** address in `APP_URL`. A server without one
-  cannot issue cards: a phone
-  could never check the signature. The page then says **This server has no
-  public https address**.
+- A public **https** address in `APP_URL`. A server without one cannot issue
+  cards, because a phone could never check the signature. The page then says
+  **This server has no public https address**.
 - Your name on your profile (full name or display name), since the card names
   the person it belongs to. The date of birth goes on the card when you have
   entered one.
