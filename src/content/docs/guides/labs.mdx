@@ -173,7 +173,8 @@ hides the surface, and the lab rows are kept either way.
 A marker is tracked in one unit, and every reading is stored in that unit.
 Spelling is forgiven (`mmol/l` for `mmol/L`, `ug/L` for `µg/L`). A reading
 printed in another unit is never relabelled: it is converted where the
-conversion is well defined and refused where it is not. That holds on every
+conversion is well defined and refused where it is not. For a unit HealthLog
+does not convert, you can [set a factor yourself](#other-units-with-your-own-factor). That holds on every
 path that writes a lab value: the form, a scan, a document from the vault,
 the CSV import and the API.
 
@@ -231,6 +232,37 @@ Some pairs are left out on purpose and stay refused: triglycerides between
 mmol/L and mg/dL (the factor rests on an assumed average molecular weight),
 haemoglobin in mmol/L, ferritin and vitamin B12 in pmol/L, enzymes in
 µkat/L and ionised calcium. A wrong factor would be worse than a refusal.
+
+### Other units, with your own factor
+
+Since v1.51.0 a marker can take readings in more units than HealthLog
+converts by itself. You say what one of them is worth, for example that one
+`mil/mm3` is 1,000 `10³/µL`.
+
+1. Open the marker and choose **Edit**.
+2. Under **Other units**, enter the **Unit** as the report prints it and the
+   **Factor**. The line below shows it as a sentence, such as
+   "1 mil/mm3 = 1,000 10³/µL".
+3. Choose **Add**. A marker takes up to ten such units.
+
+From then on a reading in that unit is stored converted into the marker's
+unit, whether you type it, scan it, import it or sync it from Health Records.
+The value and unit the report printed stay beside it. Charts, the trend, the
+doctor report, the Coach and the exports read the converted number.
+
+**On a scan.** When a report brings a unit the marker does not take yet, the
+review row asks for the factor right there and shows the value it becomes,
+before anything is saved. A factor off by a thousand shows at that point, not
+weeks later in a trend line. Every row of that marker in that unit uses the
+same factor, and saving adds the unit to the marker.
+
+**When a factor was wrong.** Remove the unit and add it again with the right
+factor. The marker's stored readings in that unit are worked out again from
+the value they printed. Removing a unit alone leaves its readings as they are.
+
+Your own factor wins over the built-in conversions. A marker without a unit
+takes none. The factors are part of your backups, and
+`PUT /api/biomarkers/{id}` takes them as `units`.
 
 ### What a converted reading keeps
 

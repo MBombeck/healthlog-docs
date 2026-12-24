@@ -14,7 +14,7 @@ a QR code a first responder can scan. It holds what you have entered and nothing
 The card is put together from what you already keep in HealthLog:
 
 - blood type, implants and devices, emergency contacts, the advance directive,
-  the organ donor declaration and the note, from **Settings > Health profile >
+  the organ donor declaration and the note, from **Settings > Medical history >
   Emergency information**;
 - your active allergies, severe ones first, with the reaction where recorded;
 - ongoing chronic conditions and the conditions you wrote in your health
@@ -97,16 +97,33 @@ another device the page asks you to open it on one of those.
 The front holds what a helper needs in a few seconds: your name, one short
 value beside it (a pregnancy when there is one, otherwise your blood type) and
 one warning line, which is your first allergy or else your first condition.
-Above them are the date the pass is as of and the QR code. Everything else you
+Above them are the date the pass is as of and, when the pass carries one, the
+QR code. Everything else you
 tick is in the pass's details. The name is ticked by default; untick it to keep
-it off the pass. What you tick is fixed when you add the pass. To change it,
-withdraw the pass and make a new one.
+it off the pass. What you tick is fixed when you add the pass; only the QR code
+can be switched later. To change the rest, withdraw the pass and make a new one.
+
+### With or without the QR code
+
+The code opens the full card on your server. That helps nobody when the server
+cannot be reached from outside your home network. Since v1.51.0 the switch
+**QR code to the full card** decides whether the pass carries it.
+
+- Without the code, the medications and the emergency contact take its place on
+  the front. What does not fit is shortened, and the full list is in the pass's
+  details.
+- A new pass starts with the code when the server has a public https address in
+  `NEXT_PUBLIC_APP_URL` or `APP_URL`, and without it otherwise.
+- The switch stays on the card page. Changing it updates the pass already in
+  Wallet, so you do not add it again.
+
+### Updates and links
 
 When something on the card changes, such as an allergy, a medication or your
 emergency details, the pass is rebuilt about a minute later and Wallet fetches
 it. The date on the front moves with it.
 
-The pass carries a QR link of its own, apart from the printed card's, with the
+A pass with a code carries a QR link of its own, apart from the printed card's, with the
 same rules: read-only, rate-limited, every opening in your audit log. Revoking
 the printed card's link leaves the pass alone, and the other way round.
 
@@ -115,7 +132,7 @@ notification about ten minutes later that the card is ready. Tapping it opens
 Apple's add sheet. Once one device has the pass, the card page offers **Add to
 another device**.
 
-**Withdraw pass** stops the pass's QR code at once, and Wallet replaces the
+**Withdraw pass** stops the pass's QR code, if it has one, at once, and Wallet replaces the
 pass with one that says it is withdrawn and holds no health data. A password
 change, an administrator's reset and a request to delete the account withdraw
 it the same way.

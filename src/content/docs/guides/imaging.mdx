@@ -1,0 +1,66 @@
+---
+title: Keep imaging exams
+description: One entry per MRI, CT, X-ray or ultrasound, with the report and pictures filed against it. How to narrow the list to one kind of exam and find the exam from its document.
+sidebar:
+  order: 32
+---
+
+**Imaging** keeps one entry per exam: an MRI, a CT, an X-ray, an ultrasound, a
+mammography or another kind. The module is on by default. Switch it off under
+**Settings > Modules** if you do not want the page.
+
+HealthLog does not read or interpret a picture. The conclusion is what you type
+from the report.
+
+## Add an exam
+
+Open **Imaging** and choose **Add**. Only the type and the date are required.
+
+- **Type**: MRI, CT, X-ray, Ultrasound, Mammography or Other imaging.
+- **Date**: the day of the exam.
+- **Body part** and **Side** (left, right, both sides or not applicable).
+- **Clinic or lab** and **Requested by**.
+- **Conclusion**: up to 2,000 characters.
+- **Report and images**: pick files from your
+  [documents](/guides/document-vault/), or **Upload** new ones. An uploaded
+  file goes into Documents too, dated on the day of the exam. This part needs
+  the Documents module.
+
+The body part, the clinic, the requesting doctor and the conclusion are stored
+encrypted.
+
+Exams are listed by year, newest first. A paperclip with a number shows how many
+files belong to one.
+
+Deleting an exam keeps its files: the report and images stay in your documents.
+
+## Show one kind of exam
+
+Since v1.51.0, a **Type** filter sits above the years as soon as your exams are
+of more than one kind. Pick one to see only those exams, or **All types** to see
+everything again.
+
+## From a document to its exam
+
+Since v1.51.0, a document filed against an exam names that exam among its links,
+beside its visits, vaccinations and lab results. Choose the link to open the
+exam. You set the link on the exam, under **Report and images**.
+
+## Where exams show up
+
+- [Search](/guides/search/) finds an exam and opens it.
+- The [doctor report](/settings/health-record/) has a table with the date, the
+  exam, the clinic and the conclusion. **Imaging exams** is part of the standard
+  selection, and you can leave it out.
+- The [FHIR export](/reference/fhir-api/) carries each exam as a
+  `DiagnosticReport`.
+- Exams are part of your [backups](/guides/backups/).
+
+For scripts, `GET /api/documents/inbound/{id}` carries `imagingLinks`, the exams
+a document is filed against.
+
+## Related
+
+- [Keep documents](/guides/document-vault/)
+- [Link related records](/guides/related-records/)
+- [Track lab results](/guides/labs/)
