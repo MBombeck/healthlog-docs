@@ -27,6 +27,7 @@ guides/admin-overview/#reminders
 guides/admin-overview/#system-status
 guides/admin-overview/#users
 guides/ai-providers/
+guides/apple-health-card/
 guides/backups/
 guides/connect-dawarich/
 guides/connect-garmin/
