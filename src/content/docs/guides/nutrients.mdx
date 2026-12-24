@@ -14,20 +14,64 @@ minerals your device or food tracker records have a home in the **Nutrients**
 module. It is the supported path for hydration and nutrition; there is no
 separate "water" or "calories" measurement type.
 
-## What it surfaces
+## What it shows
 
 - **A water tile** on the dashboard shows the day's total fluid intake with
   quick-add amounts.
-- **A Nutrients page** under Insights shows hydration over the last month, then
-  an **energy and macronutrients** card (energy in kcal; protein,
-  carbohydrates, fat, sugar and fiber in g) with a 30-day chart per nutrient,
-  caffeine and alcohol when you record them, and the vitamins and minerals
-  (sodium and potassium among them) you actually have data for, each against
-  its reference daily intake where that applies, shown as context, never as a
-  verdict.
+- **The Nutrients page** under Insights shows what arrived over a range you
+  pick: water, macronutrients, energy shares, the energy balance, caffeine,
+  alcohol, vitamins and minerals, and meals. A card shows only when the range
+  holds a logged day for it.
 
 Manual water entries and device-synced totals **coexist** instead of overwriting
 each other. Sparse logging is never read as a deficiency.
+
+## One range for the page
+
+Since v1.51.0 the range in the page head (7, 30 or 90 days, or **All**) applies
+to every card. Each card shows the **mean per logged day** of that range, with
+one short line under it:
+
+- the share of your own target if you set one, else of the reference;
+- for sodium, chloride, caffeine and any limit you set, the days over it;
+- for alcohol, the days with any;
+- with fewer than seven logged days, only the number of days. A mean over a few
+  days says little about usual intake, so it gets no share.
+
+**Vitamins** and **Minerals** are two lists with the mean of each. Choose one to
+open its page. On **All**, the bars become weekly means past 90 days and monthly
+means past two years.
+
+### Which days count
+
+- A day without data is missing, never zero intake. A day logged as zero, such as
+  one without coffee, counts.
+- Today counts once it is over.
+- **Logged** on a nutrient's page counts against the days with any nutrition
+  data. So a nutrient your tracker rarely sends reads as rarely sent, not as
+  a low mean. Water, caffeine and alcohol count every day from their first logged
+  day.
+
+### A page for each nutrient
+
+Each vitamin and mineral has a page of its own:
+
+- the chart, with your target or the reference as a line;
+- **Period**: the mean with its share, the days logged, and the days over a
+  limit;
+- **Reference**: **Your target**, the reference with the body that set it, and
+  the **Upper limit** where there is one;
+- **All values**: every logged day with the source that counted;
+- **Calculation**: how the mean is formed and which publication the reference
+  comes from.
+
+### Energy shares
+
+**Energy shares** shows how much of your energy came from carbohydrates, fat and
+protein, over the days that log all three. Carbohydrates and fat stand beside
+the EFSA ranges, 45 to 60 % and 20 to 35 %. Protein shows grams per kilogram of
+your latest weight; EFSA's reference is 0.83 g/kg. Alcohol appears only when you
+logged some.
 
 ## Enabling it
 
@@ -72,10 +116,9 @@ the day's micronutrients. Give the medication its composition per tablet or
 capsule, typed in or read from a label photo; see
 [What a supplement contains](/guides/track-medications/#what-a-supplement-contains).
 
-The Nutrients page then shows where each amount comes from: Apple Health, Health Connect, an external
-source (a food tracker or script with a token), what you entered by hand, and
-**Supplements**. The parts shown add up to
-the day's total.
+**All values** on a nutrient's page then names where each day's amount came
+from: Apple Health, Health Connect, an external source (a food tracker or script
+with a token), what you entered by hand, and **Supplements**.
 
 ## How a day's total is counted
 
@@ -84,15 +127,16 @@ usually the same meals: a tracker that writes into Apple Health and also posts
 to HealthLog would otherwise count every meal twice. So for each nutrient and
 day only the **largest** of those totals counts; the others are stored but
 left out. Water you enter by hand and supplement doses are things no tracker
-saw, so they **add on top**. The source split on the Nutrients page lists only
-the parts that counted.
+saw, so they **add on top**. **All values** lists only the sources that
+counted.
 
 ## Your own targets
 
-On the energy and macronutrients card you can set a daily target
-for the nutrient you are looking at: either an amount to reach (protein, for
-instance) or a limit to stay under (sugar). The chart then draws your number
-instead of the reference value. Clear it with **Remove target**. Targets are
+You can set a daily target for energy and the macronutrients on their card, and
+for a vitamin or mineral under **Your target** on its page. Pick **Reach at
+least** (protein, for instance) or **Stay under** (sugar). The chart and the share
+then use your number instead of the reference, which stays listed beside it.
+Clear it with **Remove target**. Targets are
 part of the full backup, and clients can read and set them through
 `GET` and `PATCH /api/nutrients/targets`.
 
@@ -108,6 +152,7 @@ uses EFSA's; for the codes added with the energy card:
 | Fiber | 25 g | adequate intake | EFSA 2010 |
 | Sodium | 2000 mg | safe and adequate intake, shown as a ceiling | EFSA 2019 |
 | Potassium | 3500 mg | adequate intake | EFSA 2016 |
+| Chloride | 3100 mg | safe and adequate intake, shown as a ceiling | EFSA 2019 |
 
 Energy, fat, sugar and alcohol have no reference: energy needs depend on age,
 sex and activity, fat is set as a share of energy, and there is no amount of
@@ -118,8 +163,8 @@ when your profile has one.
 
 For twelve nutrients the European Food Safety Authority has set a tolerable
 upper intake level for adults: the highest daily intake not expected to cause
-harm. When a day is above it, the Nutrients page says so in one sentence and
-names the source. Most limits apply to everything taken in a day. Two apply
+harm. A nutrient's page lists it as **Upper limit** and counts the days **Over
+upper limit**; **Calculation** names the source. Most limits apply to everything taken in a day. Two apply
 to the supplement share only, because the limit is set for what supplements
 add:
 
@@ -208,10 +253,11 @@ ate against what your body used, day by day:
 - The balance is eaten minus used. A negative number is a deficit, a positive
   one a surplus. The card shows the number and leaves the judgement to you.
 
-The headline is the average balance of the last seven days, once four of them
-have one. Below it are the window's averages and the last seven days that have
-a balance. Every figure is computed when you open the card, so a corrected or
-late import changes it with nothing to recalculate.
+The headline is the mean balance per day over the page's range, with the number
+of days that have one. The bars show each day; point at one to see **Eaten** and
+**Used**. On **All** the card has its own choice of 7, 30 or 90 days. Every figure
+is computed when you open the card, so a corrected or late import changes it
+with nothing to recalculate.
 
 When a number is missing:
 
@@ -221,8 +267,8 @@ When a number is missing:
   out would make a deficit look larger than it was.
 - A day without a resting reading takes an estimate from the Mifflin-St Jeor
   equation, using your latest weight, your height, your age that day and your
-  sex. The card says on how many days it did. Without one of them in your
-  profile there is no estimate, and the card says what is missing.
+  sex. Without one of them in your
+  profile there is no estimate, and the card says what to add.
 - Today is still running and stays out of the averages.
 
 The daily balance is also a channel in the
@@ -246,13 +292,21 @@ For scripts and other clients: `GET /api/nutrients/energy-balance?days=30`
 how to read them, is the subject of the Learn article
 [Energy balance: what your daily burn can tell you](https://healthlog.dev/learn/energy-balance-and-your-daily-burn).
 
+## For scripts
+
+`GET /api/nutrients?days=N` and `GET /api/nutrients/daily?nutrient=<code>&days=N`
+take up to 3650 days. Both carry the `summary` the page shows and the
+`effectiveTarget`, your own target or else the reference. Each day of the daily
+series carries `logged` and `partial`. The MCP tool `get_nutrients` returns the
+same summary.
+
 ## How it's read
 
 Each vitamin or mineral is shown against its reference daily intake where one
 applies, as **context**. HealthLog never flags a value as low or as a
 deficiency, and never turns a day of sparse logging into a verdict. The one
-statement about a high value is the upper limit above, worded as a fact with
-its source rather than a warning. The
+statement about a high value is the count of days over the upper limit above, a
+fact with its source rather than a warning. The
 [non-diagnostic standard](/explanation/non-diagnostic-standard/) governs this
 surface like every other.
 

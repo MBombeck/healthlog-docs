@@ -16,10 +16,12 @@ your account and applies on every device.
 2. Under **To do today**, choose whether the scores show and which kinds of
    rows may ask something of you. See
    [Choose what may ask](/insights/today/#choose-what-may-ask).
-3. In the widget list, switch a widget's **Tile** and **Chart** on or off.
-4. Drag the handle on the left of a widget to reorder, or use the arrow
-   buttons.
-5. Select **Save**.
+3. Under **Score rings**, tick the rings the score row shows and put them in
+   order. See [Choose your rings](/insights/today/#choose-your-rings).
+4. Under **Tiles and charts**, switch a metric's **Tile** and **Chart** on or
+   off.
+5. Drag the handle of a row to reorder, or use the arrow buttons.
+6. Select **Save**.
 
 Your own target values (blood pressure, BMI, glucose, pulse) are set under
 **Settings > Targets**, not here.
@@ -78,20 +80,20 @@ For how to read the wearable and scale metrics, see
 ### Tile and chart toggles, separately
 
 A metric can appear twice on the dashboard: as a small tile with one number
-and its trend, and as a chart below the tiles. Each widget row has up to three
+and its trend, and as a chart below the tiles. Each row has up to two
 switches:
 
 | Switch | What it does |
 | --- | --- |
 | **Tile** | Shows the tile. |
-| **Fixed** | Keeps the tile at the front of the tiles. Only a widget with its tile on can be fixed. |
 | **Chart** | Shows the chart. Only widgets that have a chart carry this switch: weight, blood pressure, pulse, body fat, mood, sleep, steps, medications, Care, achievements and recent workouts. |
 
 You can show a tile for blood pressure without its chart.
 
-Tiles are ordered with the fixed ones first, then the ones with something to
-say (a reading outside your target, a clear change over the week, a reading
-from today), then the rest in your saved order.
+Since v1.51.0 tiles and charts follow the order you set, in the browser, in the
+installed web app and in the iPhone app. A tile no longer moves forward because it has
+something new to say, and the **Fixed** switch is gone. A tile you had fixed
+keeps its place.
 
 ## Reset to defaults
 
@@ -108,7 +110,7 @@ all time), each computed from its own window, so the three numbers can differ.
 
 ## Charts
 
-The chart strip below the tiles picks its grain from the range tab: the 7 and 30 day ranges draw one point per day, the 90 day range one point per week (the mean of that week's days, Monday to Sunday in your profile's timezone), and All draws days for a history of up to 90 days, weekly means up to 730 days and monthly means beyond. An inline chip shows which grain is active, and the tooltip and the data table name the days a point covers, so the week the window opens in and the week still running read as the shorter stretches they are. The data table gives each week or month the number of readings behind its average.
+The chart strip below the tiles picks its grain from the range tab: the 7 and 30 day ranges draw one point per day, the 90 day range one point per week (the mean of that week's days in your profile's timezone), and All draws days for a history of up to 90 days, weekly means up to 730 days and monthly means beyond. An inline chip shows which grain is active, and the tooltip and the data table name the days a point covers, so the week the window opens in and the week still running read as the shorter stretches they are. The data table gives each week or month the number of readings behind its average.
 
 The dashed 7-day average is drawn on daily points only; on weekly or monthly points it would be a seven-week or seven-month average, so it is left out there, while the trend line, the target range and the comparison period stay, the comparison averaged over the same weeks or months.
 
