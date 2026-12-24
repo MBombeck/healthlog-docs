@@ -1,0 +1,97 @@
+---
+title: Import from openScale
+description: Bring the weight and body composition history of the openScale app into HealthLog from its CSV export. Which columns are imported, how percentages become kilograms, and what a second import does.
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Since v1.51.0 HealthLog reads the CSV file openScale exports, from openScale 3
+and from the older openScale 2. It recognises the file by its first line, so
+there is nothing to map.
+
+## Import the file
+
+<Steps>
+
+1. In openScale, check that the units are the app's defaults: weight in kg, and
+   body fat, water and muscle in percent. If you changed one, switch it back
+   before you export.
+
+2. Export your measurements as CSV and move the file to the device you use
+   HealthLog on.
+
+3. In HealthLog, open **Settings > Export & import** and choose the file in the
+   **CSV file** row. It is the same row that takes a
+   [measurement CSV](/guides/import-csv/).
+
+4. Choose **Preview**. It reads the whole file and writes nothing. It lists each
+   column under **Imported** or **Not imported**, and every row with a problem.
+
+5. Choose **Import**.
+
+</Steps>
+
+## What becomes what
+
+| openScale column | HealthLog |
+| --- | --- |
+| `WEIGHT` | Weight, kg |
+| `BMI` | BMI |
+| `BODY_FAT` (openScale 2: `fat`) | Body fat, % |
+| `WATER` | Body water, kg |
+| `MUSCLE` | Muscle mass, kg |
+| `LBM` (openScale 2: `lbm` or `lbw`) | Lean body mass, kg |
+| `VISCERAL_FAT` | Visceral fat |
+| `WAIST` | Waist circumference, cm |
+| `WHTR` | Waist-to-height ratio |
+| `HEART_RATE` | Pulse |
+| `bone`, openScale 2 only | Bone mass, kg |
+
+openScale gives water and muscle as a percent of body weight. HealthLog stores
+kilograms and works them out with the weight of the same weigh-in. A row
+without a weight keeps its other values, and the two are listed as skipped.
+
+These are not imported:
+
+- **Bone from openScale 3.** It is a percent of body weight there. HealthLog's
+  bone mass is kilograms of bone mineral, and no fixed factor turns one into the
+  other. The preview says "percent, not kg".
+- **BMR, TDEE and caliper fat.** openScale works these out from a formula. They
+  are not measurements.
+- **Columns HealthLog has no metric for**, such as hips, chest or impedance.
+
+## Dates
+
+Times are read in your account's time zone. You can also import a file a
+spreadsheet saved again, with semicolons and decimal commas. Dates such as
+`01.07.2025` are read day first. For slashed dates, one date that can only be
+read one way settles the order for the whole file. Without one, your date format
+setting decides.
+
+## Importing again
+
+The same export, or a later one that repeats older weigh-ins, adds only what is
+new, also after a move to another time zone. A value another source already
+brought in is not stored twice: the same metric, within a minute, with the same
+value.
+
+A value you deleted in HealthLog comes back when you import a file that holds
+it, as with every file you import on purpose.
+
+## Limits
+
+A file may be up to 16 MB and 20,000 rows. **Preview** runs up to 30 times an
+hour. The import itself shares the hourly limit of the other imports, five by
+default; the operator sets it with
+[`IMPORT_RATE_LIMIT_PER_HOUR`](/reference/environment-variables/#documents-optional).
+
+For scripts, the route is `POST /api/import/openscale-csv`, the raw file as
+`text/csv`. `dryRun=1` is the preview.
+
+## Related
+
+- [Import a CSV](/guides/import-csv/)
+- [Body composition](/knowledge/body-composition/)
+- [Source priority](/guides/source-priority/)

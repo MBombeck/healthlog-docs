@@ -237,9 +237,11 @@ folds your full history in, lab results from Health Records included, and so doe
 [Health Connect export](/guides/import-health-connect/); the native iOS app streams HealthKit live, and the
 [HealthLog Sync app](/guides/import-health-connect/#healthlog-sync-for-android-early-preview), an early preview, does the same from Health Connect on Android.
 Lab results and medications come in from a
-[spreadsheet](/guides/import-csv/), and a scale, a Home Assistant sensor or
+[spreadsheet](/guides/import-csv/), a mood history from
+[Daylio](/guides/import-daylio/), and weigh-ins from
+[openScale](/guides/import-openscale/). A scale, a Home Assistant sensor or
 an indoor-climate sensor writes readings through a
-[measurement token](/guides/ingest-token/), which can also pass them on to
+[measurement token](/guides/ingest-token/). The token can also pass them on to
 Apple Health through a current build of the iPhone app. A per-metric
 [source priority](/guides/source-priority/) decides which reading is canonical
 when devices overlap, and each metric page shows where a value comes from.
