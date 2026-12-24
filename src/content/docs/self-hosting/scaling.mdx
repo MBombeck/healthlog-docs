@@ -176,7 +176,9 @@ seconds, from [`DATABASE_STATEMENT_TIMEOUT_MS`](/reference/environment-variables
   does not read every reading. The reads that fall back to the raw readings
   while the tier is incomplete are fast again once it has finished.
 - Heart rate older than 90 days is folded into one mean per hour, for Apple
-  Health, Health Connect, Google Health and Oura alike. The day summaries keep
+  Health, Health Connect, Google Health, Oura and Garmin alike. Garmin's SpO2
+  and overnight HRV readings are folded too. How long raw samples stay is a setting, see
+  [Keeping every sample](#keeping-every-sample). The day summaries keep
   the figures taken from the raw samples, and a later backfill or full sync
   does not write the folded samples back. On an account with a dense history
   the first fold works through the backlog over a few nights, one day per
@@ -186,8 +188,30 @@ seconds, from [`DATABASE_STATEMENT_TIMEOUT_MS`](/reference/environment-variables
   [index rebuild](/self-hosting/database-maintenance/#rebuild-the-table-afterwards)
   from **Admin > System status** once the backlog is through.
   The fold deletes the raw samples; the day summaries keep their figures and
-  the last 90 days keep every sample. `DENSE_INTRADAY_RETENTION_ENABLED=false`
-  stops future folds, but it does not restore hours that are already folded.
+  the chosen window keeps every sample.
+
+### Keeping every sample
+
+**Admin > System status** has the card **Intraday samples**, since 1.51.0.
+**Fold into hourly means** switches the fold on or off. **Keep every sample
+for** sets how long raw heart rate, SpO2 and HRV samples stay before it: 90
+days, 180 days or 1 year. Under it, each year is listed with its rows per type
+and roughly what they take on disk, so you see what keeping a year costs on
+your host.
+
+- A new install asks once, during the server setup. **Keep every sample**
+  there switches the fold off.
+- Switching the fold on, or choosing a shorter time, asks first: the samples
+  it folds cannot be brought back.
+- An install that existed before 1.51 keeps what it did: the fold on, after
+  90 days.
+- Switching the fold off or choosing a longer window stops further folds. It
+  does not bring back hours that are already folded.
+- [`DENSE_INTRADAY_RETENTION_ENABLED=false`](/reference/environment-variables/)
+  keeps the fold off whatever the card says, and the card shows the switch
+  locked.
+- Health Connect uploads and export imports send heart rate and SpO2 raw for
+  the same window, so a longer window or no fold reaches new data too.
 
 ### When to raise the limit
 

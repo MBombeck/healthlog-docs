@@ -30,9 +30,11 @@ behind, so run the rebuild below once the backlog is through. See
 [Large accounts](/self-hosting/scaling/#large-accounts).
 
 The fold deletes the raw samples; it is not a view over them. The day summaries
-were computed from the raw samples first and keep their figures, and the last 90
-days keep every sample. `DENSE_INTRADAY_RETENTION_ENABLED=false` stops future
-folds, but it does not restore hours that are already folded.
+were computed from the raw samples first and keep their figures, and the window
+set under **Admin > System status** (90 days unless changed) keeps every sample.
+Switching the fold off there, or `DENSE_INTRADAY_RETENTION_ENABLED=false`, stops
+future folds, but it does not restore hours that are already folded. See
+[Keeping every sample](/self-hosting/scaling/#keeping-every-sample).
 
 ## Rebuild the table afterwards
 
