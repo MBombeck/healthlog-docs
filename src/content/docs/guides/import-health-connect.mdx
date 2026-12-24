@@ -58,8 +58,8 @@ you no longer need it.
 1. Download the ZIP from the cloud to the computer or phone you use HealthLog
    on.
 
-2. Open **Settings > Export & import** and drop the file onto the **Health
-   Connect export** card, or click to choose it.
+2. Open **Settings > Export & import** and choose the file in the **Health
+   Connect** row.
 
 3. The card shows the progress (unpacking, reading the records, saving the
    values) and then how many values arrived.
@@ -86,9 +86,12 @@ only counts per type and per app.
 | Sleep sessions and stages | sleep stages; a session without stages counts as asleep |
 | Exercise sessions | workouts |
 | Menstruation | cycle days (needs cycle tracking switched on) |
-| Hydration, vitamins and minerals | daily nutrient totals (needs the Nutrients module) |
+| Body water mass, bone mass | the matching body values in kg |
+| Wheelchair pushes | one total per day (since v1.51.0) |
+| Hydration | daily water totals (needs the Nutrients module) |
+| Nutrition records | one [meal](/guides/nutrients/#meals) each, with its nutrients; the day's totals are added up from them (needs the Nutrients module) |
 
-Left out on purpose: food energy and macronutrients, exercise routes, planned
+Left out on purpose: exercise routes, planned
 workouts, the "out of bed" sleep stage, and an "unknown" sleep stage inside a
 session that also has real stages.
 
@@ -113,7 +116,10 @@ each app contributed and which apps were skipped.
 
 Every record is keyed by its Health Connect ID, so importing the same export
 again writes nothing, and a newer export that overlaps an older one adds only
-what is new. A value you deleted in HealthLog stays deleted.
+what is new. Since v1.51.0 a value or workout you deleted in HealthLog comes
+back with an export that holds it, because you chose to import that file. The
+[HealthLog Sync app](#healthlog-sync-for-android-early-preview) leaves it
+deleted.
 
 Heart rate imported per minute ages like Apple Health heart rate: once a
 minute is older than 90 days, the nightly pass folds its hour into one hourly
@@ -251,6 +257,32 @@ within a year.
 - **Periods**: menstruation flow and period records become cycle days.
 - Deletions. A reading you delete in Health Connect is removed in HealthLog.
 
+From HealthLog 1.51 on, the sync also sends:
+
+- **Workout detail**: energy, distance, steps, elevation gained, heart rate
+  (lowest, mean, highest), pause time and the heart-rate curve. They fill the
+  workout page as they do for an Apple Health workout. Workouts synced before
+  get their detail too, because the app reads the workout history once more
+  when it first meets a 1.51 server.
+- **The GPS track of a workout**, when **Workout routes** is switched on under
+  **Settings > Data & privacy** in HealthLog and you allow it on the phone.
+  Health Connect hands out a track only while the app is open. The app shows
+  how many workouts still wait for their route, and **Allow** opens Health
+  Connect's own dialog, for this route or for all of them.
+- **Cycle details**: spotting, basal body temperature, ovulation tests,
+  cervical mucus and sexual activity, each on the cycle day it falls on. In
+  the app, cycle and sexual activity are a group of their own that stays off
+  until you switch it on.
+- **Skin temperature** as the night's deviation from the wearable's baseline,
+  and **height**, which fills the profile's height when it has none.
+- **Resting energy** and **wheelchair pushes** as day totals.
+- How each reading was recorded (automatically, by hand or during an
+  activity), and the title and note of a night, a workout or a mindfulness
+  session.
+- Every nutrient a meal carries, including trans and unsaturated fat,
+  chloride, folic acid and the energy from fat.
+- Oxygen saturation older than 90 days as hourly means, like heart rate.
+
 Every reading, night and workout names where it came from. Under the source
 **Health Connect** it names the app that wrote it and, when Health Connect
 knows it, the watch or scale, for example Samsung Health and a Galaxy Watch. Day totals
@@ -267,9 +299,12 @@ A flow record marks the day it falls on. A period record marks every day it
 covers, up to 15, as light flow unless a flow record says otherwise for that
 day. A day you already logged in HealthLog stays as you logged it, and a day
 you deleted in HealthLog stays deleted when the phone sends it again. Removing
-a record in Health Connect takes its days back out. Cervical mucus, ovulation
-tests, spotting and sexual activity are not read, the same as in the export
-import.
+a record in Health Connect takes its days back out. From 1.51 on, spotting,
+basal body temperature, ovulation tests, cervical mucus and sexual activity
+fill their own field of the cycle day under the same rules. Removing the
+record takes back that field alone. Sexual activity is stored with the
+encryption of the cycle module's sensitive categories. The export import does
+not read these five yet.
 
 ### When the phone goes quiet
 
