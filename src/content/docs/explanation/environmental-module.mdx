@@ -189,11 +189,44 @@ units:
 - overnight low and daytime high,
 - precipitation,
 - pressure swing in hPa,
+- the European and the US air index, each with its band from below,
 - the day's notes from above.
+
+The two air indices show only while air quality is on and the day's air values
+were fetched.
 
 A value the day has no data for is left out, never shown as zero. When no
 weather is stored for the day, the view shows no weather and says nothing about
 it. That holds for days before a home location was set and for the newest days.
+
+### Air index bands
+
+Each index is the highest hourly value of the day, with the word its own scale
+gives it. The two scales rate the same air differently, so they rarely agree.
+
+| European index | Band |
+|---|---|
+| 0 to 19 | Good |
+| 20 to 39 | Fair |
+| 40 to 59 | Moderate |
+| 60 to 79 | Poor |
+| 80 to 100 | Very poor |
+| 101 and above | Extremely poor |
+
+| US index | Band |
+|---|---|
+| 0 to 50 | Good |
+| 51 to 100 | Moderate |
+| 101 to 150 | Unhealthy for sensitive groups |
+| 151 to 200 | Unhealthy |
+| 201 to 300 | Very unhealthy |
+| 301 and above | Hazardous |
+
+The European bands are the levels of the
+[European Environment Agency](https://airindex.eea.europa.eu/AQI/index.html) on
+the 0 to 100 scale [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api)
+gives them. The US bands are the categories of the
+[US Environmental Protection Agency](https://www.airnow.gov/aqi/aqi-basics/).
 
 ## What the Coach and MCP clients can see
 
