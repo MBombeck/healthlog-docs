@@ -135,6 +135,7 @@ export default defineConfig({
 						{ slug: 'guides/connect-garmin' },
 						{ slug: 'guides/connect-nightscout' },
 						{ slug: 'guides/connect-dawarich' },
+						{ slug: 'guides/connect-sparkyfitness' },
 						{ slug: 'guides/import-apple-health' },
 						{ slug: 'guides/import-health-connect' },
 						{ slug: 'guides/screen-time' },

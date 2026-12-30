@@ -1,0 +1,82 @@
+---
+title: Connect SparkyFitness
+description: Read meals, nutrients and daily water from a SparkyFitness instance with a read-only key, what HealthLog keeps of them, and how an operator allows an instance on a private network.
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+[SparkyFitness](https://github.com/CodeWithCJ/SparkyFitness) is a self-hosted
+food and fitness diary. Since v1.51.0 HealthLog can read the food side of it:
+your meals, their nutrients and the water of each day. It only reads and never
+writes to SparkyFitness.
+
+The connection is part of the [nutrition module](/guides/nutrients/), so turn
+that module on first.
+
+## Connect
+
+<Steps>
+
+1. In SparkyFitness, create an API key that is read-only.
+
+2. In HealthLog, open **Settings > Integrations**, press **Add** and pick
+   **SparkyFitness**.
+
+3. Enter the address of your instance and the key, then connect.
+
+</Steps>
+
+HealthLog tries the address and the key once before it saves them. Both are
+stored encrypted. The first run reads the last 90 days.
+
+## What is read
+
+| From SparkyFitness | In HealthLog |
+| --- | --- |
+| Food entries | Meals with their nutrients, scaled to the amount you ate |
+| Custom nutrients | The ones HealthLog has in its nutrient list, matched by name |
+| Water of the day | The water total of that day |
+
+Workouts, weight and sleep are not read from SparkyFitness.
+
+An entry without a time is placed at noon. An entry without a usable serving
+size is skipped, because its amounts cannot be worked out.
+
+If Apple Health or Health Connect also sends water for a day, HealthLog takes
+the larger of the totals and does not add them up. Water you log by hand in
+HealthLog is added on top.
+
+## Changes and deletions
+
+HealthLog checks the last 14 days every hour and all 90 days once a day. A meal
+you change or delete in SparkyFitness changes or disappears in HealthLog too. A
+meal you delete in HealthLog stays deleted.
+
+If SparkyFitness does not answer or sends something incomplete, HealthLog
+removes nothing and tries again on the next run.
+
+## An instance on your own network
+
+A public instance works without any server setting. An instance on a private
+network is refused until the operator lists its exact origin:
+
+```env
+SPARKYFITNESS_PRIVATE_ORIGINS="http://sparky.lan:8080"
+```
+
+The rules are those of `DAWARICH_PRIVATE_ORIGINS`: one `scheme://host[:port]`
+per entry, comma separated, no path and no wildcard. Restart HealthLog after
+changing it. See
+[Environment variables](/reference/environment-variables/#device-integrations-optional).
+
+## Disconnect
+
+**Disconnect** removes the address and the key and stops the sync. Meals and
+nutrients that were already read stay in your record.
+
+## Related
+
+- [Integration status and problems](/guides/integrations/)
+- [Connect Dawarich](/guides/connect-dawarich/)
