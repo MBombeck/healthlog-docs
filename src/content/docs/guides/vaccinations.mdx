@@ -27,6 +27,9 @@ Open `/vaccinations` and add a dose. One row is one dose. Fields:
   **Doses in series** if your schedule differs from the catalog's typical
   count.
 - **Lot number**, kept as plain text so it can be searched.
+- **Expiry date** of the batch, the one printed next to the lot number, since
+  v1.51.0. It is optional. The list, the shared view and the doctor report show
+  it with the lot.
 - **Injection site**: left or right arm, left or right thigh, oral, nasal, other.
 - **Practice or doctor** and the visit, both optional links to your own records
   (see [Care, visits and practitioners](/guides/checkups-and-practitioners/)).
@@ -42,6 +45,16 @@ quicker for a childhood record that lists a dozen doses. See
 An opened dose shows the documents linked to it, and saving a change to the
 dose, such as a lot number, leaves its links in place unless you change them
 yourself. Deleting a dose is soft and can be undone.
+
+## By vaccine or by date
+
+Since v1.51.0 a switch in the page header changes how the doses are listed:
+
+- **By vaccine** groups them under the disease they protect against. A
+  combination vaccine appears under each of its components.
+- **By date** lists every dose once, the newest first.
+
+The choice is saved to your account and follows you to every device.
 
 ## The catalog and series counting
 
@@ -111,6 +124,9 @@ your readings, where the reminders live.
 `DELETE /api/vaccinations/{id}/links` for documents, and `GET
 /api/vaccinations/suggest?anchor=<date>`. The routes stay reachable with the
 module off so restore and import keep working.
+
+A dose takes and returns `lotExpiresOn`, the batch's expiry date, as
+`YYYY-MM-DD`.
 
 The list from `GET /api/vaccinations` carries `renewals`, one
 entry per antigen with a confirmed booster: `dueAt`, `daysUntil` on the
