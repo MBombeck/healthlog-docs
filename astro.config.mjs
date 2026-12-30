@@ -164,6 +164,7 @@ export default defineConfig({
 						{ slug: 'guides/clinical-signals' },
 						{ slug: 'guides/structured-records' },
 						{ slug: 'guides/life-circumstances' },
+						{ slug: 'guides/switch-home' },
 						{ slug: 'guides/reminder-channels' },
 						{ slug: 'guides/push-relay' },
 						{ slug: 'guides/lasting-change-notification' },
