@@ -489,7 +489,7 @@ database.
 The optional nightly off-host backup writes every account's copy, encrypted
 with AES-256-GCM under a **separate** key (`BACKUP_ENCRYPTION_KEY`), to any
 S3-compatible bucket (Cloudflare R2, AWS S3, Backblaze B2, MinIO). It runs at
-02:30 Europe/Berlin from the process that runs the worker, and writes
+03:10 Europe/Berlin from the process that runs the worker, and writes
 `<bucket>/YYYY-MM-DD/user-<userId>.json.enc`.
 
 Each object names the key that

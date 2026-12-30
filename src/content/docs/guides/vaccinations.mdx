@@ -71,6 +71,12 @@ antigen. The number written in your pass wins over the chronological index;
 the total is your own override, else the catalog's typical count, else
 nothing. Once a series is complete, further doses are shown as boosters.
 
+### Mpox
+
+Since v1.51.0 mpox is in the catalog, also found as "monkeypox". It counts two
+doses, given at least 28 days apart, sits in the indication category and has no
+routine booster.
+
 ## Your own vaccines
 
 A dose can name a vaccine the catalog does not list, such as an
@@ -114,8 +120,10 @@ your readings, where the reminders live.
   template and lists your lifetime doses with series positions. The
   encrypted note is never read into the report.
 - **Backup and restore.** Doses and their document links round-trip.
+- **Apple Health.** Since v1.51.0 a
+  [SMART Health Card](/guides/apple-health-card/) carries the doses you pick.
 - **FHIR export.** Not included; there is no Immunization resource in the
-  bundle yet.
+  bundle.
 
 ## API
 

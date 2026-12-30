@@ -61,6 +61,7 @@ The modern multi-key path; see [key rotation](/guides/encryption-key-rotation/).
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
+| `SETUP_TOKEN` | generated, printed to the log | The token the first account of a new server needs. At least 32 characters. Unset, the app makes one (`hlu_…`) and prints it at every start while no account exists. Without effect once an account exists. |
 | `SESSION_COOKIE_SECURE` | tracks `NODE_ENV=production` | Force or disable the cookie `Secure` flag. Set `false` for trusted plain-HTTP LANs. A `Secure` session cookie is named `__Host-healthlog_session` (an old `healthlog_session` cookie is read once and moved over, nobody is signed out); without `Secure` it stays `healthlog_session`. |
 | `SESSION_IDLE_TIMEOUT_DAYS` | `30` | Days a browser session lasts without use, a whole number from 1 to 90. Each use moves the end out again, at most once a day and never past `SESSION_MAX_LIFETIME_DAYS`. Lower it to sign out idle browsers sooner; shortening it pulls in an open session's expiry at its next use. |
 | `SESSION_MAX_LIFETIME_DAYS` | `90` | Days after sign-in when a browser session ends however often it is used, a whole number from 1 to 365. The person then signs in again. Lower it to bound how long a stolen cookie stays useful; raise it if your users find the regular sign-in a nuisance. |

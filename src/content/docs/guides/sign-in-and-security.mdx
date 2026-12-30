@@ -32,9 +32,11 @@ corpus (by hashed prefix, so the password itself is never sent; the operator
 can switch that check off with `PASSWORD_BREACH_CHECK_DISABLED`). Passwords are
 stored as Argon2id hashes.
 
-Registration is open by default. The admin can close it under Admin > General;
-a closed instance still accepts a valid invite link, and a fresh instance with
-no accounts always allows the first signup, which becomes the admin.
+The first account on a new server needs the
+[setup token](/getting-started/first-steps/#set-up-the-server) and becomes the
+admin. After it registration is closed: only people with a valid invite link
+can sign up until the admin opens it under Admin > General. A server whose first
+account came through single sign-on keeps its setting.
 
 Sign-in accepts email or username, case-insensitive,
 and is limited to five attempts per 15 minutes per address. Failed attempts are

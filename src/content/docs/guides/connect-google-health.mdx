@@ -1,6 +1,6 @@
 ---
 title: Connect Google Health (Fitbit & Pixel)
-description: Read Fitbit and Pixel Watch data through the Google Health API using your own Google Cloud OAuth client. Covers setup, redirect URI, scopes, connection test, and sync behaviour.
+description: Read Fitbit and Pixel Watch data through the Google Health API using your own Google Cloud OAuth client, in Personal mode for one account or as one client for several people.
 sidebar:
   order: 3
 ---
@@ -21,75 +21,144 @@ HealthLog reads Fitbit and Pixel data through the **Google Health API**
 (`health.googleapis.com`), the successor to the classic Fitbit Web API.
 
 The OAuth app is therefore a **Google Cloud** OAuth client, not a Fitbit
-developer-console app. Credentials are brought **per user**: Google's
-restricted-scope verification is tied to each OAuth client, so a shared,
-instance-wide app is not workable. Each user pastes their own client ID and
-secret in Settings.
+developer-console app. Every person on the server has a client ID and secret
+of their own in Settings.
 
 :::note[Beta]
 The Google Health API itself is young: individual values can still be missing or shift as
 Google publishes more of the wire format.
 :::
 
-## Set it up
+## Before you start
+
+The Google account needs an active Google Health profile. It gets one when its
+owner signs in to the Google Health mobile app with that account. The app does
+not take Google Workspace accounts, so use a personal one
+([Google's setup guide](https://developers.google.com/health/setup)).
+
+Then pick how the Google Cloud project is set up. The kind of project is chosen
+once and cannot be switched later.
+
+| | Personal mode | External, in Testing |
+| --- | --- | --- |
+| Who can connect | only the Google account that created the project | up to 100 test users you list |
+| Sign in with Google again | not needed | every 7 days |
+| Google's warning about an unverified app | no | yes |
+| Use it for | your own account | one project for several people |
+
+Several people on one server do not need a shared project. Each can create a
+Personal mode project with their own Google account, because HealthLog keeps a
+client ID and secret per person.
+
+## Create the client in Personal mode
+
+This is the short way for a server with just your own account. Google describes
+it under
+[Quick setup for personal use](https://support.google.com/cloud/answer/15544987#zippy=%2Cpersonal-mode).
 
 <Steps>
 
-1. **Create a Google Cloud OAuth client.** In
-   [console.cloud.google.com](https://console.cloud.google.com) pick (or
-   create) a project, enable the **Google Health API** under **APIs & Services,
-   Library** (not the Fitness API, not Health Connect), configure the OAuth
-   consent screen, then create an **OAuth 2.0 Client ID** of type **Web
-   application**.
+1. Sign in to Google with the account whose data you want to read, and open the
+   [Personal mode page](https://console.cloud.google.com/auth/overview/personal)
+   of the Google Cloud console. The normal way to create a project does not
+   offer this mode.
 
-   On the consent screen, leave the publishing status on **Testing**. That is the
-   deliberate choice for a self-hoster, since a Testing-mode client avoids
-   Google verification and the annual CASA security assessment entirely. On
-   the **Audience** page, add every account that will connect as a **test
-   user** (**+ Add users**); an account not on that list is refused at the
-   consent screen. An unverified client is capped at **100 users**. Staying
-   at or below that ceiling keeps you verification-free.
+2. Continue with a new project. If you already have a Personal mode project,
+   you can pick it instead.
 
-   - **Authorized redirect URI**: copy it exactly, with your own hostname:
-
-     ```
-     https://your-instance.example.com/api/google-health/callback
-     ```
-
-   The path is pinned: HealthLog refuses to start the OAuth flow if the
-   resolved redirect URI does not target exactly `/api/google-health/callback`.
-   Google issues a **Client ID** and **Client Secret**.
-
-2. **Confirm the scopes.** HealthLog requests exactly these four read-only
-   scopes:
+3. Choose **Web application** as the application type and enter the
+   **Authorized redirect URI**, with your own hostname:
 
    ```
-   https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly
-   https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly
-   https://www.googleapis.com/auth/googlehealth.sleep.readonly
-   https://www.googleapis.com/auth/googlehealth.profile.readonly
+   https://your-instance.example.com/api/google-health/callback
    ```
 
-   ECG, location, and intraday scopes are deliberately omitted to keep the
-   Restricted-scope review surface minimal. The authorize request sends
-   `access_type=offline` + `prompt=consent` so Google issues a refresh token.
+   The address has to be **https**; plain http works for `localhost` alone.
 
-3. **Wire the credentials in Settings.** Sign in as the target user, open
-   **Settings > Integrations > Google Health**, and paste the client ID and
-   secret. They are stored on your user record, encrypted AES-256-GCM at rest,
-   not in `.env`.
+4. Accept the terms and choose **Continue**. Copy the **Client ID** and the
+   **Client secret** right away: Google does not show the secret again.
 
-4. **Connect.** Click **Connect with Google**. HealthLog exchanges the
+5. With the new project selected, enable the
+   [Google Health API](https://console.cloud.google.com/apis/library/health.googleapis.com)
+   under **APIs & Services > Library** (not the Fitness API, not Health
+   Connect).
+
+6. Go on with [Add the scopes](#add-the-scopes).
+
+</Steps>
+
+Any other Google account is refused with `client_user_mismatch`, even one that
+is an owner of the project.
+
+## Create one client for several people
+
+Use this way when one project should serve several Google accounts.
+
+<Steps>
+
+1. In [console.cloud.google.com](https://console.cloud.google.com) create a
+   project, or pick one, and enable the **Google Health API** under
+   **APIs & Services > Library**.
+
+2. Set up the consent screen with the user type **External** and leave the
+   publishing status on **Testing**. That avoids Google's verification and the
+   yearly CASA security assessment, which every project past 100 users needs.
+
+3. On the **Audience** page, add every Google account that will connect as a
+   **test user** (**+ Add users**). An account not on the list is refused.
+
+4. Create an **OAuth 2.0 Client ID** of type **Web application** with the
+   redirect URI `https://your-instance.example.com/api/google-health/callback`.
+   Google issues a **Client ID** and a **Client secret**. Everybody who uses
+   the project enters the same two.
+
+</Steps>
+
+In Testing, Google ends every sign-in after 7 days. The sync then stops, the
+connection shows **Sign-in expired**, and **Reconnect** starts it again after
+one more Google consent. Nothing is lost in between: the next sync catches up.
+
+## Add the scopes
+
+On the project's
+[Data Access](https://console.cloud.google.com/auth/scopes) page choose
+**Add or remove scopes**, pick these four read-only ones and save:
+
+```
+https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly
+https://www.googleapis.com/auth/googlehealth.health_metrics_and_measurements.readonly
+https://www.googleapis.com/auth/googlehealth.sleep.readonly
+https://www.googleapis.com/auth/googlehealth.profile.readonly
+```
+
+HealthLog asks for exactly these and never writes to Google Health.
+
+## Connect
+
+<Steps>
+
+1. **Enter the client.** Sign in to HealthLog as the person whose data it is,
+   open **Settings > Integrations > Google Health**, and paste the client ID and
+   secret. They are stored on your user record, encrypted, not in `.env`.
+
+2. **Connect.** Click **Connect with Google**. HealthLog exchanges the
    returned code for tokens, stores them encrypted, and queues a full-history
    backfill. There is **no webhook**. Google Health syncs on an hourly poll.
 
-5. **Test the connection.** The card's connection test does a single profile
+3. **Test the connection.** The card's connection test does a single profile
    read and reports latency. It can also run a **structure probe**: one sample
    request per data type, reduced to field names and value kinds, never actual
    readings, timestamps, or IDs. That redacted shape is safe to paste into a
    support thread when a data type imports nothing.
 
 </Steps>
+
+## Change from Testing to Personal mode
+
+A project cannot be switched, so create a new one in Personal mode. Then choose
+**Disconnect** in HealthLog, enter the new client ID and secret, and connect
+again. Your readings stay, and the history is read once more without doubling
+them.
 
 ## What imports
 
@@ -99,8 +168,7 @@ spot heart rate), per-stage sleep, and exercise workouts.
 
 Two limits are stated plainly up front: **stress and readiness scores are not
 offered** by the Google Health API, and **skin/wrist temperature** is exposed
-only as a nightly deviation, so neither imports. Google may also ask you to
-reconnect from time to time. The connection shows a clear prompt when it does.
+only as a nightly deviation, so neither imports.
 
 Daily totals are stored at noon of their day in your own time zone, so they
 land on the right day wherever you live (see
@@ -283,16 +351,6 @@ per-user Settings card.
 
 ## Caveats
 
-- Each operator's OAuth client needs Google brand verification plus an annual
-  CASA assessment before it can leave Testing mode. In Testing mode the client
-  works for the test users you list in the consent screen, which is fine for a
-  self-host, but Google **expires the refresh token after 7 days**. When
-  that happens the sync stops with a soft "needs reconnect" state rather
-  than a hard error, and the Google Health connection shows **Sign-in expired** with
-  a **Reconnect** button: click it, complete the Google consent once more,
-  and syncing resumes. This is the price of avoiding CASA: expected, not a bug.
-  (Publishing the client past verification removes the 7-day expiry but
-  triggers the verification + CASA requirements.)
 - Access tokens live one hour (the classic Fitbit API's were eight), so token
   refresh is routine; a failed refresh surfaces as a reconnect prompt, not a
   silent stall.

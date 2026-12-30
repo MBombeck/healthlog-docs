@@ -22,6 +22,7 @@ Coolify gives you Docker-Compose-shaped self-hosting with a UI in front. For Hea
 3. **Compose file.** Use the repo's `docker-compose.yml` unchanged. The entrypoint already waits for Postgres, runs migrations, and starts the server.
 4. **Environment variables.** Paste the required three secrets (`POSTGRES_PASSWORD`, `ENCRYPTION_KEY`, `API_TOKEN_HMAC_KEY`) plus any integrations you plan to enable. `DATABASE_URL` is derived from `POSTGRES_PASSWORD` inside the compose file's `environment:` block, so there is no connection string to manage. Every variable is described in the repo's `.env.production.example` and in the [environment reference](/reference/environment-variables/).
 5. **Domain and TLS.** Coolify ships [Traefik](https://doc.traefik.io/traefik/) by default; set your domain and toggle the auto-TLS switch.
+6. **First account.** Open the log of the `app` container and copy the `hlu_…` setup token from the `[setup]` line. The new server asks for it before the first account, which becomes the admin. See [First steps](/getting-started/first-steps/).
 
 ## The `pull_policy: always` requirement
 

@@ -106,27 +106,34 @@ longer if you also want a TLS-fronted public hostname (see
    ```
 
    Without it the session cookie carries the `Secure` flag, the browser drops
-   it over HTTP, and login appears to succeed but the next page load sends you
-   back to the sign-in form. This is the single most common self-host snag; the
+   it over HTTP, and the sign-in page says "Signing in cannot complete on this
+   page" instead of letting you in. This is the most common self-host snag; the
    compose file says the same in its header comment. Leave the variable unset
    when a TLS reverse proxy serves HTTPS, and never set it to `false` on a host
    that serves plain HTTP to the open internet. Passkeys still need HTTPS or
    `localhost` either way. If you added the line, run `docker compose up -d`
    again so the container picks it up.
 
-5. **Create the first user.** Open `http://localhost:3000` (or the address you
-   chose above) in a browser and register a username, email, and password.
-   **The first user that registers is promoted to admin automatically.** Every
-   subsequent registration creates a regular user.
+5. **Create the first account.** Read the setup token from the log. The app
+   prints it at every start while no account exists:
+
+   ```bash
+   docker compose logs app | grep "\[setup\]"
+   ```
+
+   Open `http://localhost:3000` (or the address you chose above), paste the
+   `hlu_…` token, and enter an email, a username and a password. **This first
+   account becomes the admin.** The server then asks a few questions, among them
+   who else may sign up; [First steps](/getting-started/first-steps/) goes
+   through them.
 
 </Steps>
 
 :::caution[Two first-boot decisions worth making now]
-**Close public registration if you expose the instance to the internet.**
-Registration stays open after the first admin so you can invite the rest of
-your household, but on a publicly reachable host that means strangers can
-still sign up. Once everyone has an account, turn it off via the `/admin`
-registration toggle, or keep it closed and hand out
+**Keep registration closed if the instance is on the internet.** It closes by
+itself once the first account exists. You can open it in the server setup or
+under **Admin > General**, but on a publicly reachable host strangers can then
+sign up too. For the rest of your household, hand out
 [invite links](/guides/invites/) instead. Give every household member their own
 account rather than one shared login: if somebody needs to see another person's
 readings, that is a [shared-access grant](/guides/shared-access/) between two
@@ -169,7 +176,7 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "3000:3000"
+      - "${APP_BIND:-3000}:3000"
     environment:
       DATABASE_URL: "postgresql://healthlog:${POSTGRES_PASSWORD}@db:5432/healthlog?schema=public&connection_limit=${DB_CONNECTION_LIMIT:-20}&pool_timeout=${DB_POOL_TIMEOUT:-20}"
       NODE_ENV: production
@@ -222,7 +229,7 @@ The compose `environment:` block is a **whitelist**: variables not listed there
 never reach the container even when `.env` defines them. This is intentional;
 when a guide tells you to set a new variable, it also tells you to add it to the
 whitelist. `HEALTHLOG_IMAGE_REF` lets you pin a release instead of `:latest`
-(`HEALTHLOG_IMAGE_REF=:v1.46.0` or an `@sha256:…` digest), and
+(`HEALTHLOG_IMAGE_REF=:v1.51.0` or an `@sha256:…` digest), and
 `APP_MEMORY_LIMIT` sets the app container's memory cap (`1536m` by default, the
 supported floor; see [Requirements](#requirements)).
 
@@ -278,10 +285,12 @@ The recurring operator problems have their own page,
 - **`app` exits with a Prisma migration error.** The Postgres healthcheck can
   race the migration on slow disks. Run `docker compose restart app` once the
   database has stabilised. Migrations are idempotent.
-- **Registration shows "registration disabled".** The bundled image ships with
-  registration enabled; the toggle lives in
-  `app_settings.singleton.registrationEnabled` and the admin panel can flip it.
-- **Login succeeds and immediately bounces back to the sign-in form.** You
+- **Nobody else can register.** Registration closes once the first account
+  exists. Send an [invite link](/guides/invites/), or open registration under
+  **Admin > General**.
+- **The page asks for a setup token.** The server has no account yet. The token
+  is in the log; see step 5 above.
+- **"Signing in cannot complete on this page".** You
   opened the app over plain HTTP on a non-`localhost` address without
   `SESSION_COOKIE_SECURE=false`; see step 4 above.
 - **Service unreachable on `localhost:3000`.** Check `docker compose ps`. The
