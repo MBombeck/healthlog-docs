@@ -67,7 +67,7 @@ A few details:
 - Days you did not wear the watch import nothing rather than zeros.
 - Period days are added only on days you have not logged yourself. Your own entries are never changed, and cycles Garmin only predicts are not imported.
 - Weigh-ins are read back to the start of your Garmin Connect account, including from before your first watch, so a scale-only account gets its whole history.
-- A night you delete in Garmin Connect, or that Garmin turns into a nap, is removed on the next sync.
+- A night you delete in Garmin Connect, or that Garmin turns into a nap, is removed on the next sync. That covers the last seven days, or more after an outage.
 - If Garmin has no data of a kind for your account, for example no cycle summary because you do not track one there, HealthLog skips it without counting an error. The card lists it under **Details for a bug report**.
 - When the same data also arrives through Apple Health or Health Connect, [source priority](/guides/source-priority/) decides which one a chart shows. Garmin ranks with the other watches.
 
@@ -81,7 +81,7 @@ Since v1.51.0 HealthLog also reads Garmin's single readings, not only the daily 
 
 The SpO₂ and HRV pages show a day's readings the same way as the pulse page. The day chart shows one source a day, the one ranked first in **Settings > Source priority**, where Garmin is listed under Pulse, SpO₂ and HRV. The summaries stay as they were: resting heart rate, the night's SpO₂ and HRV averages, and the workout curves.
 
-The hourly sync keeps yesterday and today current. Your history is read once in the background, as far back as Garmin keeps raw readings, which is about four months. That also happens for a connection made before v1.51.0. Reading the same days again adds nothing twice. Readings older than 90 days are folded into one value per hour, [unless the server keeps them longer](/self-hosting/scaling/#keeping-every-sample), as Apple Health and Health Connect samples are.
+The hourly sync keeps yesterday and today current. Your history is read once in the background, as far back as Garmin serves them. A kind of reading stops after 60 days in a row without one. That also happens for a connection made before v1.51.0. Reading the same days again adds nothing twice. Readings older than 90 days are folded into one value per hour, [unless the server keeps them longer](/self-hosting/scaling/#keeping-every-sample), as Apple Health and Health Connect samples are.
 
 ## Heart rate over an activity
 
@@ -91,7 +91,7 @@ The workout's page also has a button that downloads this original file. HealthLo
 
 A file Garmin does not serve, or one that cannot be read, is skipped without counting as a sync error.
 
-Activities from before you connected keep their summary. To add the curve to one of them, choose **Export original** for it in Garmin Connect and drop the ZIP onto the **Activity file (FIT)** card: it finds the Garmin workout and adds the curve there instead of creating a second one. See [Import activity files](/guides/import-fit/).
+Activities that started more than 30 days before they arrived here, such as those from before you connected, keep their summary. To add the curve to one of them, choose **Export original** for it in Garmin Connect and drop the ZIP onto the **Activity file (FIT)** card: it finds the Garmin workout and adds the curve there instead of creating a second one. See [Import activity files](/guides/import-fit/).
 
 ## Training Readiness and training load
 
