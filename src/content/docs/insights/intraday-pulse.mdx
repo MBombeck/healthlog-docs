@@ -26,7 +26,9 @@ shows a retry rather than an empty state.
 
 ## Dense, then hourly
 
-The fine-grained 10-minute detail is kept for the most recent **90 days**. Older
+The fine-grained 10-minute detail is kept for the most recent **90 days**,
+or as long as the operator
+[sets it](/self-hosting/scaling/#keeping-every-sample). Older
 days fall back to a coarser **hourly** shape: the per-sample rows are folded to
 one mean per local hour rather than pretending an old day still carries
 10-minute resolution. This applies to heart rate from Apple Health, Health
