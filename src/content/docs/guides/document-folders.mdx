@@ -93,9 +93,13 @@ The variable is on the compose whitelist, so setting it in `.env` is enough.
 Restart the app container afterwards. When the variable is unset or not an
 absolute path, the **Folder on this server** card stays hidden.
 
+The app runs as user 1001 inside the container, so others must be able to read
+the folder and its files. That is `chmod o+rx` on the folder, `chmod o+r` on the
+files.
+
 <Aside type="note">
 Only an administrator can set a server folder, because the folder is part of
-the server's own file system.
+the server's own file system. It cannot be set on a managed profile.
 </Aside>
 
 Paths are resolved to their real location. The chosen folder must be the root

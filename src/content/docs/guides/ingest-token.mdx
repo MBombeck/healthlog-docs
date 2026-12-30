@@ -225,6 +225,23 @@ above and do not send a `unit` field. Each type also has a plausibility range
 is under `MeasurementType` in
 [`docs/api/openapi.yaml`](https://github.com/MBombeck/HealthLog/blob/v1.46.0/docs/api/openapi.yaml).
 
+## Sleep apnea therapy
+
+A script that reads your therapy device can send four figures per night, since
+v1.51.0:
+
+| Figure | `type` | Unit expected |
+| --- | --- | --- |
+| Usage | `PAP_USAGE` | minutes |
+| Apnea-hypopnea index | `PAP_AHI` | events per hour |
+| Leak | `PAP_LEAK` | L/min |
+| Pressure | `PAP_PRESSURE` | cmH₂O |
+
+`measuredAt` is the end of the therapy. Sending a night again replaces its
+values, except one you corrected in HealthLog, which `meta.kept` names. A value
+you deleted stays deleted and is named in `meta.skipped`; if nothing is left to
+write, the answer is `409`.
+
 ## Room climate
 
 The three indoor types are kept apart from the body temperatures and from the

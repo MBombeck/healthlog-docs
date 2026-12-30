@@ -132,10 +132,13 @@ Three things mean "delete" and they differ:
 1. **Deleting an entry** hides it from every read, export and report, but
    leaves a tombstone row so offline devices can sync the removal. No job
    clears these tombstones on a schedule.
-2. **Delete all cycle data** (`DELETE /api/cycle/all`) hard-deletes day logs,
-   custom symptoms, cycles, predictions and the cycle audit trail, and
-   resets goal and length priors to neutral defaults. The tracking switch and
-   settings row survive.
+2. **Delete all cycle data** removes everything for good: days, cycles,
+   predictions, notes, your own symptoms and pregnancy details, and AI texts
+   that may have read them. Since v1.51.0 the button is at the end of the cycle
+   settings, or under **Settings > Advanced** while cycle tracking is off. The
+   tracking switch keeps its position. Backups, conversations with the Coach
+   and what it remembered stay. Older records from a connected phone, watch or
+   ring do not come back with the next sync.
 3. **Deleting the account** cascades everything.
 
 Self-hosting means there is no cloud vendor to hand the data over, but it does

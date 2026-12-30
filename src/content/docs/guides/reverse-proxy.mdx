@@ -29,6 +29,20 @@ A mismatch between `NEXT_PUBLIC_APP_URL` and the address you actually use shows
 up first as OAuth callbacks landing on the wrong host; see
 [troubleshooting](/self-hosting/troubleshooting/#oauth-callbacks-land-on-localhost-or-the-wrong-host) for the symptom and the in-app warning.
 
+### Keep port 3000 to the host
+
+The published port answers on every network interface of the host, also when a
+proxy sits in front. If the proxy or `tailscale serve` runs on the same host,
+bind the port to it in `.env` (since v1.51.0):
+
+```env
+APP_BIND="127.0.0.1:3000"
+```
+
+A proxy in its own container or on another machine cannot reach that address.
+Put the container on HealthLog's Docker network instead, or leave the port open
+and set [`TRUSTED_PROXY_CIDRS`](#trusted_proxy_cidrs).
+
 ### `TRUST_PROXY_HOPS`
 
 `getClientIp` reads the `X-Forwarded-For` chain from the **right**, counting back
@@ -347,6 +361,15 @@ public https address so no redirect turns the `POST` into a `GET`. See
 Calendar apps cannot sign in either. If you use a calendar feed, add a bypass
 for `GET /api/cycle/feed/*` and `GET /api/care/feed/*` as well. The token in the path is its
 credential, and an unknown or revoked token gets a plain 404.
+
+Telegram's button presses arrive at `POST /api/telegram/webhook`, so that path
+needs a bypass too. HealthLog checks the webhook secret there.
+
+## HSTS preload
+
+Since v1.51.0 HealthLog's `Strict-Transport-Security` header no longer carries
+`preload`. If your domain is on the browsers' preload list, set the header with
+`preload` at your proxy.
 
 ## Verify the chain
 

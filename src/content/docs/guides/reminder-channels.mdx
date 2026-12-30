@@ -80,22 +80,36 @@ action buttons (taken / snooze / skip); the button callback lands on
 reads **Remind me later** with the length set under **Settings > Notifications** (30 minutes by default); buttons on older messages that
 still offer 1 h or 3 h keep working.
 
+### Buttons and replies
+
+Button presses and replies come back through a webhook. HealthLog registers it
+with Telegram by itself, under a secret of its own, when the Telegram card is
+saved, at every start and every hour. There is nothing to configure;
+[`TELEGRAM_WEBHOOK_SECRET`](/reference/environment-variables/#webhook-hardening-optional)
+only replaces that secret with yours.
+
+A bot has one webhook, so give every server a bot of its own. If a copy of your
+instance uses the same bot, the server that started or saved the card last gets
+the taps, and a dose you tap is recorded there. The other one sends without
+buttons.
+
 ### Send only, when Telegram cannot reach your server
 
 Telegram delivers button presses and replies only to a public HTTPS address on
-port 443, 80, 88 or 8443, the one set in `APP_URL`. HealthLog answers them
-only with `TELEGRAM_WEBHOOK_SECRET` set. Sending needs none of that. An
-instance on a LAN, behind a VPN, on plain HTTP or without the secret still
-switches Telegram on, as send only. Reminders and notifications then arrive
-without buttons, and replies to the bot are not read. The card says **Send only:
-replies need a public address**, and `GET /api/settings/telegram` reads
-`webhook: "unreachable"`. Admin > System status and the support report count
-the accounts in this state.
+port 443, 80, 88 or 8443, the one set in `APP_URL`. The path
+`/api/telegram/webhook` must be reachable without a sign-in from your reverse
+proxy. An instance on a LAN, behind a VPN or on plain HTTP still switches
+Telegram on, as send only. Reminders then arrive without buttons, and replies to
+the bot are not read. The same happens within the hour when Telegram accepts the
+address but its deliveries fail.
 
-The webhook is registered again whenever the Telegram card is saved and once
-a day. Once `APP_URL` is a public address and the container has restarted,
-the buttons come back within a day, or at once when the card is saved. A bot
-token Telegram refuses still keeps the channel off.
+The card then says **Send only: replies do not reach this server**, and
+`GET /api/settings/telegram` reads `webhook: "unreachable"`. **Admin > System
+status** counts the accounts in this state and names the reason.
+
+The buttons come back at once when you save the card or restart. Do that after
+opening a firewall or a proxy, because HealthLog cannot see such a change from
+the inside. A bot token Telegram refuses still keeps the channel off.
 
 ## ntfy
 

@@ -273,6 +273,10 @@ Whether you can leave the page depends on where the result goes:
 - A **lab scan** and **Suggest details** keep nothing until you review and
   save, so keep the page open until they finish.
 
+While a document is being read, its card says **Processing…**, on every device.
+**Stop reading** in the document's "..." menu ends every read of it and writes
+nothing more. A read that was still waiting costs nothing.
+
 A finished run's result is kept for an hour and then deleted. The read needs
 the server's background worker, which runs inside the app container by
 default. If a read sits in the queue for more than 30 seconds, the page shows

@@ -85,6 +85,19 @@ is no timeline for this night." instead of inventing an order. A night that has
 stage totals but no stage times at all says so too. The totals are still in the
 stacked bar and in the night's figures.
 
+## Sleep apnea therapy
+
+Since v1.51.0 HealthLog keeps four figures of a CPAP, APAP or bilevel device for
+each night: usage, the device's apnea-hypopnea index, leak and pressure. Type
+them in, import them [from a CSV](/guides/import-csv/) or
+[send them with a token](/guides/ingest-token/#sleep-apnea-therapy). A section
+on the sleep page appears once there are values.
+
+A night is the day you woke up on and holds one value per figure. A night
+without a value is unknown, not a night without the mask. HealthLog rates none
+of the figures. They reach no AI model and no MCP client, and the doctor report
+has them only when you select **Sleep apnea therapy**.
+
 ## After travel
 
 When the iPhone app sends the time zone a reading was taken in, a night slept

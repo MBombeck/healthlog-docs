@@ -42,6 +42,7 @@ Garmin keys expire and cannot be extended. Garmin does not report when a key end
 | --- | --- |
 | Steps, step distance, floors, active calories | Steps, walking and running distance, flights climbed, active energy |
 | Resting calories | Resting energy, one value per day |
+| Intensity minutes | Moderate and vigorous activity minutes |
 | Resting heart rate | Resting heart rate |
 | Heart rate through the day, a reading every two minutes | Pulse |
 | SpO₂ readings through the day | Oxygen saturation |
@@ -51,6 +52,7 @@ Garmin keys expire and cannot be extended. Garmin does not report when a key end
 | Sleep stages and sleep score | Sleep (light, deep, REM, awake) and sleep score |
 | Overnight SpO₂ and breathing rate | Oxygen saturation, respiratory rate |
 | Overnight HRV | HRV (RMSSD) |
+| The night's sleep need | Sleep need |
 | Weigh-ins | Weight, BMI, body fat, body water, muscle and bone mass, visceral fat |
 | Activities | Workouts |
 | Heart rate over each new activity | The workout's heart-rate curve |
@@ -84,6 +86,8 @@ The hourly sync keeps yesterday and today current. Your history is read once in 
 ## Heart rate over an activity
 
 The activity list Garmin sends gives a summary per workout: duration, distance, calories, average and peak heart rate. The curve over the session is only in the activity's original file, which the Personal API also serves. After each hourly sync, HealthLog downloads the files of activities that arrived in the last day, at most five per run, and adds the heart-rate curve (and speed, power and cadence where recorded) to the Garmin workout, together with the figures the watch computed for the session: recovery time, sweat loss, training load and the running dynamics. A figure Garmin's summary already carried, such as the training effect, keeps Garmin's value, and the workout's other figures stay the ones Garmin sent. The GPS track in the file is kept only when **Workout routes** is switched on.
+
+The workout's page also has a button that downloads this original file. HealthLog fetches it from Garmin when you press it and does not store it.
 
 A file Garmin does not serve, or one that cannot be read, is skipped without counting as a sync error.
 

@@ -71,6 +71,12 @@ progress, above it a loss does, and inside it holding steady does. The weight
 tile, the weight status note, the daily briefing and the Coach all judge your
 weight against it.
 
+## Blood pressure week
+
+A [guided week of home readings](/explanation/blood-pressure-targets/#blood-pressure-week)
+before a doctor's visit: two in the morning, two in the evening, with reminders
+and the averages in the doctor report.
+
 ## Customizable dashboard
 
 Show, hide, and drag-to-reorder every widget; per-user layout with reset-to-
@@ -137,9 +143,10 @@ Flexible scheduling driven by a single recurrence engine: time windows,
 day-of-week recurrence, interval weeks, rolling intervals, RFC-5545 RRULE,
 one-time doses, as-needed (PRN), and cyclic on/off plans, so non-daily plans
 [score against their real cadence](/explanation/medication-compliance/).
-Route of administration (oral / injection / other) carries an injection-site
-picker. Take / skip / snooze logging, a traceable dose history, supply runway,
-and structured side-effect tracking. An
+Route of administration (oral, injection, on the skin, other) carries an
+injection-site picker. Take / skip / snooze logging, a traceable dose history,
+supply runway with a [minimum stock](/guides/track-medications/#minimum-stock)
+you set, and a [side-effect log](/guides/track-medications/#side-effects). An
 [efficacy chart](/guides/track-medications/#see-a-medications-effect-on-a-metric)
 plots how a metric moved since a medication started: a data-scaled axis, a
 "% since start" view, and the full intake history. A medication can have
@@ -199,13 +206,16 @@ A visit records what kind it was, when it happened, its status, an optional
 practice drawn from a contact list you keep, and an encrypted note. It links to
 the lab results, documents and illness episodes it concerned, and those links
 point at the originals rather than copying them, so a later correction in the
-source shows through on the visit.
+source shows through on the visit. A planned visit keeps the
+[questions you want to ask](/guides/checkups-and-practitioners/#questions-for-the-visit),
+and a course of sessions is kept together as a
+[treatment series](/guides/checkups-and-practitioners/#treatment-series).
 
 Visits and their checkups sit under one segmented view, the **Care** page. A preventive-care
 checkup is closed by recording the visit that fulfilled it, and a due checkup
 can carry a planned appointment. A planned visit sets a reminder that the server
 re-anchors when you move the date and clears when the visit happens or is
-cancelled. It fires once, never nags, and carries no "done" button, because an
+cancelled. It comes the day before, fires once, never nags, and carries no "done" button, because an
 appointment is not a task you tick off.
 
 Medications, visits, lab results, documents, conditions and
