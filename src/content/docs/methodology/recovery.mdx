@@ -25,17 +25,40 @@ Devices stamp recovery at different instants: a strap stamps the morning it comp
 
 When no device reports recovery, HealthLog computes a 0 to 100 readiness index and shows every component that fed it, so you can see where the headline comes from. It is a **deviation-from-baseline** blend: each component asks "how far is today from *your* normal, measured in your own spread?" rather than comparing you to a population.
 
-The present components are weighted and the weights **renormalise over only the components present**, so a missing signal lowers confidence and does not score zero:
+The present components are weighted and the weights **renormalise over only the components present**, so a missing signal lowers confidence and does not score zero. The weights are those of v1.51.0:
 
-| Component | What it reads |
-| --- | --- |
-| Resting heart rate | Elevation above your personal baseline |
-| HRV | Suppression below your personal baseline |
-| Sleep adequacy | The night's [sleep score](/explanation/health-scores/) folded in |
-| Respiratory rate | Stability against baseline |
-| Mood | Recent mood aggregate |
+| Component | Weight | What it reads |
+| --- | --- | --- |
+| HRV | 25 % | Suppression below your personal baseline |
+| Resting heart rate | 20 % | Elevation above your personal baseline |
+| Sleep adequacy | 20 % | The night's [sleep score](/explanation/health-scores/) folded in |
+| Respiratory rate | 10 % | Stability against baseline |
+| Mood | 10 % | How steady your mood has been |
+| Training load | 8 % | The last week's load against the last six weeks |
+| Sleep debt | 7 % | The debt the sleep page shows |
 
-Below a minimum number of present components no headline is produced: a one-of-five reading is not a readiness score.
+At least two components have to be present. One alone is not a readiness score.
+
+### Pulse and HRV come from the night
+
+Since v1.51.0 resting pulse and HRV are the mean over the night you slept, not over the whole day. The night is scored against your last 60 nights **from the same device**. A new watch or ring starts its own baseline, because a different sensor moves the level of both values. Until a device has seven earlier nights, the day's value stands in.
+
+HRV is one measure per account: RMSSD whenever there is any, otherwise SDNN. The two are never mixed.
+
+### Training load and sleep debt
+
+- **Training load** costs nothing while the last week is no harder than the last six weeks. At one and a half times that load the component scores 50, and at twice the load 0 (Gabbett 2016).
+- **Sleep debt** scores 100 without a debt, 50 at two hours and 0 from four hours on (Van Dongen et al. 2003). It is what the last five nights fell short of your need. When a device that reports its own debt, such as WHOOP, is the source, its figure counts.
+
+A workout without a heart-rate series counts toward the load by its rated effort times its minutes. The effort is the one you logged, or else the watch's estimate.
+
+### Temperature and blood oxygen only take points off
+
+Wrist or skin temperature above your usual range, and blood oxygen below it, take up to ten points off each. A normal value adds nothing.
+
+### Compared with earlier days
+
+Readiness is worked out differently from the day your server runs v1.51.0. Numbers from before that day are not directly comparable with the ones after it. **Calculation** on the score's page names the study behind each part.
 
 ### The literature behind RHR and HRV as recovery markers
 
