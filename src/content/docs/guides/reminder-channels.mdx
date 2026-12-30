@@ -80,6 +80,23 @@ action buttons (taken / snooze / skip); the button callback lands on
 reads **Remind me later** with the length set under **Settings > Notifications** (30 minutes by default); buttons on older messages that
 still offer 1 h or 3 h keep working.
 
+### Send only, when Telegram cannot reach your server
+
+Telegram delivers button presses and replies only to a public HTTPS address on
+port 443, 80, 88 or 8443, the one set in `APP_URL`. HealthLog answers them
+only with `TELEGRAM_WEBHOOK_SECRET` set. Sending needs none of that. An
+instance on a LAN, behind a VPN, on plain HTTP or without the secret still
+switches Telegram on, as send only. Reminders and notifications then arrive
+without buttons, and replies to the bot are not read. The card says **Send only:
+replies need a public address**, and `GET /api/settings/telegram` reads
+`webhook: "unreachable"`. Admin > System status and the support report count
+the accounts in this state.
+
+The webhook is registered again whenever the Telegram card is saved and once
+a day. Once `APP_URL` is a public address and the container has restarted,
+the buttons come back within a day, or at once when the card is saved. A bot
+token Telegram refuses still keeps the channel off.
+
 ## ntfy
 
 Self-hostable push that needs no account and no vendor. Configured per user
