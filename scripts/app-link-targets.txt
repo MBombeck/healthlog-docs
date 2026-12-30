@@ -35,6 +35,7 @@ guides/connect-google-health/
 guides/connect-nightscout/
 guides/connect-oura/
 guides/connect-polar/
+guides/connect-sparkyfitness/
 guides/connect-strava/
 guides/connect-whoop/
 guides/connect-withings/
