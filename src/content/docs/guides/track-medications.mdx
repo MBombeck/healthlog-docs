@@ -457,9 +457,10 @@ the state they announce, for every scheduled medication:
 
 - **Due**: the first reminder, this long before the reminder window ends.
 - **Still due**: another reminder, this long before the window ends.
-- **Overdue**: a reminder that the dose is overdue, this long after the window
-  ended.
-- **Missed**: after this long past the window, the dose counts as missed.
+- **Overdue**: a reminder that the dose is overdue, at the earliest this long
+  after the window ended.
+- **Missed**: a reminder that the dose was missed, at the earliest this long
+  after the window ended.
 
 The reminder window itself starts at the dose time and runs for the length you
 set; after it, the dose is overdue. The dispatcher sends each reminder to
