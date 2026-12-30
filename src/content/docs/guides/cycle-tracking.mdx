@@ -130,8 +130,8 @@ the [cycle calendar feed](/guides/cycle-calendar-feed/).
 Three things mean "delete" and they differ:
 
 1. **Deleting an entry** hides it from every read, export and report, but
-   leaves a tombstone row so offline devices can sync the removal. No job
-   clears these tombstones on a schedule.
+   leaves a tombstone row so offline devices can sync the removal. A nightly
+   job removes it 75 days later.
 2. **Delete all cycle data** removes everything for good: days, cycles,
    predictions, notes, your own symptoms and pregnancy details, and AI texts
    that may have read them. Since v1.51.0 the button is at the end of the cycle
