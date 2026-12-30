@@ -139,6 +139,8 @@ export default defineConfig({
 						{ slug: 'guides/import-health-connect' },
 						{ slug: 'guides/screen-time' },
 						{ slug: 'guides/import-csv' },
+						{ slug: 'guides/import-daylio' },
+						{ slug: 'guides/import-openscale' },
 						{ slug: 'guides/import-fit' },
 						{ slug: 'guides/import-gadgetbridge' },
 						{ slug: 'guides/import-fhir-bundle' },
