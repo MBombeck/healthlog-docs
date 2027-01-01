@@ -74,6 +74,18 @@ afterwards an hourly poll pulls new activities. Strava rotates its refresh
 token on every refresh, and HealthLog persists the rotated token each time, so
 the connection stays healthy without you re-authorising.
 
+## Strava's API terms
+
+Activities HealthLog has read from Strava stay in your own database. If you
+have turned on AI, they can be part of what goes to the provider you chose.
+Strava's [API Policy](https://www.strava.com/legal/api_policy), effective June
+1, 2026, limits storing Strava data to a cache of seven days (section 6.2).
+Apart from Strava's own MCP server, it rules out using the data in the
+operation of an AI application (section 5.3). These terms apply to the person
+who creates the API application. Workouts can also reach HealthLog as a
+[FIT file](/guides/import-fit/), from [Garmin](/guides/connect-garmin/) or
+through [Apple Health](/guides/import-apple-health/).
+
 ## Disconnecting
 
 Disconnecting revokes the grant at Strava and clears the stored tokens.

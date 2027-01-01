@@ -46,6 +46,22 @@ course through it, is listed under **For the night** instead of being drawn.
 Your choice of lines is kept with your account, so the next night and the next
 device open the same way.
 
+## Rate your own night
+
+Since v1.51.0 you can say how well you slept. Five faces sit at the foot of the
+night card, from **Very good** to **Very poor**. Tap one and it is saved. That
+works for any night you step back to.
+
+Once last night has arrived and has no rating yet, the start page asks for it.
+**Later** sets the question aside until the next night. After three mornings in
+two weeks with **Later** or no answer, the question rests until you rate a night
+or the two weeks pass. To stop it altogether, switch **Sleep rating** off under
+**Settings > Arrangement > Dashboard**.
+
+The rating stays beside the measured night and never goes into a score. The
+Coach, the doctor report, the export and the MCP sleep read see both, labelled
+apart.
+
 ## Naps
 
 A nap is not part of a night. The timeline, the time asleep in its header, the
@@ -68,6 +84,19 @@ a night the card says "This source reports stage totals without times, so there
 is no timeline for this night." instead of inventing an order. A night that has
 stage totals but no stage times at all says so too. The totals are still in the
 stacked bar and in the night's figures.
+
+## Sleep apnea therapy
+
+Since v1.51.0 HealthLog keeps four figures of a CPAP, APAP or bilevel device for
+each night: usage, the device's apnea-hypopnea index, leak and pressure. Type
+them in, import them [from a CSV](/guides/import-csv/) or
+[send them with a token](/guides/ingest-token/#sleep-apnea-therapy). A section
+on the sleep page appears once there are values.
+
+A night is the day you woke up on and holds one value per figure. A night
+without a value is unknown, not a night without the mask. HealthLog rates none
+of the figures. They reach no AI model and no MCP client, and the doctor report
+has them only when you select **Sleep apnea therapy**.
 
 ## After travel
 

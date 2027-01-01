@@ -30,7 +30,11 @@ sleep stages, and heart-rate variability from the nightly sleep summary (the
 SDNN estimate); the heart endpoints power the ECG recording import. The
 overnight HRV and the ECG import now need the paid Withings plan. Activity
 data (steps, active energy, distance, floors) arrives through the
-`user.activity` scope.
+`user.activity` scope, with the minutes at moderate and at high intensity.
+
+A Body Scan also brings extracellular and intracellular water and the Nerve
+Response Score of its foot electrodes. After the update to v1.51.0, a full sync
+from the Withings card fetches the older values.
 
 Daily totals are stored at noon of their day in your own time zone, so they
 land on the right day wherever you live (see

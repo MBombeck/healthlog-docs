@@ -9,7 +9,8 @@ You want HealthLog running on a NAS or homelab box that you manage through
 Portainer or Unraid rather than from a shell. Both paths run the same published
 image, `ghcr.io/mbombeck/healthlog:latest` (amd64 and arm64), and both end with
 the same first-boot behaviour: the app waits for PostgreSQL, runs its migrations,
-and the first account you register becomes the admin.
+and writes a setup token (`hlu_…`) to its log. The first account needs that token
+and becomes the admin.
 
 ## Before you start
 
@@ -72,7 +73,9 @@ PostgreSQL database as one stack from the project's `docker-compose.yml`.
 3. **Deploy the stack**. The app waits for PostgreSQL, runs migrations on first
    boot, then starts serving.
 
-4. Open the app URL and register. The first account becomes the admin.
+4. Open the container's log in Portainer and copy the `hlu_…` setup token from
+   the `[setup]` line. Open the app URL, enter it and create the first account,
+   which becomes the admin.
 
 Verify the running version from any machine that can reach the host:
 
@@ -119,8 +122,8 @@ is required for either.
 
    Replace `tower` with your server's hostname or IP.
 
-5. **Compose Up**, then open `http://tower:3000` and register the first
-   account.
+5. **Compose Up**, then copy the `hlu_…` setup token from the container's
+   log, open `http://tower:3000` and create the first account with it.
 
 ### Community Applications template
 
@@ -157,7 +160,8 @@ kit opens on the Unraid instructions) and `ENCRYPTION_KEY_CHECK` (preset to
 own; every byte of state sits in the PostgreSQL container you installed, so
 that is the one to back up.
 
-Apply, open `http://tower:3000`, and register the first account.
+Apply, copy the `hlu_…` setup token from the container's log, open
+`http://tower:3000`, and create the first account with it.
 
 ## Memory
 

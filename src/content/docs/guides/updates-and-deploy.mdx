@@ -23,8 +23,7 @@ is ready, and the release notes say why in their first sentence.
 
 For a self-hoster that means one update a month to read about, a small one on
 some Saturdays, at the weekend when there is time for it, and no reason to pull
-images every day. 1.49.0 is the last release before the calendar; the first
-scheduled feature release is 1.50.0.
+images every day.
 
 | Release | When | What it may contain |
 | --- | --- | --- |
@@ -44,6 +43,23 @@ backwards. Production installs track a release tag or `:latest`. The full rule
 is in the repository's
 [release policy](https://github.com/MBombeck/HealthLog/blob/main/docs/contributing/release-policy.md).
 
+## Image channels
+
+The image comes on three channels. Set the tag in `HEALTHLOG_IMAGE_REF`, colon
+included, and run `docker compose pull && docker compose up -d`.
+
+| Channel | `HEALTHLOG_IMAGE_REF` | What it is |
+| --- | --- | --- |
+| Release | `:latest` (default), or a version like `:v1.51.0` | The Saturday releases. For everyone. |
+| Edge | `:edge` | Fixes already merged for the next patch, built on every merge. amd64 only and unsigned. |
+| Nightly | `:nightly` | The next feature release as it stood that night. Features can be unfinished. |
+
+Edge and nightly bring migrations early, and those only go forward. Going back
+to a release means restoring the dump taken before the switch.
+**Admin > System status** shows which channel a server runs. The details are in
+[Image channels](https://github.com/MBombeck/HealthLog/blob/main/docs/self-hosting/channels.md)
+in the app repository.
+
 ## The update sequence
 
 Migrations land **before** the new app container takes traffic. On a
@@ -56,9 +72,11 @@ git pull
 docker compose pull
 
 # 2. Optional: run the migrations with the new image before it takes
-#    traffic. The one-off container starts inside the stack, so it reaches
-#    the database as `db`. Its entrypoint applies the migrations and exits;
-#    a failed migration stops here.
+#    traffic. Stop the old container first, so it never runs against the
+#    new schema. The one-off container starts inside the stack, so it
+#    reaches the database as `db`. Its entrypoint applies the migrations
+#    and exits; a failed migration stops here.
+docker compose stop app
 docker compose run --rm app sh -c 'exit 0'
 
 # 3. Recreate the containers so they pick up the new image.
@@ -102,6 +120,9 @@ Most releases need nothing beyond the sequence above. These do:
 
 | Release | What to do |
 | --- | --- |
+| v1.51.0 | Many small migrations run on the first start, and going back means restoring the pre-migration dump. Stop the old container before the new one starts. Pull the new compose file: it adds `APP_BIND`, `DOCUMENT_FOLDER_ROOT` and more, all optional. See [The v1.51.0 update](#the-v1510-update). |
+| v1.50.3 | Nothing required. Three small migrations. On an HTTPS install a remembered device asks for the second factor once more. |
+| v1.50.0 | Migrations 0562 to 0584 run on the first start. An admin without a second factor has 14 days to add one, see [Sign in and account security](/guides/sign-in-and-security/). Stop the old container before the new one starts. Apple Wallet passes need `/api/wallet/apple/v1/` to pass your reverse proxy without a login of its own. |
 | v1.49.0 | Thirty-nine migrations run on the first start, 0514 to 0561 (0516, 0523, 0527, 0528, 0541, 0548, 0550, 0552 and 0555 are unused); seven of them touch data you already have, and going back means restoring the pre-migration dump. Check for accounts that differ only in case first, or migration 0517 stops the start. The push relay is new and off until an admin turns it on; `PUSH_RELAY_MODE`, `PUSH_RELAY_URL`, `PUSH_RELAY_KEYS`, `PUSH_RELAY_LIVE_ACTIVITY` and `HEALTH_CONNECT_WEBDAV_PRIVATE_ORIGINS` are optional and on the compose whitelist, so pull the new compose file. See [The v1.49.0 update](#the-v1490-update). |
 | v1.48.0 | Eleven migrations run on the first start (0499 to 0509: nutrient targets, lab result identities, provider chains, the Fitbit cleanup, the seizure diary, an index for deleted readings, GLP-1 step ids and the hypertension event type); on a large instance give the first start a minute or two. The index is built without locking the table. The Fitbit integration is gone, so `FITBIT_REDIRECT_URI` is no longer read and can be removed from your environment. Upload an Apple Health export once more to pick up lab results from Health Records. The Fitbit tables stay in the database for this release, so going back to v1.47.6 works; the steps are in `docs/ops/deploy.md` in the app repository. |
 | v1.47.0 | The image is built on the official Node 22 image (Debian slim) instead of Alpine; see [The v1.47.0 image](#the-v1470-image) for what that changes inside the container. The app and the worker now connect to Postgres as a restricted role of their own on Postgres 17 or later when the `DATABASE_URL` user may create roles (the bundled compose file's user may). Nothing needs setting; on Postgres 16, without `CREATEROLE` or with `DB_APP_ROLE=off` the app runs as before and says why at start. See [The app's database role](/self-hosting/database-role/). One migration (Garmin). With a [web/worker split](/self-hosting/scaling/), stop the old web and worker containers before the new ones start. |
@@ -114,6 +135,43 @@ Most releases need nothing beyond the sequence above. These do:
 | v1.45.0 | With a web/worker split, start the new worker first and the web containers after its log shows `"reminder_worker": "started"`. Add `stop_grace_period: 45s` to a forked compose file. |
 | v1.43.0 | Run v1.42.x first and let it finish its location backfill. A host that skips it stops at migration 0409; see [below](#migration-0409-stops-the-upgrade). |
 | v1.42.0 | The database container restarts once (it now loads `pg_stat_statements`). Background jobs repair and clean up folded Apple Health data; afterwards start the maintenance run (see [Database maintenance](/self-hosting/database-maintenance/)). Behind PgBouncer set `DATABASE_SESSION_OPTIONS_DISABLED=1` first. |
+
+### The v1.51.0 update
+
+Before you update:
+
+- Check that the `backups` volume is mounted, as in the published compose file,
+  or take a dump by hand. The migrations do not reverse, so this dump is the way
+  back.
+- Check that `API_TOKEN_HMAC_KEY` has at least 32 characters. With a shorter key
+  the server now stops at the start and says so.
+- If your domain is on the browsers' HSTS preload list, set the
+  `Strict-Transport-Security` header with `preload` at your proxy. HealthLog no
+  longer sends that word.
+- A script that reads the answer of `POST /api/ingest/medication` has to accept
+  `null` for `takenAt`, `takenVia`, `createdAt`, `updatedAt` and `syncVersion`.
+
+Then follow [the update sequence](#the-update-sequence). With a
+[web/worker split](/self-hosting/scaling/), stop both, then start the worker
+first.
+
+After the update two things run in the background while the app stays usable.
+Garmin history is read once more for the readings through the day. Days on which
+two access tokens sent the same type are added up again. A Garmin reading you
+deleted before the update can come back; delete it again and it stays deleted.
+
+**Going back to 1.50.3.** Restore the pre-migration dump with
+`HEALTHLOG_IMAGE_REF=:v1.50.3`, as described in
+[Going back to before a migration](/guides/backups/#going-back-to-before-a-migration).
+Do not start the old image on the updated database: it cannot read some of the
+new values, and lists, exports and backups then fail.
+
+Two changes are announced for 1.52:
+
+- `/mcp` will accept only tokens and connections made for it. Connect an
+  assistant under **Settings** before that update.
+- The compose file will no longer set `APP_URL` and `NEXT_PUBLIC_APP_URL` to
+  `http://localhost:3000`. Set both to the address people open.
 
 ### The v1.49.0 update
 

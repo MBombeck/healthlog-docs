@@ -231,9 +231,12 @@ is untrusted input: piping it through a markdown-to-HTML step would make
 stored XSS a matter of one sanitiser bypass. React's escaping closes that
 class by construction: a `<script>` in a generation shows up as literal
 characters, not an element. The strict per-request-nonce CSP remains the
-backstop, not the primary control. The cost is that Coach replies carry no bold
-or bullet markup, and adding a markdown renderer is treated as a security
-decision.
+backstop, not the primary control.
+
+HealthLog itself recognises three things in an answer: **bold** words, bullet
+lists and, in the Coach, simple tables. Each is built from text pieces, so a
+table cell is text like the rest. Any other markup stays literal. Adding a
+markdown renderer is treated as a security decision.
 
 ## Another account you granted access to
 

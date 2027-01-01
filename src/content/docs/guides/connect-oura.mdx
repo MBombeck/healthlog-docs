@@ -79,6 +79,10 @@ Nothing changes in your setup: the redirect URI and the credentials stay the sam
 
 Oura's daily readiness is read as a recovery source. The resolver ranks recovery **WHOOP ≻ Oura ≻ Polar ≻ computed proxy**, so an Oura reading wins over the server-computed proxy and over a Polar device on the same day, but yields to a WHOOP strap. The eight readiness contributors are the *why* behind the headline number. See [Recovery and readiness](/methodology/recovery/).
 
+## Oura's API terms
+
+Values HealthLog has read from Oura stay in your own database. If you have turned on AI, they can be part of what goes to the provider you chose. Oura's [API and MCP Agreement](https://cloud.ouraring.com/legal/api-agreement), effective June 8, 2026, says data from the API may not be kept "beyond the duration strictly necessary" (section 3(m)). It allows use with a large language model only through Oura's own MCP server, not through the API (section 4(d)). These terms apply to the person who creates the developer app.
+
 ## Troubleshooting
 
 ### Sleep stages do not appear

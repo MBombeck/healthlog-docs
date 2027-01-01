@@ -27,6 +27,7 @@ guides/admin-overview/#reminders
 guides/admin-overview/#system-status
 guides/admin-overview/#users
 guides/ai-providers/
+guides/apple-health-card/
 guides/backups/
 guides/connect-dawarich/
 guides/connect-garmin/
@@ -34,10 +35,13 @@ guides/connect-google-health/
 guides/connect-nightscout/
 guides/connect-oura/
 guides/connect-polar/
+guides/connect-sparkyfitness/
 guides/connect-strava/
 guides/connect-whoop/
 guides/connect-withings/
+guides/data-cleanup/
 guides/document-vault/
+guides/document-folders/
 guides/encryption-key-rotation/
 guides/import-csv/
 guides/integrations/
@@ -59,6 +63,7 @@ guides/shared-access/
 guides/sign-in-and-security/
 guides/source-priority/
 guides/updates-and-deploy/
+methodology/glucose-clinical/
 reference/api-endpoints/
 reference/environment-variables/
 security/overview/

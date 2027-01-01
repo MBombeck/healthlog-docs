@@ -1,0 +1,109 @@
+---
+title: Import from Daylio
+description: Bring a Daylio CSV export into HealthLog. Moods become mood entries, activities become tags, scales become custom metrics, and importing again adds only what is new.
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Since v1.51.0 HealthLog reads the CSV file Daylio exports, from old versions of
+the app and new ones. The **Mood** module has to be on, under **Settings >
+Modules**.
+
+## Import the file
+
+<Steps>
+
+1. In Daylio, export your entries as a CSV file and move it to the device you
+   use HealthLog on.
+
+2. In HealthLog, open **Settings > Export & import**. Under **Import**, find
+   the **Daylio (CSV)** row and choose the file.
+
+3. Choose **Check file**. It reads the whole file and writes nothing. The sheet
+   then lists the moods and activities it found, how many rows can be imported,
+   and every row with a problem.
+
+4. Place what is still open (see below), and choose **Check file** again.
+
+5. Choose **Import**.
+
+</Steps>
+
+Look at **Date format** before you import. The sheet guesses it from the file.
+Correct it when a date such as `03/04/2025` could be read two ways.
+
+## What becomes what
+
+| Daylio | HealthLog |
+| --- | --- |
+| Mood | A mood entry, on the scale from 1 to 5 |
+| Each activity | A mood tag |
+| Each scale | A value of one [custom metric](/guides/custom-metrics/) per scale |
+| Note title and note | The entry's note, up to 500 characters, stored encrypted |
+
+### Moods
+
+Daylio's five default moods land by themselves: rad, good, meh, bad and awful
+become **Amazing**, **Good**, **Okay**, **Bad** and **Terrible**. The default
+names of a German Daylio and HealthLog's own mood words are known too.
+
+HealthLog does not guess a mood you renamed or added in Daylio. It shows as
+**Not assigned** under **Which mood is which**, and its rows wait until you
+pick a level.
+
+### Activities
+
+Every activity becomes a tag, never a line of text. **Which activity is which
+tag** lists each one with the tag it lands on:
+
+- a tag you already have by that name, in any language HealthLog speaks;
+- for a few of Daylio's default activities, a tag that means the same. Sport
+  finds "worked out", for example;
+- otherwise a new tag of your own (**Create new**).
+
+Open a row to search your tags and point the activity at another one. An
+activity that matches a tag you have never makes a second one.
+
+You can make 50 tags by hand; an import may take you up to 500. If a file would
+go past that, the check says by how many, and the import does not start. Point
+some activities at tags you have until it fits. Nothing is written before then.
+
+### Scales
+
+One scale becomes one custom metric, whatever the step is called. `Pain: Mild
+2/5` and `Pain: Strong 4/5` are both values of Pain, in the unit `/5`. A
+duration such as `Sleep: 7:30` is stored in minutes, and a plain number without
+a unit.
+
+A custom metric you already have by the same name is used. If it counts on
+another range, `/10` where the file says `/5`, the row is refused. Rename one of
+the two and check the file again.
+
+## Times
+
+Times are read in your account's time zone, 12-hour and 24-hour alike. A row
+without a time is placed at noon.
+
+## Importing again
+
+Daylio's export has no row number, so HealthLog knows an entry by its date and
+minute. The same export, or a later one that repeats older days, adds only what
+is new. An entry you deleted in HealthLog stays deleted.
+
+## Limits
+
+A file may be up to 16 MB and 20,000 rows. **Check file** runs up to 30 times an
+hour. The import itself shares the hourly limit of the other imports, five by
+default; the operator sets it with
+[`IMPORT_RATE_LIMIT_PER_HOUR`](/reference/environment-variables/#documents-optional).
+
+For scripts, the route is `POST /api/import/daylio-csv`, a form with the file
+and the mood and tag choices beside it. `dryRun=1` is the check.
+
+## Related
+
+- [Track a custom metric](/guides/custom-metrics/)
+- [Import a CSV](/guides/import-csv/)
+- [Mood](/knowledge/mood/)

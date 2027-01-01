@@ -139,6 +139,24 @@ the geo row under **Admin > System status** shows green for it. Only the
 unconfigured default, with no databases mounted, still shows a warning. All of these variables are listed in
 [Environment variables](/reference/environment-variables/).
 
+## IP2Location LITE, without a licence key
+
+IP2Location LITE publishes a city and an ASN database that need no account. They
+are an alternative for an image you build yourself, since v1.51.0:
+
+```sh
+GEO_DB_PROVIDER=ip2location ./scripts/fetch-geolite2.sh
+```
+
+You can also download the two `.MMDB` files yourself and put them in the
+directory you mount. HealthLog reads them only when `GeoLite2-City.mmdb` is
+missing. The app does not refresh them, so run the script again; new versions
+appear on the 1st and 15th of each month.
+
+IP2Location LITE is licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The `/about`
+page carries its attribution.
+
 ## Licence and attribution
 
 The databases are downloaded under your own MaxMind account, so their terms

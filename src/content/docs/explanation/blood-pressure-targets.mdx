@@ -41,6 +41,20 @@ BP-based grades.)
   <figcaption>How the bands reach the reader: the latest value on the reference scale, how many recent readings were in range, and a link to the guideline the bands come from.</figcaption>
 </figure>
 
+### The target for your age
+
+The target range is a separate thing from the grades above. It follows your age:
+
+| Age | Systolic (mmHg) | Diastolic (mmHg) |
+| --- | --- | --- |
+| Under 65 | 120 to 129 | 70 to 79 |
+| 65 to 79 | 130 to 139 | 70 to 79 |
+| 80 and over | 130 to 150 | 70 to 79 |
+
+From 80 on, the guideline names 140 to 150 as the main systolic range and
+accepts 130 to 139 when it is well tolerated. HealthLog joins the two, so
+neither reads as off target.
+
 ## By time of day
 
 The blood pressure page has a card with the morning, midday and
@@ -61,6 +75,34 @@ is kept in the URL, and the stat strip names the part while the chart is
 narrowed. The server computes the split, so a native client can show the same
 numbers (`GET /api/measurements/blood-pressure/time-of-day`, and `partOfDay`
 on the daily series).
+
+## Blood pressure week
+
+Since v1.51.0 the blood pressure page has a guided week of home readings, for
+instance before a doctor's visit. You take two in the morning and two in the
+evening, for seven days. On the **Blood pressure week** card you start it today or
+tomorrow
+and choose whether you are reminded, and at which two hours. Sit quietly for
+five minutes first, and in the morning measure before your tablets. The
+schedule follows the
+[position paper of the European Society of Hypertension](https://pmc.ncbi.nlm.nih.gov/articles/PMC9904446/)
+on home monitoring.
+
+The readings are ordinary measurements, typed in or synced. These count:
+
+- the first two of a morning (04:00 to 11:59) or an evening (18:00 to 03:59)
+  that lie 45 seconds to ten minutes apart. Typed in by hand, they have no
+  minimum distance;
+- never the first day, and never a watch, a wristband or a ring.
+
+The morning and the evening average each appear once six of their readings count,
+the overall one once both do. Beside them stands the paper's comparison value for adults at home,
+135/85 mmHg, which corresponds to 140/90 at the doctor's office. It is left out
+under 18 and during a pregnancy.
+
+The week, running or finished, prints in the doctor report, with the medication of those days
+if you share it. **End week** stops a running week, which then stays out of the
+report. **New week** starts the next one.
 
 ## Why guidelines differ
 

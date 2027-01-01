@@ -109,6 +109,33 @@ Switching a reminder off and on again keeps an open due date, overdue or
 not, for every reminder that stays due, intervals included; only a rule that
 repeats within a week is scheduled from that moment.
 
+{/* Recommended for you: belongs to app pull request 2359. If that is not in v1.51.0, take this section out up to the end marker. */}
+
+### Recommended for you
+
+Since v1.51.0 the **Care** tab lists, below your own reminders, the check-ups
+that a public programme recommends for your age and sex. A row names the
+check-up, how often it is due, the ages it is meant for, and its source. Open it
+to create a reminder that is already filled in. No reminder is made without you.
+
+- A row disappears once you have made a reminder from it, or once a dose you
+  recorded answers it. Delete the reminder and the row is back.
+- **Hide** in the row's menu takes away one that does not concern you. The
+  wrench in the page header brings it back with **Show again**.
+- The wrench also sets the country: Germany, United States or **Off**. At first
+  it follows the language of your account.
+
+The rules for Germany come from the statutory programme of the G-BA and the
+vaccination calendar of the STIKO. Those for the United States are the USPSTF
+recommendations with grade A or B. Other countries have none yet.
+
+The list needs your date of birth and your sex in the profile. Vaccinations
+appear only while the vaccination record is switched on. HealthLog repeats the
+published rule and knows nothing about your risks. Your doctor may advise
+something else.
+
+{/* End of the section for app pull request 2359. */}
+
 ## Practitioners
 
 **Address book** at the foot of the Care page opens `/care/practitioners`,
@@ -121,6 +148,12 @@ and practice are not, so the picker can search and sort on them. The list is sco
 household member's cardiologist never appears in another's picker. It is
 deliberately not in Settings: a list of your doctors is record content, not
 configuration.
+
+Since v1.51.0 the form suggests the practices and specialties already in your
+address book. Pick a known practice, and its address and phone number fill the
+fields that are still empty. Practices from an address book that is shared with
+you for reading are offered too, after your own. Nothing is copied until you
+pick one.
 
 ## Visits
 
@@ -217,12 +250,44 @@ while the illness module is on for the record. A condition's page links here
 with its site and side already picked. With no site anywhere in the record,
 the tab says "No body site recorded yet".
 
+### Questions for the visit
+
+Since v1.51.0 a planned visit keeps the questions you want to ask. Open the
+visit and type under **Questions for the visit**; each one is saved when you
+leave the field. Tap a question to tick it off. Its "⋯" menu edits, moves and
+deletes it. A visit holds up to 50 questions of 500 characters each. Once the
+visit is attended, canceled or missed, they stay readable and can no longer be
+changed.
+
+The doctor report opens with the open questions when **Questions for the
+visit** is ticked, and a field names the visit they belong to. The tick counts
+for that one report. A share link leaves them out until you tick them and pick
+the visit, and the scheduled report never carries them.
+
+The questions are encrypted at rest, and no language model reads them.
+
+### Treatment series
+
+A course of sessions, such as six physiotherapy appointments, can be kept
+together as a series. **New series** on the **Visits** tab asks for a name and a
+start. You can add the number of sessions, the last valid day of the
+prescription, who ordered and who gives it, and the conditions it treats, as
+many as you need.
+
+The sessions are ordinary visits: **Add session** opens the visit form with the
+series filled in. The series shows how many took place, for example "3 of 6".
+It completes when all have, when its last valid day has passed or when you
+choose **End series**. With sessions left, one reminder comes in the week before
+the last valid day. Deleting a series keeps its visits.
+
+Series print in the doctor report together with **Visits**.
+
 ### Appointment reminders
 
-A planned visit automatically gets one reminder that fires on the day of the
-appointment at the appointment's own hour, through the same channels as any
-other reminder. There is no lead time to configure. It is a one-shot: with
-no cadence it can never fire twice. Rescheduling re-anchors the same
+A planned visit automatically gets one reminder, through the same channels as
+any other. It comes the day before, at the hour of the visit, and names the day
+and the time. A visit booked less than a day ahead is reminded two hours
+before. There is no lead time to configure, and it never fires twice. Rescheduling re-anchors the same
 reminder; cancelling or marking no-show disables it without deleting it. The
 notification carries no done or later buttons, because the appointment is
 managed through the visit itself. These reminders are kept out of the
@@ -235,9 +300,11 @@ one booked for tomorrow shows a day ahead (see
 ### Report for a visit
 
 With a planned visit within the next 14 days, the health-record export panel
-offers to prepare a report for that appointment. Pressing it only sets the
-end of the custom date range; nothing changes until you press it, and you
-can dismiss it.
+offers to prepare a report for that appointment. Accepting it ends the period
+on the day of the visit and, if a question is still open, ticks **Questions for
+the visit**. Nothing changes until you press it, and you can dismiss it. The
+report button on the card for your next visit does the same with the period
+ending today.
 
 ## Where it goes
 

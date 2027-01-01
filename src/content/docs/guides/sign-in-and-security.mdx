@@ -32,9 +32,11 @@ corpus (by hashed prefix, so the password itself is never sent; the operator
 can switch that check off with `PASSWORD_BREACH_CHECK_DISABLED`). Passwords are
 stored as Argon2id hashes.
 
-Registration is open by default. The admin can close it under Admin > General;
-a closed instance still accepts a valid invite link, and a fresh instance with
-no accounts always allows the first signup, which becomes the admin.
+The first account on a new server needs the
+[setup token](/getting-started/first-steps/#set-up-the-server) and becomes the
+admin. After it registration is closed: only people with a valid invite link
+can sign up until the admin opens it under Admin > General. A server whose first
+account came through single sign-on keeps its setting.
 
 Sign-in accepts email or username, case-insensitive,
 and is limited to five attempts per 15 minutes per address. Failed attempts are
@@ -266,10 +268,23 @@ one above. If that address ever opens in a browser without the app, it shows a
 short "Back to the app" page.
 
 An SSO session never satisfies a step-up gate, because the app did not see
-whatever the provider checked. Accounts with their own second factor keep it:
-after the provider round-trip they land in the same second-factor step
-password sign-in uses. Enforce MFA at the provider for SSO-provisioned
-accounts; the app's own factor remains available on top.
+whatever the provider checked.
+
+An account with its own authenticator app or security key is asked for it
+after every SSO sign-in, because HealthLog cannot see what your identity
+provider checked. The first time that happens, HealthLog asks once whether
+your provider already asks for a second step. Answering yes, right after you
+confirmed your factor, stops the extra prompt at SSO sign-in in the browser;
+the apps still ask for it. **Also ask at SSO sign-in** under
+**Settings > Security** turns it back on.
+A passkey alone is never asked for at SSO, so an account with only a passkey
+does not get the question. Your factor stays enrolled either way. Password sign-ins and sensitive actions
+such as exports, deleting the account or managing profiles still ask for it.
+The choice is not offered while an admin requires a second factor for the
+account.
+
+Enforce MFA at the provider for SSO-provisioned accounts; the app's own factor
+remains available on top.
 
 ### `OIDC_ONLY`
 

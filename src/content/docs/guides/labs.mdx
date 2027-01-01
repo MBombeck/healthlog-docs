@@ -5,6 +5,9 @@ sidebar:
   order: 31
 ---
 
+import { Image } from 'astro:assets';
+import eyeTest from '../../../assets/screenshots/labs-eye-test-templates.png';
+
 You have a lab report and want the values in HealthLog, compared against a
 reference window and charted over time. The Labs module does that, and this
 page walks through adding results, what the range bar shows, how a scanned
@@ -82,19 +85,14 @@ saved row keeps a link back to it. That link shows on both
 ends, in the **Related** section of the result and of the document; see
 [Link related records](/guides/related-records/).
 
-## Related
-
-- [Import Apple Health](/guides/import-apple-health/#lab-results-from-health-records): lab results from Health Records
-- [Import documents](/guides/import-documents/): scanned lab reports
-- [Import CSV](/guides/import-csv/)
-
 The review also says which of your markers a row will join. A
 printed name is matched by your marker's own name first, then by a name you
 gave that marker before, then by a common abbreviation of the same test when
 the unit fits; the row says **by a name you chose before** or **recognised as
-a common abbreviation**. When a row would create a new marker, **Belongs to**
-lets you pick one you already track instead, and the printed name is
-remembered for the next report. Two spellings of one marker in the same
+a common abbreviation**. **Belongs to** changes that: it lists suggestions first
+and all your markers below them, with a search. It shows when a row has no marker
+yet, was matched under another name, or fits more than one of yours. The printed
+name is remembered for the next report. Two spellings of one marker in the same
 report are read as one marker.
 
 If your provider is text-only, turn on **Read scans on this device** under
@@ -173,7 +171,8 @@ hides the surface, and the lab rows are kept either way.
 A marker is tracked in one unit, and every reading is stored in that unit.
 Spelling is forgiven (`mmol/l` for `mmol/L`, `ug/L` for `µg/L`). A reading
 printed in another unit is never relabelled: it is converted where the
-conversion is well defined and refused where it is not. That holds on every
+conversion is well defined and refused where it is not. For a unit HealthLog
+does not convert, you can [set a factor yourself](#other-units-with-your-own-factor). That holds on every
 path that writes a lab value: the form, a scan, a document from the vault,
 the CSV import and the API.
 
@@ -231,6 +230,37 @@ Some pairs are left out on purpose and stay refused: triglycerides between
 mmol/L and mg/dL (the factor rests on an assumed average molecular weight),
 haemoglobin in mmol/L, ferritin and vitamin B12 in pmol/L, enzymes in
 µkat/L and ionised calcium. A wrong factor would be worse than a refusal.
+
+### Other units, with your own factor
+
+Since v1.51.0 a marker can take readings in more units than HealthLog
+converts by itself. You say what one of them is worth, for example that one
+`mil/mm3` is 1,000 `10³/µL`.
+
+1. Open the marker and choose **Edit**.
+2. Under **Other units**, enter the **Unit** as the report prints it and the
+   **Factor**. The line below shows it as a sentence, such as
+   "1 mil/mm3 = 1,000 10³/µL".
+3. Choose **Add**. A marker takes up to ten such units.
+
+From then on a reading in that unit is stored converted into the marker's
+unit. That holds for a value you type, scan, import or sync from Health Records.
+The value and unit the report printed stay beside it. Charts, the trend, the
+doctor report, the Coach and the exports read the converted number.
+
+**On a scan.** When a report brings a unit the marker does not take yet, the
+review row asks for the factor right there. It shows the value it becomes before
+anything is saved. A factor off by a thousand shows at that point, not
+weeks later in a trend line. Every row of that marker in that unit uses the
+same factor, and saving adds the unit to the marker.
+
+**When a factor was wrong.** Remove the unit and add it again with the right
+factor. The marker's stored readings in that unit are worked out again from
+the value they printed. Removing a unit alone leaves its readings as they are.
+
+Your own factor wins over the built-in conversions. A marker without a unit
+takes none. The factors are part of your backups, and
+`PUT /api/biomarkers/{id}` takes them as `units`.
 
 ### What a converted reading keeps
 
@@ -329,6 +359,27 @@ when you add an entry; you accept or override its unit and range. The
 catalog is managed under **Settings > Modules > Lab results**, together with **Read
 scans on this device**. View mode and sort order are under **Settings >
 Arrangement > Lab results**.
+
+### Eye test
+
+The **Eye test** group of the catalog covers a whole spectacle prescription:
+visual acuity, sphere and cylinder for each eye and, since v1.51.0:
+
+| Template | Unit | Accepted values |
+| --- | --- | --- |
+| Axis, right eye / left eye | ° | 0 to 180 |
+| Near addition (ADD), right eye / left eye | dpt | +0.25 to +4.00 |
+| Pupillary distance (PD), both eyes | mm | 40 to 80 |
+| Pupillary distance (PD), right eye / left eye | mm | 20 to 40 |
+
+Pick the template under **Add value** and enter the number from the
+prescription. A prescription is stored as lab values, so each one keeps a
+history and a trend like any other marker. A value outside the accepted range
+is refused when you save it, because no prescription holds it; check it
+against the prescription. Some prescriptions give the PD as one figure, others
+as one per eye, so both forms are there.
+
+<Image src={eyeTest} alt="The marker picker of the lab form, open at the Eye test group: Visual acuity, Sphere and Cylinder for the right and left eye, then Axis, Near addition (ADD) and Pupillary distance (PD) for the right and left eye, and Pupillary distance (PD) for both eyes" widths={[390, 780]} sizes="(min-width: 50rem) 390px, 100vw" />
 
 ## Group by category
 
@@ -432,3 +483,9 @@ a marker can be drawn as a line of its readings, with its reference range
 behind them. They can be linked to a visit and to a
 document, and picked as an efficacy target for a medication; see
 [Link related records](/guides/related-records/).
+
+## Related
+
+- [Import Apple Health](/guides/import-apple-health/#lab-results-from-health-records): lab results from Health Records
+- [Import documents](/guides/import-documents/): scanned lab reports
+- [Import CSV](/guides/import-csv/)

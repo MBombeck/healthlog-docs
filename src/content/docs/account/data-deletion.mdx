@@ -17,6 +17,8 @@ HealthLog has three deletion paths, and they affect different sets of data. This
 
 A user runs the two per-account paths themselves under [GDPR Art. 17](https://gdpr-info.eu/art-17-gdpr/) (right to erasure), and a test holds them against `prisma/schema.prisma`. The instance-wide wipe is meant for refurbishing a self-hosted box; it derives from the same plan and is held by the same test.
 
+Cycle data can also be deleted on its own; see [Deleting cycle data](/guides/cycle-tracking/#deleting-cycle-data).
+
 ## The grace window
 
 Deleting an account, a guardian deleting a [managed profile](/guides/managed-profiles/) and **Delete all data** wait out a grace window before anything is erased for good. `ACCOUNT_DELETION_GRACE_DAYS` sets it: 14 days by default, at most 30 (a larger value is clamped), and `0` erases immediately, as releases before 1.46 did. The deletion dialogs and the Data & Privacy page state the configured number.

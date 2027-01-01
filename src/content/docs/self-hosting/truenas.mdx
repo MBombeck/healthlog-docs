@@ -40,6 +40,13 @@ one value you must keep yourself: the encryption key.
 and runs the background jobs, including the AI reads of documents and lab
 reports.
 
+## The first account
+
+A new server asks for a setup token before the first account. The app writes it
+to its log at every start while no account exists: open the app's logs in
+TrueNAS and copy the `hlu_…` value from the `[setup]` line. That account becomes
+the admin, see [First steps](/getting-started/first-steps/).
+
 ## Plain HTTP on the LAN
 
 Most NAS installs are reached over `http://`. Set `SESSION_COOKIE_SECURE=false`

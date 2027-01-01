@@ -20,18 +20,18 @@ would change it later, so there is no second Save.
 
 ## Set up the server
 
-A fresh server first asks for its **setup code**. The app prints it to its log
+A fresh server first asks for its **setup token**. The app prints it to its log
 at every start while no account exists:
 
 ```bash
 docker compose logs app | grep "\[setup\]"
 ```
 
-Paste the `hlu_…` code and create the owner account. To choose the code
+Paste the `hlu_…` token and create the owner account. To choose the token
 yourself, set `SETUP_TOKEN` (at least 32 characters) before the first start.
-Once the first account exists, the code opens nothing.
+Once the first account exists, the token opens nothing.
 
-The owner then makes five decisions, in this order:
+The owner then makes six decisions, in this order:
 
 <Steps>
 
@@ -39,8 +39,9 @@ The owner then makes five decisions, in this order:
    account. **Later** is allowed until the date the
    [policy](/guides/sign-in-and-security/) sets, 14 days by default.
 
-2. **Who may sign up.** Open registration or invites only. An
-   [invite link](/guides/invites/) works either way.
+2. **Who may sign up.** Open registration or invites only. Registration is
+   closed until you open it here. An [invite link](/guides/invites/) works either
+   way.
 
 3. **The push relay.** Whether the App Store app gets its notifications
    through the [push relay](/guides/push-relay/). It stays off unless you say
@@ -49,18 +50,22 @@ The owner then makes five decisions, in this order:
 4. **AI.** Off, each person's own key, or one key for everyone. A key you
    enter here is tested on the spot. See [AI providers](/guides/ai-providers/).
 
-5. **The recovery kit.** A copy of your encryption keys somewhere other than
+5. **How long every sample stays.** Pulse, oxygen saturation, HRV and
+   respiratory rate become hourly means after 90 days unless you choose another
+   time or **Keep every sample**.
+
+6. **The recovery kit.** A copy of your encryption keys somewhere other than
    the server. Without it, a lost server means unreadable backups.
 
 </Steps>
 
 <figure>
-  <Image src={serverSetup} alt="The first of the five server decisions, 'Add a second factor': a passkey, selected, with a field for the account password to confirm it, and an authenticator app as the other choice. Below are the buttons Later and Add passkey. The step bar on top names Account, Sign-ups, Notifications, AI and Recovery kit, and Finish later sits in the corner." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
+  <Image src={serverSetup} alt="The first of the server decisions, 'Add a second factor': a passkey, selected, with a field for the account password to confirm it, and an authenticator app as the other choice. Below are the buttons Later and Add passkey. The step bar on top names the parts of the setup, and Finish later sits in the corner." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
   <figcaption>The first decision. Every page of the setup is built like this one.</figcaption>
 </figure>
 
-**Admin > Setup** lists the five decisions with their current values, so you
-can see at any time what was chosen and change it.
+**Server setup**, linked for the admin under **Settings > Account**, lists the
+six decisions with their current values. You can change each of them there.
 
 A server that already had accounts when it was updated counts the setup as
 done and does not ask. A demo deploy does not ask either.
