@@ -59,8 +59,9 @@ removes nothing and tries again on the next run.
 
 ## An instance on your own network
 
-A public instance works without any server setting. An instance on a private
-network is refused until the operator lists its exact origin:
+A public instance needs an `https://` address and no server setting. An
+instance on a private network is refused until the operator lists its exact
+origin:
 
 ```env
 SPARKYFITNESS_PRIVATE_ORIGINS="http://sparky.lan:8080"

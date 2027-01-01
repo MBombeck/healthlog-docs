@@ -276,9 +276,10 @@ Update to a newer release only once the move has been checked.
 
 The app keeps an encrypted copy of every account in its own database, under
 `ENCRYPTION_KEY` / `ENCRYPTION_KEYS`. The weekly run (Sunday 03:00
-Europe/Berlin, and **Backup now** on the admin backups page) replaces each
-account's weekly copy, and every file an admin uploads is kept as a copy of
-its own.
+Europe/Berlin) replaces each account's weekly copy. Since v1.51.0 **Backup now**
+on the admin backups page keeps a copy of its own beside it, and a restore first
+stores the current state, so it can be undone. Every file an admin uploads is
+kept as a copy of its own too.
 
 **Delete all data** first stores the whole record as a copy shown as
 "Before all data was deleted", kept for the

@@ -344,5 +344,7 @@ display, while both stay in your history. See
 
 The measurement CSV export on the same settings page writes
 `type,value,unit,measuredAt,source,notes,glucoseContext`, with the offset on
-every timestamp. The extra `source` column is ignored on the way back in, so an
-export can be edited in a spreadsheet and fed back to this importer.
+every timestamp. An export can be edited in a spreadsheet and fed
+back to this importer. The `source` column is compared and not stored: a reading
+that is still in your account unchanged is skipped, and everything else comes in
+as `IMPORT`.

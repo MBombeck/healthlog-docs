@@ -85,7 +85,7 @@ empty, unless you switched it off there. The connection test then reports
 ## Chains per task
 
 The fallback chain is one order for every AI task. When one task should use
-something else, give it its own chain under **Settings > AI provider > Chains per
+something else, give it its own chain under **Settings > AI > Chains per
 task**. A chain is a named, ordered list of the providers you already set up.
 Each entry is that provider with the key and model you saved for it.
 
@@ -165,7 +165,7 @@ the container, `localhost` is the container, not the host.
 
    With `host.docker.internal`, list `http://host.docker.internal:11434`
    instead. That name resolves to a private address too.
-4. Under **Settings > AI provider**, choose **Local**, set the base URL to
+4. Under **Settings > AI**, choose **Local**, set the base URL to
    `http://192.168.1.20:11434/v1` (or `http://host.docker.internal:11434/v1`),
    the model name exactly as `ollama list` shows it, and leave the key empty.
 5. For a thinking model, set **Reasoning** to **Off** so the answer budget goes
@@ -179,7 +179,7 @@ Rough model sizing: 7-8B for an 8 GB GPU / Apple Silicon base, 14-24B for
 
 ### Response timeout
 
-**Settings > AI provider > Response timeout** sets how long each AI call waits
+**Settings > AI > Response timeout** sets how long each AI call waits
 for an answer, 10 to 600 seconds. Left empty, a call waits 60 seconds. The
 daily briefing and the Coach wait 180.
 
@@ -280,7 +280,7 @@ data snapshot of 14,000 characters in the prompt, and 165,000 tokens, 16 tool
 rounds and 200 seconds for one answer. A small local model cannot read a
 snapshot that large. A 64k-context model on its own GPU can read far more.
 
-**Settings > AI provider > Coach budget for self-hosted models** sets each of the
+**Settings > AI > Coach budget for self-hosted models** sets each of the
 four values separately for the Local provider and for the OpenAI-compatible
 gateway. An empty field keeps the built-in value.
 
@@ -465,7 +465,7 @@ own time zone. Tokens spent on replies without an answer count toward it.
 ## AI usage levels
 
 Every account runs at one of three AI usage levels, chosen
-under **Settings > AI provider > AI usage**. A level decides how much model work
+under **Settings > AI > AI usage**. A level decides how much model work
 runs in the background for you. It never decides what is stored or shown, and
 the Coach is the same at every level.
 
@@ -531,7 +531,7 @@ workout notes.
 Your Coach conversations, what the Coach remembers, and the summaries of your
 documents are your records and stay. You can read and delete them yourself.
 Nothing you recorded is deleted by a withdrawal. That is the erase path under
-**Settings > Advanced**. A withdrawn consent stays withdrawn until you give it
+**Settings > Delete or reset**. A withdrawn consent stays withdrawn until you give it
 again.
 
 ## Connection test
@@ -558,7 +558,7 @@ outside in:
    analysis** for the briefing and notes, Documents for document reading, Labs
    for lab scans.
 4. You opted out: you hid the Coach, or switched **AI analysis** off under
-   Settings > Modules.
+   Settings > AI.
 5. No provider is set up that can do the job.
 6. Your consent for it is missing.
 
@@ -580,7 +580,7 @@ notes follow **AI analysis**.
 
 Whatever the reason the Coach is unavailable, what it kept stays yours: its
 conversations, remembered facts, plans and reminders can be read and deleted
-under Settings > Coach, or under Settings > AI provider when the Coach page is out of
+under Settings > Coach, or under Settings > AI when the Coach page is out of
 reach. Reminders are held until the Coach is available again.
 
 Someone you gave access to your record sees the briefing, notes and summaries

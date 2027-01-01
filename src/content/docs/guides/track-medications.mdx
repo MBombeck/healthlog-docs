@@ -221,7 +221,7 @@ Mark a dose taken, skipped, or snoozed from the card, from the medication's
 A card ends in two buttons. The right one is **Take**. The left one is
 **Skip**, or **Later** while the dose's reminder can still be pushed back.
 **Later** opens a menu with **Remind me later** and **Skip**. When no dose is
-due, the right button reads **Take an extra dose**.
+due, the right button reads **Extra dose**.
 
 <figure>
   <Image src={medicationsList} alt="The Medications page with three cards. Magnesium has a dose due this evening and ends in Skip and Take. Ramipril and Vitamin D3 were taken this morning and end in Skip and Take an extra dose. Each card shows the next and last intake and the adherence over 7 and 30 days." widths={[720, 1440]} sizes="(min-width: 50rem) 720px, 100vw" />
@@ -239,21 +239,22 @@ count for:
 
 - **Counts for the 08:00 dose.** The time is inside that dose's on-time
   window.
-- **Counts for the 08:00 dose, as late.** The time is further off, up to four
-  hours, so it is most likely that dose taken late. A switch, **Count it for
-  the 08:00 dose**, lets you record it as an extra dose instead.
-- **Recorded as an extra dose, outside the schedule.** Anything further away,
-  and every dose of a medication without dose times.
-- **Skips the 08:00 dose.** A skip always names the dose it skips, the nearest
-  one on that day.
+- **Counts for the 08:00 dose. Counts as late.** The dose is still open, however
+  long ago it was due. A switch, **Count it for the 08:00 dose**, lets you record
+  an extra dose instead.
+- **Counts for the 08:00 dose. Taken early.** The dose is up to six hours ahead.
+  The same switch is there. A dose counted from the last one can be taken
+  earlier than that.
+- **Extra dose, doesn't count toward adherence.** Anything else.
+- **Skips the 08:00 dose.** A skip always names the dose it skips.
 
 A take that arrives without a slot, from the card, a reminder button or an
 [integration](#pill-boxes-scripts-and-integrations), is placed the same way the
-server always places it: on the dose whose window holds its time, or else on
-the nearest dose of that day within six hours either side, if that dose is
-still open. When the nearest dose already holds a take, the new one does not
-reach past it to a later dose: a second morning tablet never answers the
-evening slot.
+server always places it. The latest dose before it that is still open comes
+first. A coming dose is chosen instead only when it is at most an hour ahead and
+nearer. With none open before, the next dose within six hours counts. A second
+take within two hours of the first is normally the same dose reported twice, and
+nothing is added. Anything else is kept as an extra dose.
 
 Marking taken or skipped recomputes the history and rate immediately. A skip
 is a pause and not a miss: it leaves the denominator on every surface that
@@ -350,8 +351,8 @@ server, and they all follow the same rules:
 
 - **One decision per dose.** A take of a dose that already holds a take is
   the same dose reported twice, a sensor and a tap or a tap on two devices.
-  Nothing is written. The web app says "Ramipril was already recorded as taken.
-  Nothing new was saved."
+  Nothing is written. The web app says "Ramipril is already recorded as
+  taken, 08:02".
 - **The other devices are told.** Every change to a dose tells your other
   devices to refresh, by a silent push where push reaches them and otherwise
   on their next sync. Where push reaches the iPhone, a medication Live

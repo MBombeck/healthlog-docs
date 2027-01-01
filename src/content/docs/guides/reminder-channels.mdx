@@ -84,7 +84,9 @@ still offer 1 h or 3 h keep working.
 
 Button presses and replies come back through a webhook. HealthLog registers it
 with Telegram by itself, under a secret of its own, when the Telegram card is
-saved, at every start and every hour. There is nothing to configure;
+saved, at every start and every hour. There is nothing to configure,
+unless `API_TOKEN_HMAC_KEY` still holds the text of the example file. Then
+messages go out without buttons until you replace it.
 [`TELEGRAM_WEBHOOK_SECRET`](/reference/environment-variables/#webhook-hardening-optional)
 only replaces that secret with yours.
 

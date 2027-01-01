@@ -29,7 +29,7 @@ The token is shown **once**. It is stored as an HMAC, so no page can show it to
 you again. If you lose it, mint another and revoke the old one.
 
 A token expires after a year unless you pick a shorter lifetime when minting
-(1 to 365 days; a year is also the longest allowed). It appears in the token
+(1 to 365 days) or, since v1.51.0, choose **No expiry**. It appears in the token
 list on the same page alongside every other credential on the account and is
 revoked there.
 
@@ -227,7 +227,7 @@ is under `MeasurementType` in
 
 ## Sleep apnea therapy
 
-A script that reads your therapy device can send four figures per night, since
+By hand, you enter a whole night in one form, or you import a CSV file. A script that reads your therapy device can send four figures per night, since
 v1.51.0:
 
 | Figure | `type` | Unit expected |

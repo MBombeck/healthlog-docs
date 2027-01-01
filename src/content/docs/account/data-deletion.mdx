@@ -11,8 +11,8 @@ HealthLog has three deletion paths, and they affect different sets of data. This
 
 | Path | Scope | Triggered by | Confirm string | What stays |
 |------|-------|--------------|----------------|------------|
-| **Delete all data** | Every row one account owns, across every user-scoped model | Settings > Advanced, **Delete all data** | `DELETE` | The account and the credentials that sign into it |
-| **Delete account** | One user, including the account itself | Settings > Advanced, **Delete account**, or an admin under Admin > Users | `DELETE_ACCOUNT` | Audit-log entries that reference other users still survive (the row's `userId` is purged but the audit row itself remains for the rest of the audit trail) |
+| **Delete all data** | Every row one account owns, across every user-scoped model | Settings > Delete or reset, **Delete all data** | `DELETE` | The account and the credentials that sign into it |
+| **Delete account** | One user, including the account itself | Settings > Delete or reset, **Delete account**, or an admin under Admin > Users | `DELETE_ACCOUNT` | Audit-log entries that reference other users still survive (the row's `userId` is purged but the audit row itself remains for the rest of the audit trail) |
 | **Delete all data globally** (admin only) | Every account's health data, instance-wide: the per-account plan minus one exemption | Admin > Danger zone, **Delete all data** | `DELETE ALL` | Accounts and their sign-in credentials, instance configuration, and shared-access grants |
 
 A user runs the two per-account paths themselves under [GDPR Art. 17](https://gdpr-info.eu/art-17-gdpr/) (right to erasure), and a test holds them against `prisma/schema.prisma`. The instance-wide wipe is meant for refurbishing a self-hosted box; it derives from the same plan and is held by the same test.

@@ -122,8 +122,9 @@ your readings, where the reminders live.
 - **Backup and restore.** Doses and their document links round-trip.
 - **Apple Health.** Since v1.51.0 a
   [SMART Health Card](/guides/apple-health-card/) carries the doses you pick.
-- **FHIR export.** Not included; there is no Immunization resource in the
-  bundle.
+- **FHIR export.** Since v1.51.0 each dose is an `Immunization` with its lot,
+  expiry date, dose number, injection site and practice. The private note stays
+  out.
 
 ## API
 

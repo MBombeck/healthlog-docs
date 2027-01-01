@@ -206,8 +206,7 @@ A unit that was only the note counts as no unit. Such a value does not create
 a marker: it is held in the document review, and it can be saved only once you
 set its unit there or choose **No unit**, so a person decides whether the
 value really has none. A marker already saved in just "(calc)" keeps that
-unit. Like any marker with readings, its unit cannot be changed on the
-marker while it holds them.
+unit until you [change it](#change-a-markers-unit).
 
 ### Unit conversion
 
@@ -313,11 +312,19 @@ of the two markers or give the result's name to the right marker as an alias,
 then import again. If it is the same analyte, the reading can be entered by
 hand in the marker's unit.
 
-A marker's unit cannot be changed while it has readings, because the stored
-values would be shown in the new unit without being converted. Values that
+Values that
 a version before 1.40 stored under the wrong unit cannot be found
 automatically. If a marker shows a reading far outside its usual range,
 check the report it came from, delete the reading and enter it again.
+
+### Change a marker's unit
+
+Since v1.51.0 you can change a marker's unit together with everything stored
+under it, for example from mg/dL to mmol/L. Open the marker, choose **Edit** and
+enter the new unit. Before anything is saved you see how many values are
+converted, with one of them before and after. If HealthLog does not know how the
+two units relate, you enter the factor. Text results such as `<0.5` stay as they
+are.
 
 ## Reference ranges and the range bar
 

@@ -144,7 +144,9 @@ Before you update:
   or take a dump by hand. The migrations do not reverse, so this dump is the way
   back.
 - Check that `API_TOKEN_HMAC_KEY` has at least 32 characters. With a shorter key
-  the server now stops at the start and says so.
+  the server now stops at the start and says so. If the key is still the text of
+  the example file, replace it (`openssl rand -hex 32`): anybody can read that
+  text. Changing it ends every sign-in, app token, share link and calendar feed.
 - If your domain is on the browsers' HSTS preload list, set the
   `Strict-Transport-Security` header with `preload` at your proxy. HealthLog no
   longer sends that word.
