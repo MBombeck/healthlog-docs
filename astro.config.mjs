@@ -148,6 +148,7 @@ export default defineConfig({
 						{ slug: 'guides/medication-leaflets' },
 						{ slug: 'guides/labs' },
 						{ slug: 'guides/vaccinations' },
+						{ slug: 'guides/imaging' },
 						{ slug: 'guides/illness' },
 						{ slug: 'guides/seizure-diary' },
 						{ slug: 'guides/emergency-card' },
