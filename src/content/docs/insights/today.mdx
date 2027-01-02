@@ -32,6 +32,7 @@ nothing asks, there is no card.
 | A coach check-in | A [Coach plan](/guides/coach-plans/) has reached its review date. | **Answer**, **Later** |
 | A check-up | A reminder from the Care page is due or overdue. See [When a reminder is due](/guides/checkups-and-practitioners/#when-a-reminder-is-due). | **Open**, **Later** |
 | A visit | A visit is booked for today or tomorrow. | **Open**, **Later** |
+| Last night's sleep | Last night is in and you have not [rated it](/guides/sleep-night-timeline/#rate-your-own-night) yet. Since v1.51.0. | **Rate**, **Later** |
 | A connection | A source's sign-in expired or was refused, or the source has gone quiet. | **Connect** or **Open**, **Later** |
 | A feature | Something you have not used yet, offered once. | **Add** or **Set up**, **Later** |
 
@@ -47,12 +48,13 @@ The list is not cut off: every row that qualifies is shown.
 
 Open **Settings > Arrangement > Dashboard**. Under **To do today** there is one
 switch each for **Medication doses**, **Care**, **Visits**, **Coach
-check-ins**, **Sync issues** and **Features**. Overdue doses and questions
-about the server always show.
+check-ins**, **Sync issues**, **Sleep rating** and **Features**. Overdue doses
+and questions about the server always show.
 
 ## The scores
 
-Below the card are up to three rings, each a link to its page:
+Below the card is a row of rings, each a link to its page. Until you change it,
+it shows three:
 
 - the [Health score](/explanation/composite-health-score/),
 - last night's sleep score,
@@ -60,8 +62,30 @@ Below the card are up to three rings, each a link to its page:
 
 Each ring shows the score and is coloured by its band. On a wide screen a
 score also carries one line, for example what moved it or **Steady for 3
-weeks**. A score your record does not produce has no ring. **Show the scores**
+weeks**. A score without a value today has no ring. **Show the scores**
 under **Settings > Arrangement > Dashboard** hides the whole row.
+
+### Choose your rings
+
+Since v1.51.0 you decide which rings the row shows, and in what order. Open
+**Settings > Arrangement > Dashboard**. **Score rings** lists the rings that
+have a value: **Health score**, **Sleep score**, **Readiness**, **Recovery
+score**, **Medications** (today's doses) and, while you track your cycle,
+**Cycle**. Tick the ones you want and move them with the arrows, then choose
+**Save**.
+
+- You can pick as many as you like, and at least one. From four on, the row
+  wraps.
+- A chosen ring without a value today stays out. The next ring with a value
+  takes its place, so the row shows three whenever three have a value. That
+  also holds when you picked fewer.
+- The cycle ring never fills a gap. It shows only when you pick it, and never
+  while discreet cycle notifications are on.
+- A recovery score from WHOOP keeps WHOOP's own colours: green from 67, yellow
+  from 34 to 66, red at 33 and below. Recovery from another device has no
+  colour.
+
+The iPhone app reads the same choice.
 
 **Steady for 3 weeks** means the Health score has stayed in the same band and
 within two points of today's value for at least two whole weeks. A gap of more
@@ -73,7 +97,7 @@ days; a longer run reads **Steady for at least 17 weeks**.
 The scores are prepared overnight, but last night's sleep has usually not
 synced by then. The parts that depend on sleep refresh when the night arrives
 from Withings, WHOOP, Apple Health, Google Health, Oura or Polar. A score that
-is not from today shows no number until then; its ring stays empty.
+is not from today has no ring until then.
 
 ## The optional daily note
 
@@ -86,10 +110,8 @@ page adds them (see
 
 ## Dashboard tiles
 
-The tiles below the scores show every tile you switched on, in even rows.
-Tiles you marked **Fixed** come first, then tiles with something to say (a
-reading outside your target, a clear change over the week, a reading from
-today), then the rest in your saved order. Each tile opens its Insights page.
+The tiles below the scores show every tile you switched on, in even rows and in
+the order you set. Each tile opens its Insights page.
 See
 [Dashboard customization](/features/dashboard-customization/).
 
