@@ -110,8 +110,10 @@ longer if you also want a TLS-fronted public hostname (see
    page" instead of letting you in. This is the most common self-host snag; the
    compose file says the same in its header comment. Leave the variable unset
    when a TLS reverse proxy serves HTTPS, and never set it to `false` on a host
-   that serves plain HTTP to the open internet. Passkeys still need HTTPS or
-   `localhost` either way. If you added the line, run `docker compose up -d`
+   that serves plain HTTP to the open internet. Passkeys and browser push still
+   need HTTPS or `localhost` either way, and the iPhone app and HealthLog Sync
+   for Android connect only to an HTTPS address. Without a domain of your own,
+   [Tailscale](/self-hosting/tailscale/) can give you one. If you added the line, run `docker compose up -d`
    again so the container picks it up.
 
 5. **Create the first account.** Read the setup token from the log. The app
