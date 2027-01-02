@@ -24,14 +24,14 @@ The iOS source lives in its own repository: [github.com/MBombeck/healthlog-iOS](
 
 ## Requirements
 
-- **iOS 18 or newer** for the app itself, **watchOS 11 or newer** for the Apple Watch app.
-- **iOS 26 or newer** on an Apple-Intelligence-eligible iPhone for the on-device AI coach.
+- **iOS or iPadOS 26 or newer** for the app itself, **watchOS 11 or newer** for the Apple Watch app. On iOS 18 to 25 the App Store offers version 1.5.
+- An Apple-Intelligence-eligible device for the on-device AI coach.
 - A reachable HealthLog instance served over HTTPS. Passkeys and the secure-cookie path require a valid TLS certificate, see [TLS certificates](/self-hosting/tls-certificates/).
 - The app, either from the [App Store](https://apps.apple.com/app/id6769501341) or from the free [TestFlight](https://testflight.apple.com/join/bucuTBpa) beta, which runs ahead of the store.
 
 ## Install and pair
 
-**HealthLog - Companion App** on the [App Store](https://apps.apple.com/app/id6769501341) is a one-time purchase with no subscription; the free [TestFlight](https://testflight.apple.com/join/bucuTBpa) beta carries newer builds first. The app is available in English and German, and the [iOS repository CHANGELOG](https://github.com/MBombeck/healthlog-iOS/blob/main/CHANGELOG.md) tracks what landed in each build.
+**HealthLog - Companion App** on the [App Store](https://apps.apple.com/app/id6769501341) costs €1.99 once, with no subscription; the free [TestFlight](https://testflight.apple.com/join/bucuTBpa) beta carries newer builds first. The app speaks English, German, Dutch, Korean, Spanish, Russian and Simplified Chinese. The [iOS repository CHANGELOG](https://github.com/MBombeck/healthlog-iOS/blob/main/CHANGELOG.md) tracks what landed in each build.
 
 The app signs in against your own server; there is no central HealthLog account service. Installing, entering your instance's address and signing in are covered step by step in [Connect the iOS app](/getting-started/connect-ios-app/). The token exchange behind it is documented under [Native API clients](/reference/native-clients/).
 
@@ -131,7 +131,7 @@ When a dose is recorded on the web, in Telegram or by a pill box, the app withdr
 
 ## On-device AI coach
 
-On iOS 26+ Apple-Intelligence-eligible iPhones, the app offers a conversational coach built on Apple's [Foundation Models framework](https://developer.apple.com/documentation/foundationmodels). The prompt and the response are generated on the device and never leave it. This is separate from the server-side, multi-provider [AI Insights](/insights/how-it-works/) the web client uses; on iOS you can use either path.
+On Apple-Intelligence-eligible iPhones, the app offers a conversational coach built on Apple's [Foundation Models framework](https://developer.apple.com/documentation/foundationmodels). The prompt and the response are generated on the device and never leave it. This is separate from the server-side, multi-provider [AI Insights](/insights/how-it-works/) the web client uses; on iOS you can use either path.
 
 ## Doctor-report export
 

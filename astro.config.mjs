@@ -115,6 +115,7 @@ export default defineConfig({
 						{ slug: 'getting-started/self-host-in-10-minutes' },
 						{ slug: 'getting-started/first-steps' },
 						{ slug: 'getting-started/connect-ios-app' },
+						{ slug: 'getting-started/connect-android-app' },
 						{ slug: 'ios/ios-app', label: 'The iOS app' },
 					],
 				},

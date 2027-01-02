@@ -6,8 +6,10 @@ sidebar:
 ---
 
 The native iPhone app is on the
-[App Store](https://apps.apple.com/app/id6769501341), and a free beta with the
-newest builds runs on [TestFlight](https://testflight.apple.com/join/bucuTBpa).
+[App Store](https://apps.apple.com/app/id6769501341) for a one-time €1.99. A free
+beta with the newest builds runs on
+[TestFlight](https://testflight.apple.com/join/bucuTBpa). It needs iOS or iPadOS
+26 or newer; on iOS 18 to 25 the App Store offers version 1.5.
 It speaks the same API as the web client. What it does once connected is
 described on the [iOS app](/ios/ios-app/) page.
 
@@ -31,6 +33,7 @@ described on the [iOS app](/ios/ios-app/) page.
 
 The App Store and TestFlight app schedules medication reminders on the phone
 itself, so you need nothing on the server for them. A self-hosted server
-cannot send APNs push to that build; for reminders from the server, use Web
-Push, ntfy or Telegram. Why, and what a self-built copy of the app needs, is
+cannot send APNs push to that build by itself. The optional
+[push relay](/guides/push-relay/) closes that gap; Web Push, ntfy and Telegram
+work without it. Why, and what a self-built copy of the app needs, is
 under [Reminders and push](/ios/ios-app/#reminders-and-push).

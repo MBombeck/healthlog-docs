@@ -1,0 +1,68 @@
+---
+title: Connect an Android phone
+description: Choose between HealthLog for Android and the smaller HealthLog Sync, install the APK and connect it to your own HealthLog server.
+sidebar:
+  order: 5
+---
+
+There are two Android apps, and one of the two is enough. Both are free as an
+APK, run on Android 9 or newer and talk only to your own server.
+
+| | HealthLog for Android | HealthLog Sync |
+| --- | --- | --- |
+| What it does | Medications with reminders, charts and scores, documents, doctor reports, the optional Coach, a widget with the next dose | Only sends Health Connect data to your server |
+| Health Connect sync | Built in, with a server from 1.51.0 on | With a server from 1.50.0 on |
+| Screen time | Shows it, does not send it | Sends it if you allow it |
+| State | Early version | Early preview |
+
+HealthLog Sync fits if you look at your data in the browser and only want the
+background sync. Take it as well if your server is still on 1.50, or if you want
+to send [screen time](/guides/screen-time/).
+
+## What to know first
+
+HealthLog for Android is an early version. So far it has only been tested on
+emulators. Your server cannot send it push messages yet; its reminders come
+from the phone itself. Please do not rely on it as your only medication
+reminder.
+
+The source and the APK are free. On Google Play it will cost €1.99 later, for
+the same app. Testers for Google Play are welcome:
+[how to join](https://github.com/MBombeck/HealthLog/discussions/2313).
+
+## Connect HealthLog for Android
+
+1. Download the APK from the
+   [releases page](https://github.com/MBombeck/healthlog-android/releases/latest) on the phone and
+   open it. Android asks once whether your browser may install apps.
+   [Obtainium](https://github.com/ImranR98/Obtainium) can follow the repository
+   and install updates.
+2. On first launch, enter your server's address
+   (`https://your-instance.example.com`) or scan its QR code. The app needs
+   HTTPS with a certificate Android trusts and refuses plain HTTP, also at home
+   or over a VPN. Set the
+   [public hostname](/getting-started/first-steps/#point-the-instance-at-a-public-hostname)
+   and a [reverse proxy](/guides/reverse-proxy/) first.
+3. Sign in with your username or e-mail and password, or through the sign-in
+   page of your server in the browser.
+4. To sync Health Connect, open **Settings**, then **Integrations** in the app.
+   This needs a server from 1.51.0 on. What arrives is listed under
+   [What it sends](/guides/import-health-connect/#what-it-sends).
+
+To look around first, enter `https://demo.healthlog.dev` and sign in with
+`demo` and `demo123demo123`. Changes are not kept there.
+
+Medications counted from the last dose, such as every three days, need a
+server from 1.51.0 on too. An older server can store the same dose twice when
+you tick it in the browser and on the phone.
+
+## Connect HealthLog Sync
+
+Installing, pairing by QR code and what to do when the phone goes quiet are
+under [HealthLog Sync](/guides/import-health-connect/#healthlog-sync).
+
+## Related
+
+- [Import Health Connect](/guides/import-health-connect/): what is taken over, and the way without an app
+- [Reminder channels](/guides/reminder-channels/): Web Push, ntfy and Telegram, which reach an Android phone from the server
+- [Source of the app](https://github.com/MBombeck/healthlog-android) and its [issues](https://github.com/MBombeck/healthlog-android/issues)
