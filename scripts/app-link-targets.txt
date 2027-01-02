@@ -59,6 +59,7 @@ guides/shared-access/
 guides/sign-in-and-security/
 guides/source-priority/
 guides/updates-and-deploy/
+methodology/glucose-clinical/
 reference/api-endpoints/
 reference/environment-variables/
 security/overview/
