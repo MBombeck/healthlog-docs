@@ -10,7 +10,8 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 Heart rate is drawn across the day, not just as a single daily number, so you
 can see it settle overnight and climb during the day. The intraday view sits on
 the **pulse** insight page and reads the raw samples your devices already synced;
-it computes nothing new about your health.
+it computes nothing new about your health. Since v1.51.0 the SpO₂ and HRV
+pages show a day's readings in the same chart.
 
 ## The curve
 
@@ -29,7 +30,7 @@ The fine-grained 10-minute detail is kept for the most recent **90 days**. Older
 days fall back to a coarser **hourly** shape: the per-sample rows are folded to
 one mean per local hour rather than pretending an old day still carries
 10-minute resolution. This applies to heart rate from Apple Health, Health
-Connect, Google Health and Oura. The chart labels which resolution a day was
+Connect, Google Health, Oura and, since v1.51.0, Garmin. The chart labels which resolution a day was
 drawn at, so a folded older day is never mistaken for a dense recent one.
 
 ## A day of pulse
